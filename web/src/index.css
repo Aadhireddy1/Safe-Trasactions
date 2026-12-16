@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+.cyber-card {
+  @apply bg-white rounded-2xl border border-slate-200 shadow-sm transition-all duration-200;
+}
+
+.cyber-card:hover {
+  @apply shadow-md;
+}

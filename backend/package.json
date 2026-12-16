@@ -1,0 +1,19 @@
+{
+  "name": "upi-security-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Security Assessment of UPI-Based Payment Ecosystem (Firebase-ready)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "firebase": "^13.5.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

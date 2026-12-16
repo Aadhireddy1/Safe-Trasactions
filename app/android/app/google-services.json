@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "375785971303",
+    "project_id": "safe-trasactions",
+    "storage_bucket": "safe-trasactions.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:375785971303:android:507defd1c8daa4c425fec2",
+        "android_client_info": {
+          "package_name": "com.campany.safetransaction"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBhyWSeJL0B3SfHOatFaz4Y-5YiFdHJmgk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

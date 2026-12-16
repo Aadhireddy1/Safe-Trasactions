@@ -1,0 +1,63 @@
+package com.campany.safetransaction;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.firebase.auth.FirebaseAuth;
+
+public class RegisterActivity extends AppCompatActivity {
+
+    private EditText etName, etEmail, etPassword;
+    private TextView tvError;
+    private FirebaseAuth auth;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_register);
+
+        auth = FirebaseAuth.getInstance();
+        etName = findViewById(R.id.etRegName);
+        etEmail = findViewById(R.id.etRegEmail);
+        etPassword = findViewById(R.id.etRegPassword);
+        tvError = findViewById(R.id.tvRegError);
+
+        Button btnRegister = findViewById(R.id.btnRegister);
+        Button btnBackLogin = findViewById(R.id.btnBackLogin);
+
+        btnRegister.setOnClickListener(v -> registerUser());
+        btnBackLogin.setOnClickListener(v -> finish());
+    }
+
+    private void registerUser() {
+        String name = etName.getText().toString().trim();
+        String email = etEmail.getText().toString().trim();
+        String pass = etPassword.getText().toString();
+
+        if (TextUtils.isEmpty(name) || TextUtils.isEmpty(email) || pass.length() < 6) {
+            tvError.setText("Enter your full name, valid email, and password (6+ characters).");
+            tvError.setVisibility(View.VISIBLE);
+            return;
+        }
+
+        tvError.setVisibility(View.GONE);
+        auth.createUserWithEmailAndPassword(email, pass)
+                .addOnSuccessListener(res -> {
+                    new FirebaseRepository().ensureUserProfile(res.getUser(), name);
+                    Intent intent = new Intent(this, MainActivity.class);
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                })
+                .addOnFailureListener(e -> {
+                    tvError.setText(e.getMessage());
+                    tvError.setVisibility(View.VISIBLE);
+                });
+    }
+}

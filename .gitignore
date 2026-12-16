@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build outputs
+dist/
+build/
+functions/lib/
+app/android/app/src/main/assets/index.android.bundle
+
+# Android / Gradle
+android/.gradle/
+android/local.properties
+android/app/build/
+android/build/
+android/.idea/
+*.iml
+*.apk
+*.aab
+
+# Environment & local runtime data
+.env
+.env.local
+web/.env
+backend/data/
+
+# Python ML module
+ml-model/.venv/
+ml-model/__pycache__/
+ml-model/*.joblib
+*.pyc
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

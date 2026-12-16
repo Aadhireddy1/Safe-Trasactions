@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Transaction Risk Assessment"
+            android:textColor="@color/navy_900"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Never enter your UPI PIN, OTP, CVV, or bank password."
+            android:textColor="@color/cyber_blue"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etTxAmount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@color/card_white"
+            android:hint="Demo Transaction Amount (INR)"
+            android:inputType="numberDecimal"
+            android:padding="14dp" />
+
+        <CheckBox
+            android:id="@+id/cbNewPayee"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Payee is a new recipient" />
+
+        <CheckBox
+            android:id="@+id/cbUnknownContact"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Request came from an unknown contact" />
+
+        <CheckBox
+            android:id="@+id/cbUrgentRequest"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Urgent payment / account block threat" />
+
+        <CheckBox
+            android:id="@+id/cbSuspiciousRequest"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Suspicious collect, cashback, or refund request" />
+
+        <Button
+            android:id="@+id/btnAssessTx"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:backgroundTint="@color/navy_900"
+            android:padding="13dp"
+            android:text="Assess Transaction Risk"
+            android:textColor="#FFFFFF" />
+
+        <LinearLayout
+            android:id="@+id/layoutTxResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@color/card_white"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvTxLevel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="LOW RISK (0/100)"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTxReasons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

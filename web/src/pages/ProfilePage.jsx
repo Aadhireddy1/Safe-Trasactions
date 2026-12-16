@@ -1,0 +1,120 @@
+import React, { useState } from 'react';
+import { User, Mail, Shield, KeyRound, LogOut, CheckCircle2 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+
+export function ProfilePage() {
+  const { user, profile, isDemoMode, updateUserDisplayName, resetPassword, logout } = useAuth();
+  const [nameInput, setNameInput] = useState(profile?.displayName || '');
+  const [status, setStatus] = useState('');
+  const [error, setError] = useState('');
+
+  const handleSaveName = async (e) => {
+    e.preventDefault();
+    setStatus('');
+    setError('');
+    try {
+      await updateUserDisplayName(nameInput);
+      setStatus('Profile display name updated.');
+    } catch (err) {
+      setError(err.message || 'Failed to update display name.');
+    }
+  };
+
+  const handleReset = async () => {
+    if (!profile?.email || isDemoMode) return;
+    setStatus('');
+    setError('');
+    try {
+      await resetPassword(profile.email);
+      setStatus(`Password reset email sent to ${profile.email}.`);
+    } catch (err) {
+      setError(err.message || 'Unable to send reset email.');
+    }
+  };
+
+  return (
+    <div className="max-w-3xl space-y-6">
+      <div className="cyber-card p-6 space-y-5">
+        <div className="flex items-center gap-4 border-b border-slate-100 pb-5">
+          <div className="w-14 h-14 rounded-2xl bg-navy-900 text-cyber-blue flex items-center justify-center">
+            <User className="w-7 h-7" />
+          </div>
+          <div>
+            <h3 className="text-lg font-extrabold text-navy-900">{profile?.displayName || 'User'}</h3>
+            <p className="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
+              <Mail className="w-3.5 h-3.5" />
+              <span>{profile?.email || 'Local Evaluation Mode'}</span>
+            </p>
+          </div>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-4 text-xs">
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <p className="text-slate-500 font-semibold">User ID (UID)</p>
+            <p className="font-mono font-bold text-navy-900 mt-1 break-all">
+              {user?.uid || profile?.uid || 'demo-local-user'}
+            </p>
+          </div>
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <p className="text-slate-500 font-semibold">Account Role</p>
+            <p className="font-bold text-navy-900 mt-1 uppercase flex items-center gap-1.5">
+              <Shield className="w-3.5 h-3.5 text-cyber-blue" />
+              <span>{profile?.role || 'user'}</span>
+            </p>
+          </div>
+        </div>
+
+        <form onSubmit={handleSaveName} className="space-y-3 pt-2">
+          <label className="block text-xs font-bold text-slate-700">Display Name</label>
+          <div className="flex gap-3">
+            <input
+              type="text"
+              value={nameInput}
+              onChange={(e) => setNameInput(e.target.value)}
+              className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyber-blue"
+            />
+            <button
+              type="submit"
+              className="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold"
+            >
+              Save Changes
+            </button>
+          </div>
+        </form>
+
+        {status && (
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-700 font-semibold">
+            <CheckCircle2 className="w-4 h-4" />
+            <span>{status}</span>
+          </div>
+        )}
+        {error && (
+          <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-semibold">
+            {error}
+          </div>
+        )}
+
+        <div className="flex flex-wrap gap-3 pt-3 border-t border-slate-100">
+          {!isDemoMode && profile?.email && (
+            <button
+              type="button"
+              onClick={handleReset}
+              className="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center gap-2"
+            >
+              <KeyRound className="w-4 h-4" />
+              <span>Send Password Reset Email</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={logout}
+            className="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-2"
+          >
+            <LogOut className="w-4 h-4" />
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

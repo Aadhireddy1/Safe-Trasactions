@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.UPISecurity" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/navy_900</item>
+        <item name="colorPrimaryVariant">@color/navy_950</item>
+        <item name="colorSecondary">@color/cyber_blue</item>
+        <item name="android:windowBackground">@color/bg_light</item>
+        <item name="android:statusBarColor">@color/navy_900</item>
+    </style>
+
+    <style name="Theme.UPISecurity.Splash" parent="Theme.UPISecurity">
+        <item name="android:windowBackground">@color/navy_900</item>
+    </style>
+</resources>

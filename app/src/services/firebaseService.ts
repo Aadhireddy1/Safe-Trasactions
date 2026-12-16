@@ -1,0 +1,495 @@
+import { Platform } from 'react-native';
+import { FirebaseApp, getApp, getApps, initializeApp } from 'firebase/app';
+import { Analytics, getAnalytics, isSupported, logEvent } from 'firebase/analytics';
+import {
+  Auth,
+  createUserWithEmailAndPassword,
+  getAuth,
+  onAuthStateChanged,
+  signInAnonymously,
+  signInWithEmailAndPassword,
+  signOut,
+  updateProfile,
+  User
+} from 'firebase/auth';
+import {
+  collection,
+  doc,
+  Firestore,
+  getDocFromServer,
+  getDocsFromServer,
+  getFirestore,
+  limit,
+  orderBy,
+  query,
+  serverTimestamp,
+  setDoc,
+  updateDoc
+} from 'firebase/firestore';
+import { getDownloadURL, getStorage, ref, uploadBytes } from 'firebase/storage';
+import { getFunctions, httpsCallable } from 'firebase/functions';
+import { firebaseConfig } from '../config/firebaseConfig';
+import type {
+  ChecklistItem,
+  IncidentRecord,
+  ScanRecord,
+  TransactionAssessment
+} from './apiClient';
+
+const sdkConfig = {
+  apiKey: firebaseConfig.apiKey,
+  authDomain: firebaseConfig.authDomain,
+  projectId: firebaseConfig.projectId,
+  storageBucket: firebaseConfig.storageBucket,
+  messagingSenderId: firebaseConfig.messagingSenderId,
+  appId: firebaseConfig.appId,
+  measurementId: firebaseConfig.measurementId
+};
+
+export const firebaseApp: FirebaseApp = getApps().length
+  ? getApp()
+  : initializeApp(sdkConfig);
+
+export const firebaseAuth: Auth = getAuth(firebaseApp);
+export const firebaseDb: Firestore = getFirestore(firebaseApp);
+export const firebaseStorage = getStorage(firebaseApp);
+export const firebaseFunctions = getFunctions(firebaseApp, 'asia-south1');
+
+export interface UserProfile {
+  uid: string;
+  email: string;
+  displayName: string;
+  role: 'user' | 'admin';
+}
+
+let analyticsPromise: Promise<Analytics | null> | null = null;
+
+export function getFirebaseAnalytics(): Promise<Analytics | null> {
+  if (Platform.OS !== 'web') {
+    return Promise.resolve(null);
+  }
+  if (!analyticsPromise) {
+    analyticsPromise = isSupported()
+      .then((supported) => (supported ? getAnalytics(firebaseApp) : null))
+      .catch(() => null);
+  }
+  return analyticsPromise;
+}
+
+export async function trackFirebaseEvent(
+  eventName: string,
+  params?: Record<string, string | number | boolean>
+): Promise<void> {
+  try {
+    const analytics = await getFirebaseAnalytics();
+    if (analytics) {
+      logEvent(analytics, eventName, params);
+    }
+  } catch (_err) {
+    // Analytics must never block app flows
+  }
+}
+
+export function subscribeAuthState(callback: (user: User | null) => void) {
+  return onAuthStateChanged(firebaseAuth, callback);
+}
+
+export function formatFirebaseAuthError(err: unknown): string {
+  const code = (err as { code?: string } | null)?.code || '';
+  if (code === 'auth/admin-restricted-operation' || code === 'auth/operation-not-allowed') {
+    return 'Enable this sign-in provider in Firebase Console -> Authentication -> Sign-in method (Email/Password or Anonymous).';
+  }
+  if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+    return 'Invalid email or password.';
+  }
+  return err instanceof Error ? err.message : 'Firebase authentication failed';
+}
+
+export async function checkFirebaseConnection(): Promise<{
+  connected: boolean;
+  projectId: string;
+  code: string;
+  message: string;
+}> {
+  try {
+    await getDocsFromServer(query(collection(firebaseDb, 'upi_scans'), limit(1)));
+    return {
+      connected: true,
+      projectId: firebaseConfig.projectId,
+      code: 'ok',
+      message: `Connected to Firestore (${firebaseConfig.projectId})`
+    };
+  } catch (err) {
+    const code = (err as { code?: string } | null)?.code || 'unknown';
+    const rawMsg = err instanceof Error ? err.message : 'Firestore connection failed';
+    const message =
+      code === 'permission-denied' || rawMsg.includes('PERMISSION_DENIED')
+        ? 'Firestore permission denied — create Cloud Firestore in Firebase Console (safe-trasactions) and allow reads/writes.'
+        : rawMsg;
+    return {
+      connected: false,
+      projectId: firebaseConfig.projectId,
+      code,
+      message
+    };
+  }
+}
+
+export async function ensureUserProfile(user: User, displayName?: string): Promise<UserProfile | null> {
+  try {
+    const userRef = doc(firebaseDb, 'users', user.uid);
+    const snap = await getDocFromServer(userRef).catch(() => null);
+    if (snap && snap.exists()) {
+      return snap.data() as UserProfile;
+    }
+    const profile: UserProfile = {
+      uid: user.uid,
+      email: user.email || '',
+      displayName: displayName?.trim() || user.displayName || (user.isAnonymous ? 'Guest User' : 'UPI Shield User'),
+      role: 'user'
+    };
+    await setDoc(userRef, { ...profile, createdAt: serverTimestamp() });
+    return profile;
+  } catch (_err) {
+    return null;
+  }
+}
+
+export async function fetchUserProfile(uid: string): Promise<UserProfile | null> {
+  try {
+    const snap = await getDocFromServer(doc(firebaseDb, 'users', uid));
+    return snap.exists() ? (snap.data() as UserProfile) : null;
+  } catch (_err) {
+    return null;
+  }
+}
+
+export async function uploadEvidenceFile(file: File): Promise<{
+  ok: boolean;
+  url?: string;
+  path?: string;
+  fileName?: string;
+  error?: string;
+}> {
+  const user = firebaseAuth.currentUser;
+  if (!user) {
+    return {
+      ok: false,
+      error: 'Please sign in via Firebase & API before uploading evidence to Cloud Storage.'
+    };
+  }
+  if (file.type !== 'application/pdf' && !file.type.startsWith('image/')) {
+    return { ok: false, error: 'Only image or PDF files are allowed.' };
+  }
+  if (file.size >= 5 * 1024 * 1024) {
+    return { ok: false, error: 'Evidence file must be smaller than 5 MB.' };
+  }
+  try {
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const storagePath = `user-files/${user.uid}/${Date.now()}-${safeName}`;
+    const fileRef = ref(firebaseStorage, storagePath);
+    await uploadBytes(fileRef, file, { contentType: file.type });
+    const url = await getDownloadURL(fileRef);
+    await trackFirebaseEvent('evidence_uploaded', { contentType: file.type });
+    return { ok: true, url, path: storagePath, fileName: file.name };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : 'Firebase Storage upload failed'
+    };
+  }
+}
+
+export async function signInWithEmail(email: string, password: string) {
+  const cred = await signInWithEmailAndPassword(firebaseAuth, email.trim(), password);
+  await ensureUserProfile(cred.user);
+  await trackFirebaseEvent('login', { method: 'email' });
+  return cred.user;
+}
+
+export async function signUpWithEmail(email: string, password: string, displayName?: string) {
+  const cred = await createUserWithEmailAndPassword(firebaseAuth, email.trim(), password);
+  if (displayName && displayName.trim()) {
+    await updateProfile(cred.user, { displayName: displayName.trim() });
+  }
+  await ensureUserProfile(cred.user, displayName);
+  await trackFirebaseEvent('sign_up', { method: 'email' });
+  return cred.user;
+}
+
+export async function signInGuest() {
+  const cred = await signInAnonymously(firebaseAuth);
+  await ensureUserProfile(cred.user, 'Guest User');
+  await trackFirebaseEvent('login', { method: 'anonymous' });
+  return cred.user;
+}
+
+export async function signOutUser() {
+  await signOut(firebaseAuth);
+}
+
+export interface SyncOutcome<T = unknown> {
+  ok: boolean;
+  data?: T;
+  docPath?: string;
+  error?: string;
+}
+
+function stripUndefined<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value.map((item) => stripUndefined(item)) as unknown as T;
+  }
+  if (value && typeof value === 'object') {
+    const clean: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      if (v !== undefined) {
+        clean[k] = stripUndefined(v);
+      }
+    }
+    return clean as T;
+  }
+  return value;
+}
+
+function formatFirestoreError(err: unknown, fallback: string): string {
+  const code = (err as { code?: string } | null)?.code || '';
+  const msg = err instanceof Error ? err.message : fallback;
+  if (
+    code === 'permission-denied' ||
+    code === 'unavailable' ||
+    msg.includes('PERMISSION_DENIED') ||
+    msg.includes('Failed to get document')
+  ) {
+    return 'Firestore sync pending (check Firebase Console rules/connection)';
+  }
+  return msg;
+}
+function getUid(): string {
+  return firebaseAuth.currentUser?.uid || 'public';
+}
+
+export async function syncScanToFirestore(record: ScanRecord): Promise<SyncOutcome<ScanRecord>> {
+  const docPath = `upi_scans/${record.id}`;
+  try {
+    await setDoc(
+      doc(firebaseDb, 'upi_scans', record.id),
+      stripUndefined({
+        ...record,
+        ownerUid: getUid(),
+        platform: Platform.OS,
+        syncedAt: new Date().toISOString()
+      })
+    );
+    await trackFirebaseEvent('upi_scan_completed', {
+      riskLevel: record.riskLevel,
+      riskScore: record.riskScore
+    });
+    return { ok: true, data: record, docPath };
+  } catch (err) {
+    return {
+      ok: false,
+      docPath,
+      error: err instanceof Error ? err.message : 'Firestore scan sync failed'
+    };
+  }
+}
+
+export async function listScansFromFirestore(): Promise<SyncOutcome<ScanRecord[]>> {
+  try {
+    const q = query(collection(firebaseDb, 'upi_scans'), orderBy('createdAt', 'desc'), limit(50));
+    const snap = await getDocsFromServer(q);
+    const items = snap.docs.map((d) => d.data() as ScanRecord);
+    return { ok: true, data: items };
+  } catch (err) {
+    return { ok: false, error: formatFirestoreError(err, 'Firestore read failed') };
+  }
+}
+
+export async function syncAssessmentToFirestore(
+  record: TransactionAssessment
+): Promise<SyncOutcome<TransactionAssessment>> {
+  const docPath = `tx_assessments/${record.id}`;
+  try {
+    await setDoc(
+      doc(firebaseDb, 'tx_assessments', record.id),
+      stripUndefined({
+        ...record,
+        ownerUid: getUid(),
+        platform: Platform.OS,
+        syncedAt: new Date().toISOString()
+      })
+    );
+    await trackFirebaseEvent('tx_risk_assessed', {
+      riskLevel: record.riskLevel,
+      riskScore: record.riskScore
+    });
+    return { ok: true, data: record, docPath };
+  } catch (err) {
+    return {
+      ok: false,
+      docPath,
+      error: err instanceof Error ? err.message : 'Firestore assessment sync failed'
+    };
+  }
+}
+
+export async function listAssessmentsFromFirestore(): Promise<SyncOutcome<TransactionAssessment[]>> {
+  try {
+    const q = query(
+      collection(firebaseDb, 'tx_assessments'),
+      orderBy('createdAt', 'desc'),
+      limit(50)
+    );
+    const snap = await getDocsFromServer(q);
+    const items = snap.docs.map((d) => d.data() as TransactionAssessment);
+    return { ok: true, data: items };
+  } catch (err) {
+    return { ok: false, error: formatFirestoreError(err, 'Firestore read failed') };
+  }
+}
+
+export async function syncIncidentToFirestore(
+  record: IncidentRecord
+): Promise<SyncOutcome<IncidentRecord>> {
+  const docPath = `incidents/${record.id}`;
+  try {
+    await setDoc(
+      doc(firebaseDb, 'incidents', record.id),
+      stripUndefined({
+        ...record,
+        ownerUid: getUid(),
+        platform: Platform.OS,
+        syncedAt: new Date().toISOString()
+      })
+    );
+    await trackFirebaseEvent('incident_reported', { severity: record.severity });
+    return { ok: true, data: record, docPath };
+  } catch (err) {
+    return {
+      ok: false,
+      docPath,
+      error: err instanceof Error ? err.message : 'Firestore incident sync failed'
+    };
+  }
+}
+
+export async function listIncidentsFromFirestore(): Promise<SyncOutcome<IncidentRecord[]>> {
+  try {
+    const q = query(collection(firebaseDb, 'incidents'), orderBy('createdAt', 'desc'), limit(50));
+    const snap = await getDocsFromServer(q);
+    const items = snap.docs.map((d) => d.data() as IncidentRecord);
+    return { ok: true, data: items };
+  } catch (err) {
+    return { ok: false, error: formatFirestoreError(err, 'Firestore read failed') };
+  }
+}
+
+export async function updateIncidentStatusInFirestore(
+  id: string,
+  status: string
+): Promise<SyncOutcome<void>> {
+  try {
+    await updateDoc(doc(firebaseDb, 'incidents', id), {
+      status,
+      updatedAt: new Date().toISOString()
+    });
+    return { ok: true };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : 'Firestore status update failed'
+    };
+  }
+}
+
+export async function syncChecklistToFirestore(
+  checklist: ChecklistItem[]
+): Promise<SyncOutcome<ChecklistItem[]>> {
+  try {
+    await setDoc(doc(firebaseDb, 'user_checklists', getUid()), {
+      checklist,
+      updatedAt: new Date().toISOString()
+    });
+    return { ok: true, data: checklist };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : 'Firestore checklist sync failed'
+    };
+  }
+}
+
+export async function fetchChecklistFromFirestore(): Promise<SyncOutcome<ChecklistItem[] | null>> {
+  try {
+    const snap = await getDocFromServer(doc(firebaseDb, 'user_checklists', getUid()));
+    if (!snap.exists()) {
+      return { ok: true, data: null };
+    }
+    const payload = snap.data();
+    return { ok: true, data: Array.isArray(payload?.checklist) ? payload.checklist : null };
+  } catch (err) {
+    return { ok: false, error: formatFirestoreError(err, 'Firestore read failed') };
+  }
+}
+
+export interface CloudAssessmentResponse {
+  id: string;
+  score: number;
+  level: 'LOW' | 'MEDIUM' | 'HIGH';
+  reasons: string[];
+  recommendation?: string;
+}
+
+export async function callCloudAnalyzeUrl(url: string): Promise<SyncOutcome<CloudAssessmentResponse>> {
+  try {
+    const fn = httpsCallable<{ url: string }, CloudAssessmentResponse>(firebaseFunctions, 'analyzeUrl');
+    const res = await fn({ url });
+    return { ok: true, data: res.data, docPath: `assessments/${res.data.id}` };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : 'Cloud Function analyzeUrl unavailable'
+    };
+  }
+}
+
+export async function callCloudAnalyzeUpiArtifact(
+  input: string
+): Promise<SyncOutcome<CloudAssessmentResponse>> {
+  try {
+    const fn = httpsCallable<{ input: string }, CloudAssessmentResponse>(
+      firebaseFunctions,
+      'analyzeUpiArtifact'
+    );
+    const res = await fn({ input });
+    return { ok: true, data: res.data, docPath: `assessments/${res.data.id}` };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : 'Cloud Function analyzeUpiArtifact unavailable'
+    };
+  }
+}
+
+export async function callCloudAnalyzeTransaction(payload: {
+  amount: number;
+  isNewPayee?: boolean;
+  urgentRequest?: boolean;
+  unknownContact?: boolean;
+  otpRequested?: boolean;
+  screenShareActive?: boolean;
+}): Promise<SyncOutcome<CloudAssessmentResponse>> {
+  try {
+    const fn = httpsCallable<typeof payload, CloudAssessmentResponse>(
+      firebaseFunctions,
+      'analyzeTransaction'
+    );
+    const res = await fn(payload);
+    return { ok: true, data: res.data, docPath: `assessments/${res.data.id}` };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : 'Cloud Function analyzeTransaction unavailable'
+    };
+  }
+}
