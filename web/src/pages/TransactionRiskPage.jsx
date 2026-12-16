@@ -5,7 +5,7 @@ import { runTransactionRiskAssessment } from '../services/assessmentService';
 import { RiskBadge } from '../components/RiskBadge';
 
 export function TransactionRiskPage() {
-  const [amount, setAmount] = useState('2500');
+  const [amount, setAmount] = useState('');
   const [payeeVpa, setPayeeVpa] = useState('');
   const [isNewPayee, setIsNewPayee] = useState(false);
   const [unknownContact, setUnknownContact] = useState(false);
@@ -114,6 +114,7 @@ export function TransactionRiskPage() {
               min="1"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
+              placeholder="Enter amount (INR)"
               className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyber-blue"
             />
           </div>

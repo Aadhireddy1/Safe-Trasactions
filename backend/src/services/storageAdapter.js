@@ -5,123 +5,19 @@ const config = require('../config/env');
 const { FirebaseStorageAdapter, formatFirebaseError } = require('./firebaseStorageAdapter');
 
 const DEFAULT_CHECKLIST = [
-  { id: 'mfa_pin', label: 'Biometric app lock + separate 6-digit UPI PIN enabled', category: 'Authentication', completed: true },
-  { id: 'no_otp_share', label: 'Never share UPI PIN, OTP, or authorize unknown collect requests', category: 'OTP Fraud Defense', completed: true },
-  { id: 'official_apps', label: 'Use only verified RBI/NPCI-certified UPI apps from official stores', category: 'App Integrity', completed: true },
+  { id: 'mfa_pin', label: 'Biometric app lock + separate 6-digit UPI PIN enabled', category: 'Authentication', completed: false },
+  { id: 'no_otp_share', label: 'Never share UPI PIN, OTP, or authorize unknown collect requests', category: 'OTP Fraud Defense', completed: false },
+  { id: 'official_apps', label: 'Use only verified RBI/NPCI-certified UPI apps from official stores', category: 'App Integrity', completed: false },
   { id: 'no_screen_share', label: 'Block remote-access/screen-sharing apps during payments', category: 'Device Security', completed: false },
   { id: 'private_network', label: 'Avoid public/unsecured Wi-Fi when initiating UPI transfers', category: 'Network Security', completed: false },
-  { id: 'tx_limits', label: 'Configure daily transaction velocity and amount caps', category: 'Risk Control', completed: true }
+  { id: 'tx_limits', label: 'Configure daily transaction velocity and amount caps', category: 'Risk Control', completed: false }
 ];
 
 function createSeedData() {
-  const now = Date.now();
   return {
-    scans: [
-      {
-        id: 'scan_seed_1',
-        input: 'upi://pay?pa=merchant.mart@okicici&pn=FreshMart%20Store&am=450&cu=INR&tn=Groceries',
-        inputType: 'UPI_URI',
-        riskScore: 8,
-        riskLevel: 'LOW',
-        threatCategories: [],
-        findings: [{ code: 'VERIFIED_HANDLE', severity: 'INFO', message: 'Recognized PSP handle (@okicici) with clean URI parameters.' }],
-        parsed: { vpa: 'merchant.mart@okicici', payeeName: 'FreshMart Store', amount: 450, mode: '00' },
-        createdAt: new Date(now - 3600_000 * 12).toISOString()
-      },
-      {
-        id: 'scan_seed_2',
-        input: 'http://upi-kyc-reward-claim.bit.ly/verify?pa=support-desk@paytmm&am=4999',
-        inputType: 'PAYMENT_LINK',
-        riskScore: 94,
-        riskLevel: 'HIGH',
-        threatCategories: ['PHISHING_LINK', 'FAKE_PAYMENT_LINK', 'VPA_SPOOFING', 'UNSECURE_TRANSPORT'],
-        findings: [
-          { code: 'INSECURE_HTTP', severity: 'HIGH', message: 'Uses unencrypted HTTP instead of HTTPS.' },
-          { code: 'URL_SHORTENER', severity: 'HIGH', message: 'Uses shortened/obfuscated link domain (bit.ly).' },
-          { code: 'SCAM_KEYWORDS', severity: 'CRITICAL', message: 'Contains high-risk social engineering keywords: kyc, reward, claim, verify.' },
-          { code: 'TYPOSQUAT_PSP', severity: 'CRITICAL', message: 'Suspicious typosquatted PSP handle "@paytmm" mimics "@paytm".' }
-        ],
-        parsed: { vpa: 'support-desk@paytmm', amount: 4999 },
-        createdAt: new Date(now - 3600_000 * 6).toISOString()
-      },
-      {
-        id: 'scan_seed_3',
-        input: 'upi://pay?pa=cashback.help@ybl&pn=Instant%20Refund&am=1999&mode=04&tn=Claim%20Refund%20Urgent',
-        inputType: 'UPI_URI',
-        riskScore: 78,
-        riskLevel: 'HIGH',
-        threatCategories: ['COLLECT_TRAP', 'PHISHING_LINK'],
-        findings: [
-          { code: 'COLLECT_MODE_LURE', severity: 'HIGH', message: 'Mode 04 / collect-style lure combined with refund/cashback language.' },
-          { code: 'SCAM_KEYWORDS', severity: 'HIGH', message: 'Refunds do not require entering your UPI PIN to receive money.' }
-        ],
-        parsed: { vpa: 'cashback.help@ybl', payeeName: 'Instant Refund', amount: 1999, mode: '04' },
-        createdAt: new Date(now - 3600_000 * 3).toISOString()
-      }
-    ],
-    assessments: [
-      {
-        id: 'tx_seed_1',
-        payeeVpa: 'campus.canteen@oksbi',
-        amount: 120,
-        baselineAvgAmount: 500,
-        transactionType: 'QR_SCAN',
-        payeeTrust: 'VERIFIED_MERCHANT',
-        networkType: 'CELLULAR',
-        authMethod: 'BIOMETRIC_MFA',
-        riskScore: 10,
-        riskLevel: 'LOW',
-        recommendation: 'APPROVE',
-        protectionScore: 95,
-        flags: [],
-        createdAt: new Date(now - 3600_000 * 10).toISOString()
-      },
-      {
-        id: 'tx_seed_2',
-        payeeVpa: 'verify.kyc.agent@axl',
-        amount: 24500,
-        baselineAvgAmount: 1500,
-        transactionType: 'COLLECT_REQUEST',
-        payeeTrust: 'NEW_UNKNOWN',
-        networkType: 'PUBLIC_WIFI',
-        authMethod: 'UPI_PIN_ONLY',
-        otpRequested: true,
-        urgencyPressure: true,
-        screenShareActive: true,
-        riskScore: 96,
-        riskLevel: 'HIGH',
-        recommendation: 'BLOCK_TRANSACTION',
-        protectionScore: 34,
-        flags: ['OTP_FRAUD_INDICATOR', 'SCREEN_SHARE_ACTIVE', 'AMOUNT_ANOMALY', 'PUBLIC_WIFI', 'URGENCY_SOCIAL_ENGINEERING'],
-        createdAt: new Date(now - 3600_000 * 2).toISOString()
-      }
-    ],
-    incidents: [
-      {
-        id: 'inc_seed_1',
-        title: 'Fake Bank KYC Update SMS with UPI Collect Link',
-        category: 'Phishing & Fake Payment Links',
-        vpaOrUrl: 'kyc-desk@paytmm',
-        amountAtRisk: 9500,
-        description: 'Received SMS threatening account suspension unless Rs 9,500 verification collect request was approved.',
-        severity: 'HIGH',
-        status: 'VERIFIED_THREAT',
-        reportedBy: 'Demo User',
-        createdAt: new Date(now - 86400_000).toISOString()
-      },
-      {
-        id: 'inc_seed_2',
-        title: 'Caller Asked to Install AnyDesk & Share OTP for Cashback',
-        category: 'OTP Fraud & Unauthorized Access',
-        vpaOrUrl: 'cashback-claim@ybl',
-        amountAtRisk: 15000,
-        description: 'Fraudster impersonated customer support and asked to read bank OTP over call while screen sharing.',
-        severity: 'HIGH',
-        status: 'UNDER_REVIEW',
-        reportedBy: 'Demo User',
-        createdAt: new Date(now - 43200_000).toISOString()
-      }
-    ],
+    scans: [],
+    assessments: [],
+    incidents: [],
     checklist: DEFAULT_CHECKLIST
   };
 }

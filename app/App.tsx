@@ -13,9 +13,11 @@ import { getDefaultApiBaseUrl } from './src/config/apiConfig';
 import { AppSettingsProvider, useAppSettings } from './src/context/AppSettingsContext';
 import {
   isRegistrationInProgress,
+  signOutUser,
   subscribeAuthState,
   trackFirebaseEvent
 } from './src/services/firebaseService';
+import { NavIcon } from './src/components/NavIcons';
 import { useResponsiveLayout } from './src/components/UiComponents';
 import { DashboardScreen } from './src/screens/DashboardScreen';
 import { ScannerScreen } from './src/screens/ScannerScreen';
@@ -122,6 +124,13 @@ function AppShell() {
   const bumpRefresh = () => setRefreshToken((n) => n + 1);
   const currentTab = tabs.find((tab) => tab.key === activeTab) || tabs[0];
 
+  const handleSignOut = async () => {
+    setDemoSession(false);
+    setGuestScreen('auth');
+    setAuthInitialMode('LOGIN');
+    await signOutUser().catch(() => null);
+  };
+
   const renderActiveScreen = () => {
     if (activeTab === 'dashboard') {
       return (
@@ -193,18 +202,36 @@ function AppShell() {
                   ]}
                   onPress={() => setActiveTab(tab.key)}
                 >
-                  <View
-                    style={[
-                      styles.navDot,
-                      { backgroundColor: active ? theme.accent : '#475569' }
-                    ]}
-                  />
+                  <View style={styles.navIconWrap}>
+                    <NavIcon
+                      name={tab.key}
+                      color={active ? theme.accent : '#94A3B8'}
+                      size={16}
+                    />
+                  </View>
                   <Text style={[styles.sidebarItemText, active && styles.sidebarItemTextActive]}>
                     {tab.label}
                   </Text>
                 </TouchableOpacity>
               );
             })}
+          </View>
+
+          <View style={[styles.sidebarActions, { borderTopColor: theme.navyLight }]}>
+            <TouchableOpacity
+              style={[styles.sidebarActionBtn, { backgroundColor: theme.navyLight }]}
+              onPress={() => setActiveTab('settings')}
+            >
+              <NavIcon name="settings" color={theme.accent} size={15} />
+              <Text style={styles.sidebarActionText}>{t.navSettings}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.sidebarActionBtn, { backgroundColor: '#3B0D12' }]}
+              onPress={handleSignOut}
+            >
+              <NavIcon name="signout" color="#FCA5A5" size={15} />
+              <Text style={[styles.sidebarActionText, { color: '#FCA5A5' }]}>Sign Out</Text>
+            </TouchableOpacity>
           </View>
         </View>
 
@@ -218,6 +245,22 @@ function AppShell() {
             <View style={styles.topBarLeft}>
               <Text style={[styles.pageTitle, { color: theme.textPrimary }]}>{currentTab.label}</Text>
               <Text style={[styles.pageSubtitle, { color: theme.textMuted }]}>{currentTab.subtitle}</Text>
+            </View>
+            <View style={styles.topBarRight}>
+              <TouchableOpacity
+                style={[styles.headerIconBtn, { borderColor: theme.border, backgroundColor: theme.surfaceMuted }]}
+                onPress={() => setActiveTab('settings')}
+              >
+                <NavIcon name="settings" color={theme.textPrimary} size={15} />
+                <Text style={[styles.headerIconText, { color: theme.textPrimary }]}>{t.navSettings}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.headerIconBtn, { borderColor: theme.critical, backgroundColor: theme.criticalBg }]}
+                onPress={handleSignOut}
+              >
+                <NavIcon name="signout" color={theme.critical} size={15} />
+                <Text style={[styles.headerIconText, { color: theme.critical }]}>Sign Out</Text>
+              </TouchableOpacity>
             </View>
           </View>
 
@@ -242,6 +285,20 @@ function AppShell() {
           <Text style={styles.brandTitle}>{t.brandTitle}</Text>
           <Text style={styles.brandSub}>{t.brandDesc}</Text>
         </View>
+        <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+          <TouchableOpacity
+            style={[styles.configBtn, { flexDirection: 'row', alignItems: 'center', gap: 5 }]}
+            onPress={() => setActiveTab('settings')}
+          >
+            <NavIcon name="settings" color="#E2E8F0" size={14} />
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.configBtn, { borderColor: theme.critical, flexDirection: 'row', alignItems: 'center', gap: 5 }]}
+            onPress={handleSignOut}
+          >
+            <NavIcon name="signout" color="#FCA5A5" size={14} />
+          </TouchableOpacity>
+        </View>
       </View>
 
       <View style={[styles.contentWrap, { backgroundColor: theme.bg }]}>
@@ -257,10 +314,15 @@ function AppShell() {
               style={[styles.tabItem, active && { backgroundColor: theme.tabActiveBg }]}
               onPress={() => setActiveTab(tab.key)}
             >
+              <NavIcon
+                name={tab.key}
+                color={active ? theme.accentDark : theme.textMuted}
+                size={15}
+              />
               <Text
                 style={[
                   styles.tabText,
-                  { color: theme.textMuted },
+                  { color: theme.textMuted, marginTop: 2 },
                   active && { color: theme.accentDark, fontWeight: '800' }
                 ]}
                 numberOfLines={1}
@@ -333,11 +395,42 @@ const styles = StyleSheet.create({
     fontWeight: '900',
     letterSpacing: 0.5
   },
-  navDot: {
-    width: 7,
-    height: 7,
-    borderRadius: 4,
+  navIconWrap: {
+    width: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
     marginRight: 10
+  },
+  sidebarActions: {
+    borderTopWidth: 1,
+    paddingTop: 12,
+    gap: 8
+  },
+  sidebarActionBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: 10
+  },
+  sidebarActionText: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '700'
+  },
+  headerIconBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderWidth: 1,
+    borderRadius: 9,
+    paddingHorizontal: 11,
+    paddingVertical: 7
+  },
+  headerIconText: {
+    fontSize: 12,
+    fontWeight: '700'
   },
   sidebarEyebrow: {
     color: '#38BDF8',

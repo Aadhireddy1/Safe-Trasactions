@@ -699,7 +699,7 @@ function buildDashboardMetrics(scans, assessments, incidents, checklist) {
     : 0;
   const avgProtectionScore = totalAssessments
     ? Math.round(assessments.reduce((acc, a) => acc + (a.protectionScore ?? 80), 0) / totalAssessments)
-    : 85;
+    : 0;
 
   const attackBreakdown = {
     'Phishing Links': scans.filter((s) => (s.threatCategories || []).includes('PHISHING_LINK')).length,

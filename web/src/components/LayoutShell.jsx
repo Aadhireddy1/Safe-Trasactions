@@ -7,6 +7,7 @@ import {
   History,
   BookOpen,
   User,
+  Settings,
   Lock,
   LogOut,
   Menu,
@@ -117,15 +118,22 @@ export function LayoutShell({ currentPage, onNavigate, children }) {
           </div>
 
           <div className="flex items-center gap-2">
-            {isDemoMode ? (
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
-                Local Mode
-              </span>
-            ) : (
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-50 text-teal-700 border border-teal-200">
-                Firebase Synced
-              </span>
-            )}
+            <button
+              onClick={() => handleSelect('profile')}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-navy-900 transition-colors"
+              title="Settings & Profile"
+            >
+              <Settings className="w-3.5 h-3.5 text-cyber-blue" />
+              <span className="hidden sm:inline">Settings</span>
+            </button>
+            <button
+              onClick={logout}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-xs font-bold text-red-700 transition-colors"
+              title="Sign Out"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Sign Out</span>
+            </button>
           </div>
         </header>
 

@@ -97,9 +97,9 @@ export function TxAnalyzerScreen({
   apiBaseUrl: string;
   onMutated: () => void;
 }) {
-  const [payeeVpa, setPayeeVpa] = useState('merchant.cafe@okicici');
-  const [amount, setAmount] = useState('850');
-  const [baselineAvgAmount, setBaselineAvgAmount] = useState('1500');
+  const [payeeVpa, setPayeeVpa] = useState('');
+  const [amount, setAmount] = useState('');
+  const [baselineAvgAmount, setBaselineAvgAmount] = useState('');
   const [transactionType, setTransactionType] = useState('QR_SCAN');
   const [payeeTrust, setPayeeTrust] = useState('VERIFIED_MERCHANT');
   const [networkType, setNetworkType] = useState('CELLULAR');
@@ -262,6 +262,8 @@ export function TxAnalyzerScreen({
             style={[styles.input, { backgroundColor: theme.surfaceMuted, borderColor: theme.border, color: theme.textPrimary }]}
             value={amount}
             onChangeText={setAmount}
+            placeholder="Enter amount (INR)"
+            placeholderTextColor={theme.textMuted}
             keyboardType="numeric"
           />
         </View>
@@ -271,6 +273,8 @@ export function TxAnalyzerScreen({
             style={[styles.input, { backgroundColor: theme.surfaceMuted, borderColor: theme.border, color: theme.textPrimary }]}
             value={baselineAvgAmount}
             onChangeText={setBaselineAvgAmount}
+            placeholder="Enter baseline avg"
+            placeholderTextColor={theme.textMuted}
             keyboardType="numeric"
           />
         </View>
