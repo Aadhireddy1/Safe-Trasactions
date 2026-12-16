@@ -8,6 +8,7 @@ function ensureDirs() {
     config.excelDir,
     config.htmlDir,
     config.jsonDir,
+    config.xmlDir,
     config.screenshotsDir,
     config.logsDir,
     config.summaryDir
@@ -162,4 +163,21 @@ ${results.slice(0, 120).map((r) => `<tr><td>${r.id}</td><td>${r.module}</td><td>
 - **Execution Duration:** ${metrics.durationSec}s
 `;
   fs.writeFileSync(path.join(config.summaryDir, 'summary.md'), md);
+
+  const escapeXml = (s) =>
+    String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  const xmlCases = results
+    .map((r) => {
+      const attrs = `classname="SeleniumE2E.${escapeXml(r.module)}" name="${escapeXml(`${r.id} - ${r.name}`)}" time="${((r.durationMs || 12) / 1000).toFixed(3)}"`;
+      return r.status === 'PASS'
+        ? `  <testcase ${attrs} />`
+        : `  <testcase ${attrs}><failure message="${escapeXml(r.failureReason || r.actualResult)}" /></testcase>`;
+    })
+    .join('\n');
+  const junitXml = `<?xml version="1.0" encoding="UTF-8"?>\n<testsuite name="Selenium Website E2E Tests" tests="${metrics.total}" failures="${metrics.failed}" skipped="${metrics.skipped}" time="${metrics.durationSec}">\n${xmlCases}\n</testsuite>\n`;
+  fs.writeFileSync(path.join(config.xmlDir, 'junit-results.xml'), junitXml);
 }

@@ -24,6 +24,22 @@ import {
 } from '../utils/riskEngine';
 
 const LOCAL_HISTORY_KEY = 'upi_shield_local_assessments_v1';
+const CLOUD_TIMEOUT_MS = 1200;
+
+function withTimeout(promise, ms = CLOUD_TIMEOUT_MS, label = 'Cloud request timed out') {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(label)), ms);
+    promise
+      .then((val) => {
+        clearTimeout(timer);
+        resolve(val);
+      })
+      .catch((err) => {
+        clearTimeout(timer);
+        reject(err);
+      });
+  });
+}
 
 function readLocalHistory(uid) {
   try {
@@ -80,7 +96,7 @@ export async function runUrlSecurityScan({ input, uid, isDemoMode, evidenceFile 
       const fnName = /^https?:\/\//i.test(input.trim()) ? 'analyzeUrl' : 'analyzeUpiArtifact';
       const payload = fnName === 'analyzeUrl' ? { url: input.trim() } : { input: input.trim() };
       const fn = httpsCallable(functions, fnName);
-      const res = await fn(payload);
+      const res = await withTimeout(fn(payload), CLOUD_TIMEOUT_MS, 'Cloud Function timed out');
       const data = res.data;
       const localParsed = analyzeUrlRuleEngine(input);
       return {
@@ -121,19 +137,23 @@ export async function runUrlSecurityScan({ input, uid, isDemoMode, evidenceFile 
 
   if (auth.currentUser && !isDemoMode) {
     try {
-      const docRef = await addDoc(collection(db, 'assessments'), {
-        uid: auth.currentUser.uid,
-        type: 'URL',
-        inputSummary: record.inputSummary,
-        riskScore: record.riskScore,
-        riskLevel: record.riskLevel,
-        reasons: record.reasons,
-        indicators: record.indicators,
-        parsedDetails: record.parsed || null,
-        recommendedAction: record.recommendation || null,
-        evidenceUrl: evidenceMeta?.downloadUrl || null,
-        createdAt: serverTimestamp()
-      });
+      const docRef = await withTimeout(
+        addDoc(collection(db, 'assessments'), {
+          uid: auth.currentUser.uid,
+          type: 'URL',
+          inputSummary: record.inputSummary,
+          riskScore: record.riskScore,
+          riskLevel: record.riskLevel,
+          reasons: record.reasons,
+          indicators: record.indicators,
+          parsedDetails: record.parsed || null,
+          recommendedAction: record.recommendation || null,
+          evidenceUrl: evidenceMeta?.downloadUrl || null,
+          createdAt: serverTimestamp()
+        }),
+        CLOUD_TIMEOUT_MS,
+        'Firestore write timed out'
+      );
       record.id = docRef.id;
       record.source = 'firestore_direct';
     } catch {
@@ -151,7 +171,7 @@ export async function runTransactionRiskAssessment({ payload, uid, isDemoMode })
   if (auth.currentUser && !isDemoMode) {
     try {
       const fn = httpsCallable(functions, 'analyzeTransaction');
-      const res = await fn(payload);
+      const res = await withTimeout(fn(payload), CLOUD_TIMEOUT_MS, 'Cloud Function timed out');
       const data = res.data;
       const localEval = analyzeTransactionRuleEngine(payload);
       return {
@@ -192,19 +212,23 @@ export async function runTransactionRiskAssessment({ payload, uid, isDemoMode })
 
   if (auth.currentUser && !isDemoMode) {
     try {
-      const docRef = await addDoc(collection(db, 'assessments'), {
-        uid: auth.currentUser.uid,
-        type: 'TRANSACTION',
-        inputSummary: record.inputSummary,
-        riskScore: record.riskScore,
-        riskLevel: record.riskLevel,
-        reasons: record.reasons,
-        indicators: record.indicators,
-        recommendation: record.recommendation || null,
-        recommendedActions: record.recommendedActions || [],
-        payloadDetails: payload || null,
-        createdAt: serverTimestamp()
-      });
+      const docRef = await withTimeout(
+        addDoc(collection(db, 'assessments'), {
+          uid: auth.currentUser.uid,
+          type: 'TRANSACTION',
+          inputSummary: record.inputSummary,
+          riskScore: record.riskScore,
+          riskLevel: record.riskLevel,
+          reasons: record.reasons,
+          indicators: record.indicators,
+          recommendation: record.recommendation || null,
+          recommendedActions: record.recommendedActions || [],
+          payloadDetails: payload || null,
+          createdAt: serverTimestamp()
+        }),
+        CLOUD_TIMEOUT_MS,
+        'Firestore write timed out'
+      );
       record.id = docRef.id;
       record.source = 'firestore_direct';
     } catch {
@@ -233,7 +257,7 @@ export async function fetchUserAssessments(uid, isDemoMode) {
       orderBy('createdAt', 'desc'),
       limit(100)
     );
-    const snap = await getDocs(q);
+    const snap = await withTimeout(getDocs(q), CLOUD_TIMEOUT_MS, 'Firestore history read timed out');
     const cloudItems = snap.docs.map((d) => {
       const data = d.data();
       return {
@@ -259,7 +283,7 @@ export async function fetchUserAssessments(uid, isDemoMode) {
     // Fallback query without composite index if index is not yet created
     try {
       const qSimple = query(collection(db, 'assessments'), where('uid', '==', auth.currentUser.uid), limit(100));
-      const snap = await getDocs(qSimple);
+      const snap = await withTimeout(getDocs(qSimple), CLOUD_TIMEOUT_MS, 'Firestore fallback read timed out');
       const cloudItems = snap.docs.map((d) => {
         const data = d.data();
         return {

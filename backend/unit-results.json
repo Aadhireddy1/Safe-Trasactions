@@ -1,0 +1,76 @@
+{
+  "total": 17,
+  "passed": 17,
+  "failed": 0,
+  "durationSec": 1.31,
+  "cases": [
+    {
+      "passed": true,
+      "name": "API end-to-end health, scan, transaction assessment, incident, and dashboard flow"
+    },
+    {
+      "passed": true,
+      "name": "HybridStorageAdapter mirrors writes to Firebase and handles errors gracefully"
+    },
+    {
+      "passed": true,
+      "name": "Auth & Cloud Functions enforce request.auth and admin role checks"
+    },
+    {
+      "passed": true,
+      "name": "Firestore & Storage rules enforce owner isolation and prevent client role escalation"
+    },
+    {
+      "passed": true,
+      "name": "Registration redirects to Sign In before entering dashboard across web & app"
+    },
+    {
+      "passed": true,
+      "name": "URL Scanner detects HTTP, embedded credentials, IPv4, punycode & brand keywords"
+    },
+    {
+      "passed": true,
+      "name": "Transaction risk engine honors 3-tier classification boundaries (0-29, 30-64, 65-100)"
+    },
+    {
+      "passed": true,
+      "name": "API error handling returns clean 400 and 404 responses on invalid requests"
+    },
+    {
+      "passed": true,
+      "name": "classifyRiskLevel follows 3-tier workflow thresholds (0-29, 30-64, 65-100)"
+    },
+    {
+      "passed": true,
+      "name": "analyzeUpiInput marks legitimate merchant UPI URI as LOW risk"
+    },
+    {
+      "passed": true,
+      "name": "analyzeUpiInput flags phishing HTTP shortened link with typosquat VPA as HIGH"
+    },
+    {
+      "passed": true,
+      "name": "analyzeUpiInput flags collect/refund lure URI as HIGH risk"
+    },
+    {
+      "passed": true,
+      "name": "assessTransactionRisk blocks transaction when OTP fraud and screen share are active"
+    },
+    {
+      "passed": true,
+      "name": "assessTransactionRisk approves trusted low-amount biometric MFA transaction"
+    },
+    {
+      "passed": true,
+      "name": "evaluateQuiz scores answers accurately"
+    },
+    {
+      "passed": true,
+      "name": "analyzeUpiInput detects embedded URL credentials, deep subdomains, and brand-keyword domains"
+    },
+    {
+      "passed": true,
+      "name": "analyzeUpiInput analyzes Indian phone numbers, foreign numbers, and QR uploaded metadata"
+    }
+  ]
+}

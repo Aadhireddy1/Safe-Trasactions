@@ -144,17 +144,26 @@ export interface AwarenessResponse {
   checklist: ChecklistItem[];
 }
 
+const API_TIMEOUT_MS = 1000;
+
 async function requestJson<T>(baseUrl: string, path: string, options?: RequestInit): Promise<T> {
   const cleanBase = baseUrl.replace(/\/+$/, '');
-  const res = await fetch(`${cleanBase}${path}`, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options
-  });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(body.error || `Request failed with HTTP ${res.status}`);
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), API_TIMEOUT_MS) : null;
+  try {
+    const res = await fetch(`${cleanBase}${path}`, {
+      headers: { 'Content-Type': 'application/json' },
+      ...options,
+      signal: controller ? controller.signal : undefined
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(body.error || `Request failed with HTTP ${res.status}`);
+    }
+    return body as T;
+  } finally {
+    if (timer) clearTimeout(timer);
   }
-  return body as T;
 }
 
 export const apiClient = {

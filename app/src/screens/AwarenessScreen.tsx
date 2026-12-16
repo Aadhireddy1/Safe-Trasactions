@@ -8,7 +8,7 @@ import {
   TouchableOpacity,
   View
 } from 'react-native';
-import { apiClient, AwarenessResponse } from '../services/apiClient';
+import { AwarenessResponse } from '../services/apiClient';
 import { dataSyncService } from '../services/dataSyncService';
 import { useAppSettings } from '../context/AppSettingsContext';
 import {
@@ -89,7 +89,7 @@ export function AwarenessScreen({
     }
     setSubmittingQuiz(true);
     try {
-      const res = await apiClient.submitQuiz(apiBaseUrl, answers);
+      const res = await dataSyncService.submitQuiz(apiBaseUrl, answers);
       setQuizResult(res);
     } catch (err) {
       setQuizError(err instanceof Error ? err.message : 'Failed to evaluate quiz.');

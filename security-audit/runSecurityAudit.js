@@ -14,6 +14,7 @@ const OUT_DIR = path.join(ROOT, 'Vulnerability Test Results');
 
 const { createApp } = require(path.join(BACKEND_DIR, 'src', 'app.js'));
 const { LocalStorageAdapter } = require(path.join(BACKEND_DIR, 'src', 'services', 'storageAdapter.js'));
+const { classifyRiskLevel, analyzeUpiInput } = require(path.join(BACKEND_DIR, 'src', 'services', 'upiSecurityEngine.js'));
 
 const ENDPOINT_INVENTORY = [
   { endpoint: '/', method: 'GET', authRequired: 'No', roles: 'Public', controller: 'rootHealth', sourceFile: 'backend/src/app.js' },
@@ -168,26 +169,75 @@ async function runDynamicChecks() {
       detail: `CORS header: ${healthRes.headers.get('access-control-allow-origin') || 'none'}`
     });
 
-    // Validation & Functional endpoints
+    // Validation & Functional endpoints (Section 4 Validation Testing)
     const badScan = await fetch(`${baseUrl}/api/scan/upi`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ input: '' })
+    });
+    const wrongTypeScan = await fetch(`${baseUrl}/api/scan/upi`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ input: 9876543210 })
     });
     const badTx = await fetch(`${baseUrl}/api/transactions/assess`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ amount: -10 })
     });
+    const nanTx = await fetch(`${baseUrl}/api/transactions/assess`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ amount: 'invalid-number' })
+    });
     const missingInc = await fetch(`${baseUrl}/api/incidents/nonexistent_id`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status: 'RESOLVED' })
     });
+    const missingBodyInc = await fetch(`${baseUrl}/api/incidents`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const malformedJsonRes = await fetch(`${baseUrl}/api/scan/upi`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{"input": "broken-json'
+    });
+
+    const boundariesOk =
+      classifyRiskLevel(0) === 'LOW' &&
+      classifyRiskLevel(29) === 'LOW' &&
+      classifyRiskLevel(30) === 'MEDIUM' &&
+      classifyRiskLevel(64) === 'MEDIUM' &&
+      classifyRiskLevel(65) === 'HIGH' &&
+      classifyRiskLevel(100) === 'HIGH';
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailValidationOk = !emailRegex.test('not-an-email') && emailRegex.test('qa.user@safetransactions.test');
+    const urlCheck = analyzeUpiInput('http://user:pass@192.168.1.55/verify-kyc');
+    const urlScoreBounded = urlCheck.riskScore >= 0 && urlCheck.riskScore <= 100 && urlCheck.riskLevel === 'HIGH';
+
+    const storageRules = fs.readFileSync(path.join(ROOT, 'firebase', 'storage.rules'), 'utf8');
+    const storageUploadRulesOk =
+      storageRules.includes('5 * 1024 * 1024') &&
+      storageRules.includes("image/.*|application/pdf") &&
+      storageRules.includes('request.auth.uid == uid');
 
     probes.set('input_validation', {
-      ok: badScan.status === 400 && badTx.status === 400,
-      detail: `Empty scan -> HTTP ${badScan.status}; negative tx amount -> HTTP ${badTx.status}`
+      ok:
+        badScan.status === 400 &&
+        wrongTypeScan.status === 400 &&
+        badTx.status === 400 &&
+        nanTx.status === 400 &&
+        missingBodyInc.status === 400 &&
+        malformedJsonRes.status === 400 &&
+        boundariesOk &&
+        emailValidationOk &&
+        urlScoreBounded &&
+        storageUploadRulesOk,
+      detail: `Empty/Type/NaN/Missing/Malformed JSON -> 400; boundaries(29/30/64/65)=${boundariesOk}; email/URL/upload(<5MB MIME)=${storageUploadRulesOk}`
     });
     probes.set('functional_endpoints', {
       ok: healthRes.status === 200 && missingInc.status === 404,
@@ -450,7 +500,28 @@ Automated Validation Cases Passed: ${passedTests} / ${testCases.length}
     JSON.stringify({ executedAt: new Date().toISOString(), totalTests: testCases.length, passedTests, securityScore, counts, findings }, null, 2)
   );
 
+  const escapeXml = (s) =>
+    String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  const failedCount = testCases.length - passedTests;
+  const xmlCases = testCases
+    .map((t) => {
+      const attrs = `classname="ValidationAndSecurityAudit.${escapeXml(t.category)}" name="${escapeXml(`${t.id} - ${t.title}`)}" time="0.002"`;
+      return t.status === 'PASS'
+        ? `  <testcase ${attrs} />`
+        : `  <testcase ${attrs}><failure message="${escapeXml(t.evidence)}" /></testcase>`;
+    })
+    .join('\n');
+  const junitXml = `<?xml version="1.0" encoding="UTF-8"?>\n<testsuite name="Validation Tests" tests="${testCases.length}" failures="${failedCount}" skipped="0">\n${xmlCases}\n</testsuite>\n`;
+  fs.writeFileSync(path.join(OUT_DIR, 'validation-results.xml'), junitXml);
+
   console.log(`Security Audit Complete: ${passedTests}/${testCases.length} checks passed, Score ${securityScore}/100, Findings: ${findings.length}`);
+  if (failedCount > 0) {
+    process.exitCode = 1;
+  }
 }
 
 main();

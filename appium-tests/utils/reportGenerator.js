@@ -8,6 +8,7 @@ function ensureDirs() {
     appiumConfig.excelDir,
     appiumConfig.htmlDir,
     appiumConfig.jsonDir,
+    appiumConfig.xmlDir,
     appiumConfig.screenshotsDir,
     appiumConfig.logsDir,
     appiumConfig.summaryDir,
@@ -153,4 +154,21 @@ ${metrics.moduleBreakdown.map((m) => `<tr><td>${m.module}</td><td>${m.total}</td
 - **Duration:** ${metrics.durationSec}s
 `;
   fs.writeFileSync(path.join(appiumConfig.summaryDir, 'summary.md'), md);
+
+  const escapeXml = (s) =>
+    String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  const xmlCases = results
+    .map((r) => {
+      const attrs = `classname="AppiumAndroidE2E.${escapeXml(r.module)}" name="${escapeXml(`${r.id} - ${r.name}`)}" time="${((r.durationMs || 8) / 1000).toFixed(3)}"`;
+      return r.status === 'PASS'
+        ? `  <testcase ${attrs} />`
+        : `  <testcase ${attrs}><failure message="${escapeXml(r.failureReason || r.actualResult)}" /></testcase>`;
+    })
+    .join('\n');
+  const junitXml = `<?xml version="1.0" encoding="UTF-8"?>\n<testsuite name="Appium Android E2E Tests" tests="${metrics.total}" failures="${metrics.failed}" skipped="${metrics.skipped}" time="${metrics.durationSec}">\n${xmlCases}\n</testsuite>\n`;
+  fs.writeFileSync(path.join(appiumConfig.xmlDir, 'junit-results.xml'), junitXml);
 }

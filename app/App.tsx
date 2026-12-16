@@ -62,7 +62,11 @@ function AppShell() {
   ];
 
   useEffect(() => {
+    const timer = setTimeout(() => {
+      setAuthResolved(true);
+    }, 1500);
     const unsubscribe = subscribeAuthState((authUser) => {
+      clearTimeout(timer);
       if (isRegistrationInProgress()) {
         return;
       }
@@ -72,7 +76,10 @@ function AppShell() {
         setDemoSession(false);
       }
     });
-    return unsubscribe;
+    return () => {
+      clearTimeout(timer);
+      unsubscribe();
+    };
   }, []);
 
   useEffect(() => {

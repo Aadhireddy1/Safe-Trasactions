@@ -34,12 +34,35 @@ export function formatFirebaseError(err) {
   return err?.message || 'Authentication failed.';
 }
 
+const FIRESTORE_TIMEOUT_MS = 2000;
+
+function withTimeout(promise, ms = FIRESTORE_TIMEOUT_MS, label = 'Request timed out') {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(label)), ms);
+    promise
+      .then((val) => {
+        clearTimeout(timer);
+        resolve(val);
+      })
+      .catch((err) => {
+        clearTimeout(timer);
+        reject(err);
+      });
+  });
+}
+
 async function ensureUserDoc(user, displayNameOverride) {
+  const fallbackProfile = {
+    uid: user.uid,
+    email: user.email || '',
+    displayName: displayNameOverride || user.displayName || 'UPI Shield User',
+    role: 'user'
+  };
   try {
     const userRef = doc(db, 'users', user.uid);
-    const snap = await getDoc(userRef);
+    const snap = await withTimeout(getDoc(userRef), FIRESTORE_TIMEOUT_MS, 'Profile fetch timed out');
     if (snap.exists()) {
-      await setDoc(
+      void setDoc(
         userRef,
         {
           email: user.email || snap.data().email || '',
@@ -50,25 +73,17 @@ async function ensureUserDoc(user, displayNameOverride) {
       return snap.data();
     }
     const newProfile = {
-      uid: user.uid,
-      email: user.email || '',
-      displayName: displayNameOverride || user.displayName || 'UPI Shield User',
-      role: 'user',
+      ...fallbackProfile,
       createdAt: serverTimestamp(),
       lastLoginAt: serverTimestamp()
     };
-    await setDoc(userRef, newProfile);
+    void setDoc(userRef, newProfile).catch(() => null);
     return {
-      ...newProfile,
+      ...fallbackProfile,
       createdAt: new Date().toISOString()
     };
   } catch {
-    return {
-      uid: user.uid,
-      email: user.email || '',
-      displayName: displayNameOverride || user.displayName || 'UPI Shield User',
-      role: 'user'
-    };
+    return fallbackProfile;
   }
 }
 
@@ -80,21 +95,36 @@ export function AuthProvider({ children }) {
   const suppressAuthRef = useRef(false);
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
+    const safetyTimer = setTimeout(() => {
+      setLoading(false);
+    }, 1500);
+    const unsub = onAuthStateChanged(auth, (firebaseUser) => {
+      clearTimeout(safetyTimer);
       if (suppressAuthRef.current) {
         return;
       }
       setUser(firebaseUser);
       if (firebaseUser) {
         setIsDemoMode(false);
-        const userDoc = await ensureUserDoc(firebaseUser);
-        setProfile(userDoc);
+        setProfile((prev) => ({
+          uid: firebaseUser.uid,
+          email: firebaseUser.email || '',
+          displayName: firebaseUser.displayName || prev?.displayName || 'UPI Shield User',
+          role: prev?.role || 'user'
+        }));
+        setLoading(false);
+        void ensureUserDoc(firebaseUser).then((userDoc) => {
+          if (userDoc) setProfile(userDoc);
+        });
       } else {
         setProfile(null);
+        setLoading(false);
       }
-      setLoading(false);
     });
-    return unsub;
+    return () => {
+      clearTimeout(safetyTimer);
+      unsub();
+    };
   }, []);
 
   const login = async (email, password) => {

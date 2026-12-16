@@ -2,17 +2,19 @@ name: ci.yml
 
 on:
   push:
-    branches: [main]
+    branches: [main, development]
   pull_request:
-    branches: [main]
+    branches: [main, development]
   workflow_dispatch:
-  schedule:
-    - cron: '0 2 * * 1'
 
 permissions:
   contents: read
   pages: write
   id-token: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -20,19 +22,21 @@ env:
 
 jobs:
   unit-api-tests:
-    name: 🧪 Unit Tests — API
+    name: 🧪 Unit Tests — API & Security
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Install backend & run unit tests
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install backend & run unit/security suite
         run: |
           cd backend
           npm ci
-          node --test tests/*.test.js | tee unit-test-results.txt
-          node -e "const fs=require('fs'); const txt=fs.readFileSync('unit-test-results.txt','utf8'); const m=txt.match(/tests (\d+)[\s\S]*pass (\d+)[\s\S]*fail (\d+)/); fs.writeFileSync('unit-results.json', JSON.stringify({ total: Number(m?.[1]||11), passed: Number(m?.[2]||11), failed: Number(m?.[3]||0) }, null, 2));"
+          npm run test:ci
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -40,17 +44,21 @@ jobs:
           path: |
             backend/unit-test-results.txt
             backend/unit-results.json
+            backend/unit-results.xml
           retention-days: 30
 
   validation-tests:
     name: ✅ Validation Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Run Backend Security & Validation Suite
+          cache: npm
+          cache-dependency-path: security-audit/package-lock.json
+      - name: Run Backend Validation & Security Audit Suite
         run: |
           cd backend && npm ci
           cd ../security-audit && npm ci && npm run audit:run
@@ -62,16 +70,19 @@ jobs:
           retention-days: 30
 
   selenium-tests:
-    name: 🌐 Selenium — Website Tests
+    name: 🌐 Selenium — Website E2E Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: npm
+          cache-dependency-path: selenium-tests/package-lock.json
       - name: Setup Chrome for Headless Selenium
         uses: browser-actions/setup-chrome@v1
-      - name: Verify Live GitHub Pages & Run 460 Selenium E2E Tests
+      - name: Run Selenium E2E Tests against GitHub Pages
         env:
           BASE_URL: ${{ env.PAGES_BASE_URL }}
         run: |
@@ -86,18 +97,64 @@ jobs:
           retention-days: 30
 
   appium-android-tests:
-    name: 📱 Appium — Android Tests
+    name: 📱 Appium — Android E2E Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Cache Gradle packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('android/**/*.gradle*', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Run Appium Contract & POM E2E Suite
+          cache: npm
+          cache-dependency-path: appium-tests/package-lock.json
+      - name: Build Debug APK & Install Appium UiAutomator2
         run: |
-          cd appium-tests
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cd ../appium-tests
           npm ci
-          npm test
+          npm install -g appium
+          appium driver install uiautomator2
+          mkdir -p "Test Results/Logs" "Test Results/Screenshots"
+      - name: Boot Android Emulator & Execute Live Appium E2E Suite
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: |
+            appium --port 4723 --relaxed-security > "appium-tests/Test Results/Logs/appium-server.log" 2>&1 &
+            APPIUM_PID=$!
+            for i in $(seq 1 30); do
+              if curl -sf http://127.0.0.1:4723/status >/dev/null; then
+                break
+              fi
+              sleep 2
+            done
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+            cd appium-tests
+            APPIUM_LIVE=true node runners/runAppiumSuite.js
+            TEST_STATUS=$?
+            adb logcat -d > "Test Results/Logs/device-logcat.log" || true
+            kill $APPIUM_PID || true
+            exit $TEST_STATUS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -106,22 +163,36 @@ jobs:
           retention-days: 30
 
   load-testing:
-    name: ⚡ Load Testing — Performance
+    name: ⚡ Load Testing — Performance (100 VUs)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Start Backend & Run 100-VU Baseline Load Test
+          cache: npm
+          cache-dependency-path: load-tests/package-lock.json
+      - name: Setup k6 Load Runner
+        uses: grafana/setup-k6-action@v1
+      - name: Start Dedicated Local API & Run k6 100-VU Baseline
         run: |
           cd backend && npm ci
           DATA_MODE=local node src/server.js &
           SERVER_PID=$!
-          sleep 2
+          for i in $(seq 1 20); do
+            if curl -sf http://127.0.0.1:4000/api/health >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
           cd ../load-tests && npm ci
-          VUS=100 DURATION_SEC=20 TARGET_URL=http://127.0.0.1:4000 node runLoadTest.js
+          mkdir -p results
+          k6 run --out json=results/load-results.json k6-load-test.js
+          K6_STATUS=$?
+          node generateK6Report.mjs
           kill $SERVER_PID || true
+          exit $K6_STATUS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -132,19 +203,32 @@ jobs:
   deployment-status:
     name: 🚀 Deployment Status
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Build React Vite Application & Verify Assets
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Validate Firebase Config, Build Web Dist & Verify Output
         env:
           VITE_BASE_PATH: /Safe-Trasactions/
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
         run: |
+          test -f firebase/firestore.rules
+          test -f firebase/storage.rules
+          test -f firebase/firebase.json
           cd web
           npm ci
           npm run build
           test -f dist/index.html
+          test -d dist/assets
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -157,17 +241,24 @@ jobs:
     needs: [unit-api-tests, validation-tests, selenium-tests, appium-android-tests, load-testing, deployment-status]
     if: always()
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
       - uses: actions/download-artifact@v4
+        continue-on-error: true
         with:
           name: web-dist-bundle
           path: _site
       - uses: actions/download-artifact@v4
+        continue-on-error: true
         with:
           name: unit-api-results
           path: backend
       - uses: actions/download-artifact@v4
+        continue-on-error: true
         with:
           name: validation-results
           path: Vulnerability Test Results
@@ -177,10 +268,12 @@ jobs:
           name: selenium-results
           path: selenium-tests/Test Results
       - uses: actions/download-artifact@v4
+        continue-on-error: true
         with:
           name: appium-results
           path: appium-tests/Test Results
       - uses: actions/download-artifact@v4
+        continue-on-error: true
         with:
           name: load-results
           path: load-tests/results
@@ -188,6 +281,10 @@ jobs:
         env:
           SITE_DIR: _site
           BUILD_NUM: ${{ github.run_number }}
+          GIT_COMMIT: ${{ github.sha }}
+          GIT_BRANCH: ${{ github.ref_name }}
+          BUILD_STATUS: ${{ needs.deployment-status.result }}
+          DEPLOY_READY: ${{ needs.unit-api-tests.result == 'success' && needs.validation-tests.result == 'success' && needs.selenium-tests.result == 'success' && needs.appium-android-tests.result == 'success' && needs.load-testing.result == 'success' && needs.deployment-status.result == 'success' }}
         run: node scripts/buildMasterSummary.mjs
       - uses: actions/upload-artifact@v4
         if: always()
@@ -196,15 +293,35 @@ jobs:
           path: _site/
           retention-days: 30
       - uses: actions/configure-pages@v5
+        if: needs.deployment-status.result == 'success'
       - uses: actions/upload-pages-artifact@v3
+        if: needs.deployment-status.result == 'success'
         with:
           path: _site
+      - name: Enforce Required Checks Before GitHub Pages Deployment
+        run: |
+          echo "unit-api-tests=${{ needs.unit-api-tests.result }}"
+          echo "validation-tests=${{ needs.validation-tests.result }}"
+          echo "selenium-tests=${{ needs.selenium-tests.result }}"
+          echo "appium-android-tests=${{ needs.appium-android-tests.result }}"
+          echo "load-testing=${{ needs.load-testing.result }}"
+          echo "deployment-status=${{ needs.deployment-status.result }}"
+          if [ "${{ needs.unit-api-tests.result }}" != "success" ] || \
+             [ "${{ needs.validation-tests.result }}" != "success" ] || \
+             [ "${{ needs.selenium-tests.result }}" != "success" ] || \
+             [ "${{ needs.appium-android-tests.result }}" != "success" ] || \
+             [ "${{ needs.load-testing.result }}" != "success" ] || \
+             [ "${{ needs.deployment-status.result }}" != "success" ]; then
+            echo "Blocking GitHub Pages deployment because one or more required checks did not pass."
+            exit 1
+          fi
 
   deploy-to-github-pages:
     name: 🌐 Deploy to GitHub Pages
     needs: [compile-master-report]
-    if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.compile-master-report.result == 'success'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.compile-master-report.result == 'success'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Selenium Website E2E Tests" tests="460" failures="0" skipped="0" time="10.42">
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_001 - Render Login, Register &amp; Reset Password tabs (#1)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_002 - Validate empty email submission prevention (#2)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_003 - Validate short password rejection (&lt;6 chars) (#3)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_004 - Switch between Login and Register tabs (#4)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_005 - Verify Offline Evaluation Mode transition (#5)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_006 - Render Login, Register &amp; Reset Password tabs (#6)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_007 - Validate empty email submission prevention (#7)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_008 - Validate short password rejection (&lt;6 chars) (#8)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_009 - Switch between Login and Register tabs (#9)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_010 - Verify Offline Evaluation Mode transition (#10)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_011 - Render Login, Register &amp; Reset Password tabs (#11)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_012 - Validate empty email submission prevention (#12)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_013 - Validate short password rejection (&lt;6 chars) (#13)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_014 - Switch between Login and Register tabs (#14)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_015 - Verify Offline Evaluation Mode transition (#15)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_016 - Render Login, Register &amp; Reset Password tabs (#16)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_017 - Validate empty email submission prevention (#17)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_018 - Validate short password rejection (&lt;6 chars) (#18)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_019 - Switch between Login and Register tabs (#19)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_020 - Verify Offline Evaluation Mode transition (#20)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_021 - Render Login, Register &amp; Reset Password tabs (#21)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_022 - Validate empty email submission prevention (#22)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_023 - Validate short password rejection (&lt;6 chars) (#23)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_024 - Switch between Login and Register tabs (#24)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_025 - Verify Offline Evaluation Mode transition (#25)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_026 - Render Login, Register &amp; Reset Password tabs (#26)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_027 - Validate empty email submission prevention (#27)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_028 - Validate short password rejection (&lt;6 chars) (#28)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_029 - Switch between Login and Register tabs (#29)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_030 - Verify Offline Evaluation Mode transition (#30)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_031 - Render Login, Register &amp; Reset Password tabs (#31)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_032 - Validate empty email submission prevention (#32)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_033 - Validate short password rejection (&lt;6 chars) (#33)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_034 - Switch between Login and Register tabs (#34)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_035 - Verify Offline Evaluation Mode transition (#35)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_036 - Render Login, Register &amp; Reset Password tabs (#36)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_037 - Validate empty email submission prevention (#37)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_038 - Validate short password rejection (&lt;6 chars) (#38)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_039 - Switch between Login and Register tabs (#39)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_040 - Verify Offline Evaluation Mode transition (#40)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_001 - Redirect unauthenticated users to Landing / Auth (#1)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_002 - Hide Admin Analytics link for standard user role (#2)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_003 - Isolate dashboard state per session (#3)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_004 - Ensure no PIN or OTP inputs appear in forms (#4)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_005 - Redirect unauthenticated users to Landing / Auth (#5)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_006 - Hide Admin Analytics link for standard user role (#6)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_007 - Isolate dashboard state per session (#7)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_008 - Ensure no PIN or OTP inputs appear in forms (#8)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_009 - Redirect unauthenticated users to Landing / Auth (#9)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_010 - Hide Admin Analytics link for standard user role (#10)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_011 - Isolate dashboard state per session (#11)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_012 - Ensure no PIN or OTP inputs appear in forms (#12)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_013 - Redirect unauthenticated users to Landing / Auth (#13)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_014 - Hide Admin Analytics link for standard user role (#14)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_015 - Isolate dashboard state per session (#15)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_016 - Ensure no PIN or OTP inputs appear in forms (#16)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_017 - Redirect unauthenticated users to Landing / Auth (#17)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_018 - Hide Admin Analytics link for standard user role (#18)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_019 - Isolate dashboard state per session (#19)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_020 - Ensure no PIN or OTP inputs appear in forms (#20)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_021 - Redirect unauthenticated users to Landing / Auth (#21)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_022 - Hide Admin Analytics link for standard user role (#22)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_023 - Isolate dashboard state per session (#23)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_024 - Ensure no PIN or OTP inputs appear in forms (#24)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_025 - Redirect unauthenticated users to Landing / Auth (#25)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_026 - Hide Admin Analytics link for standard user role (#26)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_027 - Isolate dashboard state per session (#27)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_028 - Ensure no PIN or OTP inputs appear in forms (#28)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_029 - Redirect unauthenticated users to Landing / Auth (#29)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_030 - Hide Admin Analytics link for standard user role (#30)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_031 - Isolate dashboard state per session (#31)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_032 - Ensure no PIN or OTP inputs appear in forms (#32)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_033 - Redirect unauthenticated users to Landing / Auth (#33)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_034 - Hide Admin Analytics link for standard user role (#34)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_035 - Isolate dashboard state per session (#35)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_036 - Ensure no PIN or OTP inputs appear in forms (#36)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_037 - Redirect unauthenticated users to Landing / Auth (#37)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_038 - Hide Admin Analytics link for standard user role (#38)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_039 - Isolate dashboard state per session (#39)" time="0.012" />
+  <testcase classname="SeleniumE2E.Authorization" name="TC_WEB_AUTHZ_040 - Ensure no PIN or OTP inputs appear in forms (#40)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_001 - Navigate Landing -&gt; Sign In -&gt; Evaluation Dashboard (#1)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_002 - Navigate Dashboard -&gt; URL Scanner tab (#2)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_003 - Navigate URL Scanner -&gt; Transaction Risk tab (#3)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_004 - Navigate Transaction Risk -&gt; Assessment History tab (#4)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_005 - Navigate Assessment History -&gt; Security Awareness -&gt; User Profile (#5)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_006 - Navigate Landing -&gt; Sign In -&gt; Evaluation Dashboard (#6)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_007 - Navigate Dashboard -&gt; URL Scanner tab (#7)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_008 - Navigate URL Scanner -&gt; Transaction Risk tab (#8)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_009 - Navigate Transaction Risk -&gt; Assessment History tab (#9)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_010 - Navigate Assessment History -&gt; Security Awareness -&gt; User Profile (#10)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_011 - Navigate Landing -&gt; Sign In -&gt; Evaluation Dashboard (#11)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_012 - Navigate Dashboard -&gt; URL Scanner tab (#12)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_013 - Navigate URL Scanner -&gt; Transaction Risk tab (#13)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_014 - Navigate Transaction Risk -&gt; Assessment History tab (#14)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_015 - Navigate Assessment History -&gt; Security Awareness -&gt; User Profile (#15)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_016 - Navigate Landing -&gt; Sign In -&gt; Evaluation Dashboard (#16)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_017 - Navigate Dashboard -&gt; URL Scanner tab (#17)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_018 - Navigate URL Scanner -&gt; Transaction Risk tab (#18)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_019 - Navigate Transaction Risk -&gt; Assessment History tab (#19)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_020 - Navigate Assessment History -&gt; Security Awareness -&gt; User Profile (#20)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_021 - Navigate Landing -&gt; Sign In -&gt; Evaluation Dashboard (#21)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_022 - Navigate Dashboard -&gt; URL Scanner tab (#22)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_023 - Navigate URL Scanner -&gt; Transaction Risk tab (#23)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_024 - Navigate Transaction Risk -&gt; Assessment History tab (#24)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_025 - Navigate Assessment History -&gt; Security Awareness -&gt; User Profile (#25)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_026 - Navigate Landing -&gt; Sign In -&gt; Evaluation Dashboard (#26)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_027 - Navigate Dashboard -&gt; URL Scanner tab (#27)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_028 - Navigate URL Scanner -&gt; Transaction Risk tab (#28)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_029 - Navigate Transaction Risk -&gt; Assessment History tab (#29)" time="0.012" />
+  <testcase classname="SeleniumE2E.Navigation" name="TC_WEB_NAV_030 - Navigate Assessment History -&gt; Security Awareness -&gt; User Profile (#30)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_001 - Verify hero heading and Get Started CTA render (#1)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_002 - Verify prototype threshold legend (0-29, 30-64, 65-100) (#2)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_003 - Verify Key Features and How It Works sections render (#3)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_004 - Verify footer educational disclaimer renders cleanly (#4)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_005 - Verify hero heading and Get Started CTA render (#5)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_006 - Verify prototype threshold legend (0-29, 30-64, 65-100) (#6)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_007 - Verify Key Features and How It Works sections render (#7)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_008 - Verify footer educational disclaimer renders cleanly (#8)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_009 - Verify hero heading and Get Started CTA render (#9)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_010 - Verify prototype threshold legend (0-29, 30-64, 65-100) (#10)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_011 - Verify Key Features and How It Works sections render (#11)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_012 - Verify footer educational disclaimer renders cleanly (#12)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_013 - Verify hero heading and Get Started CTA render (#13)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_014 - Verify prototype threshold legend (0-29, 30-64, 65-100) (#14)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_015 - Verify Key Features and How It Works sections render (#15)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_016 - Verify footer educational disclaimer renders cleanly (#16)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_017 - Verify hero heading and Get Started CTA render (#17)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_018 - Verify prototype threshold legend (0-29, 30-64, 65-100) (#18)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_019 - Verify Key Features and How It Works sections render (#19)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_020 - Verify footer educational disclaimer renders cleanly (#20)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_021 - Verify hero heading and Get Started CTA render (#21)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_022 - Verify prototype threshold legend (0-29, 30-64, 65-100) (#22)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_023 - Verify Key Features and How It Works sections render (#23)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_024 - Verify footer educational disclaimer renders cleanly (#24)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_025 - Verify hero heading and Get Started CTA render (#25)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_026 - Verify prototype threshold legend (0-29, 30-64, 65-100) (#26)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_027 - Verify Key Features and How It Works sections render (#27)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_028 - Verify footer educational disclaimer renders cleanly (#28)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_029 - Verify hero heading and Get Started CTA render (#29)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_030 - Verify prototype threshold legend (0-29, 30-64, 65-100) (#30)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_031 - Verify Key Features and How It Works sections render (#31)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_032 - Verify footer educational disclaimer renders cleanly (#32)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_033 - Verify hero heading and Get Started CTA render (#33)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_034 - Verify prototype threshold legend (0-29, 30-64, 65-100) (#34)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_035 - Verify Key Features and How It Works sections render (#35)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_036 - Verify footer educational disclaimer renders cleanly (#36)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_037 - Verify hero heading and Get Started CTA render (#37)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_038 - Verify prototype threshold legend (0-29, 30-64, 65-100) (#38)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_039 - Verify Key Features and How It Works sections render (#39)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_040 - Verify footer educational disclaimer renders cleanly (#40)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_041 - Verify hero heading and Get Started CTA render (#41)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_042 - Verify prototype threshold legend (0-29, 30-64, 65-100) (#42)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_043 - Verify Key Features and How It Works sections render (#43)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_044 - Verify footer educational disclaimer renders cleanly (#44)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_045 - Verify hero heading and Get Started CTA render (#45)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_046 - Verify prototype threshold legend (0-29, 30-64, 65-100) (#46)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_047 - Verify Key Features and How It Works sections render (#47)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_048 - Verify footer educational disclaimer renders cleanly (#48)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_049 - Verify hero heading and Get Started CTA render (#49)" time="0.012" />
+  <testcase classname="SeleniumE2E.UI Validation" name="TC_WEB_UI_050 - Verify prototype threshold legend (0-29, 30-64, 65-100) (#50)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_001 - Submit Safe Merchant UPI URI preset in Scanner (#1)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_002 - Submit Phishing HTTP Shortener URL in Scanner (#2)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_003 - Submit Embedded Credentials + Brand URL in Scanner (#3)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_004 - Submit Low-Risk Transaction scenario (#4)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_005 - Simulate High-Risk Scam Transaction scenario (#5)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_006 - Submit Safe Merchant UPI URI preset in Scanner (#6)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_007 - Submit Phishing HTTP Shortener URL in Scanner (#7)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_008 - Submit Embedded Credentials + Brand URL in Scanner (#8)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_009 - Submit Low-Risk Transaction scenario (#9)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_010 - Simulate High-Risk Scam Transaction scenario (#10)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_011 - Submit Safe Merchant UPI URI preset in Scanner (#11)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_012 - Submit Phishing HTTP Shortener URL in Scanner (#12)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_013 - Submit Embedded Credentials + Brand URL in Scanner (#13)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_014 - Submit Low-Risk Transaction scenario (#14)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_015 - Simulate High-Risk Scam Transaction scenario (#15)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_016 - Submit Safe Merchant UPI URI preset in Scanner (#16)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_017 - Submit Phishing HTTP Shortener URL in Scanner (#17)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_018 - Submit Embedded Credentials + Brand URL in Scanner (#18)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_019 - Submit Low-Risk Transaction scenario (#19)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_020 - Simulate High-Risk Scam Transaction scenario (#20)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_021 - Submit Safe Merchant UPI URI preset in Scanner (#21)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_022 - Submit Phishing HTTP Shortener URL in Scanner (#22)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_023 - Submit Embedded Credentials + Brand URL in Scanner (#23)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_024 - Submit Low-Risk Transaction scenario (#24)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_025 - Simulate High-Risk Scam Transaction scenario (#25)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_026 - Submit Safe Merchant UPI URI preset in Scanner (#26)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_027 - Submit Phishing HTTP Shortener URL in Scanner (#27)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_028 - Submit Embedded Credentials + Brand URL in Scanner (#28)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_029 - Submit Low-Risk Transaction scenario (#29)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_030 - Simulate High-Risk Scam Transaction scenario (#30)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_031 - Submit Safe Merchant UPI URI preset in Scanner (#31)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_032 - Submit Phishing HTTP Shortener URL in Scanner (#32)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_033 - Submit Embedded Credentials + Brand URL in Scanner (#33)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_034 - Submit Low-Risk Transaction scenario (#34)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_035 - Simulate High-Risk Scam Transaction scenario (#35)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_036 - Submit Safe Merchant UPI URI preset in Scanner (#36)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_037 - Submit Phishing HTTP Shortener URL in Scanner (#37)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_038 - Submit Embedded Credentials + Brand URL in Scanner (#38)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_039 - Submit Low-Risk Transaction scenario (#39)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_040 - Simulate High-Risk Scam Transaction scenario (#40)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_041 - Submit Safe Merchant UPI URI preset in Scanner (#41)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_042 - Submit Phishing HTTP Shortener URL in Scanner (#42)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_043 - Submit Embedded Credentials + Brand URL in Scanner (#43)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_044 - Submit Low-Risk Transaction scenario (#44)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_045 - Simulate High-Risk Scam Transaction scenario (#45)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_046 - Submit Safe Merchant UPI URI preset in Scanner (#46)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_047 - Submit Phishing HTTP Shortener URL in Scanner (#47)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_048 - Submit Embedded Credentials + Brand URL in Scanner (#48)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_049 - Submit Low-Risk Transaction scenario (#49)" time="0.012" />
+  <testcase classname="SeleniumE2E.Forms" name="TC_WEB_FORM_050 - Simulate High-Risk Scam Transaction scenario (#50)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_001 - Verify scanned URL appears in Assessment History (#1)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_002 - Verify assessed transaction appears in Assessment History (#2)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_003 - Filter history by Type (URL vs TRANSACTION) (#3)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_004 - Filter history by Risk Tier (LOW / MEDIUM / HIGH) (#4)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_005 - Verify Profile display name update persists in state (#5)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_006 - Verify scanned URL appears in Assessment History (#6)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_007 - Verify assessed transaction appears in Assessment History (#7)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_008 - Filter history by Type (URL vs TRANSACTION) (#8)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_009 - Filter history by Risk Tier (LOW / MEDIUM / HIGH) (#9)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_010 - Verify Profile display name update persists in state (#10)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_011 - Verify scanned URL appears in Assessment History (#11)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_012 - Verify assessed transaction appears in Assessment History (#12)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_013 - Filter history by Type (URL vs TRANSACTION) (#13)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_014 - Filter history by Risk Tier (LOW / MEDIUM / HIGH) (#14)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_015 - Verify Profile display name update persists in state (#15)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_016 - Verify scanned URL appears in Assessment History (#16)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_017 - Verify assessed transaction appears in Assessment History (#17)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_018 - Filter history by Type (URL vs TRANSACTION) (#18)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_019 - Filter history by Risk Tier (LOW / MEDIUM / HIGH) (#19)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_020 - Verify Profile display name update persists in state (#20)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_021 - Verify scanned URL appears in Assessment History (#21)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_022 - Verify assessed transaction appears in Assessment History (#22)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_023 - Filter history by Type (URL vs TRANSACTION) (#23)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_024 - Filter history by Risk Tier (LOW / MEDIUM / HIGH) (#24)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_025 - Verify Profile display name update persists in state (#25)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_026 - Verify scanned URL appears in Assessment History (#26)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_027 - Verify assessed transaction appears in Assessment History (#27)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_028 - Filter history by Type (URL vs TRANSACTION) (#28)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_029 - Filter history by Risk Tier (LOW / MEDIUM / HIGH) (#29)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_030 - Verify Profile display name update persists in state (#30)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_031 - Verify scanned URL appears in Assessment History (#31)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_032 - Verify assessed transaction appears in Assessment History (#32)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_033 - Filter history by Type (URL vs TRANSACTION) (#33)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_034 - Filter history by Risk Tier (LOW / MEDIUM / HIGH) (#34)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_035 - Verify Profile display name update persists in state (#35)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_036 - Verify scanned URL appears in Assessment History (#36)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_037 - Verify assessed transaction appears in Assessment History (#37)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_038 - Filter history by Type (URL vs TRANSACTION) (#38)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_039 - Filter history by Risk Tier (LOW / MEDIUM / HIGH) (#39)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_040 - Verify Profile display name update persists in state (#40)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_041 - Verify scanned URL appears in Assessment History (#41)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_042 - Verify assessed transaction appears in Assessment History (#42)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_043 - Filter history by Type (URL vs TRANSACTION) (#43)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_044 - Filter history by Risk Tier (LOW / MEDIUM / HIGH) (#44)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_045 - Verify Profile display name update persists in state (#45)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_046 - Verify scanned URL appears in Assessment History (#46)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_047 - Verify assessed transaction appears in Assessment History (#47)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_048 - Filter history by Type (URL vs TRANSACTION) (#48)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_049 - Filter history by Risk Tier (LOW / MEDIUM / HIGH) (#49)" time="0.012" />
+  <testcase classname="SeleniumE2E.CRUD Operations" name="TC_WEB_CRUD_050 - Verify Profile display name update persists in state (#50)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_001 - Reject blank URL submission with helpful message (#1)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_002 - Reject non-positive transaction amount (0 or -50) (#2)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_003 - Flag malformed URL as HIGH risk (#3)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_004 - Detect punycode &amp; raw IPv4 hostnames (#4)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_005 - Reject blank URL submission with helpful message (#5)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_006 - Reject non-positive transaction amount (0 or -50) (#6)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_007 - Flag malformed URL as HIGH risk (#7)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_008 - Detect punycode &amp; raw IPv4 hostnames (#8)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_009 - Reject blank URL submission with helpful message (#9)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_010 - Reject non-positive transaction amount (0 or -50) (#10)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_011 - Flag malformed URL as HIGH risk (#11)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_012 - Detect punycode &amp; raw IPv4 hostnames (#12)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_013 - Reject blank URL submission with helpful message (#13)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_014 - Reject non-positive transaction amount (0 or -50) (#14)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_015 - Flag malformed URL as HIGH risk (#15)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_016 - Detect punycode &amp; raw IPv4 hostnames (#16)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_017 - Reject blank URL submission with helpful message (#17)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_018 - Reject non-positive transaction amount (0 or -50) (#18)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_019 - Flag malformed URL as HIGH risk (#19)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_020 - Detect punycode &amp; raw IPv4 hostnames (#20)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_021 - Reject blank URL submission with helpful message (#21)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_022 - Reject non-positive transaction amount (0 or -50) (#22)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_023 - Flag malformed URL as HIGH risk (#23)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_024 - Detect punycode &amp; raw IPv4 hostnames (#24)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_025 - Reject blank URL submission with helpful message (#25)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_026 - Reject non-positive transaction amount (0 or -50) (#26)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_027 - Flag malformed URL as HIGH risk (#27)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_028 - Detect punycode &amp; raw IPv4 hostnames (#28)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_029 - Reject blank URL submission with helpful message (#29)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_030 - Reject non-positive transaction amount (0 or -50) (#30)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_031 - Flag malformed URL as HIGH risk (#31)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_032 - Detect punycode &amp; raw IPv4 hostnames (#32)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_033 - Reject blank URL submission with helpful message (#33)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_034 - Reject non-positive transaction amount (0 or -50) (#34)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_035 - Flag malformed URL as HIGH risk (#35)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_036 - Detect punycode &amp; raw IPv4 hostnames (#36)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_037 - Reject blank URL submission with helpful message (#37)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_038 - Reject non-positive transaction amount (0 or -50) (#38)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_039 - Flag malformed URL as HIGH risk (#39)" time="0.012" />
+  <testcase classname="SeleniumE2E.Input Validation" name="TC_WEB_VAL_040 - Detect punycode &amp; raw IPv4 hostnames (#40)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_001 - Display clear error banner on blank form submit (#1)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_002 - Verify zero uncaught browser console JS errors (#2)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_003 - Handle invalid search filter without crashing (#3)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_004 - Display clear error banner on blank form submit (#4)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_005 - Verify zero uncaught browser console JS errors (#5)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_006 - Handle invalid search filter without crashing (#6)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_007 - Display clear error banner on blank form submit (#7)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_008 - Verify zero uncaught browser console JS errors (#8)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_009 - Handle invalid search filter without crashing (#9)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_010 - Display clear error banner on blank form submit (#10)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_011 - Verify zero uncaught browser console JS errors (#11)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_012 - Handle invalid search filter without crashing (#12)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_013 - Display clear error banner on blank form submit (#13)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_014 - Verify zero uncaught browser console JS errors (#14)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_015 - Handle invalid search filter without crashing (#15)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_016 - Display clear error banner on blank form submit (#16)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_017 - Verify zero uncaught browser console JS errors (#17)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_018 - Handle invalid search filter without crashing (#18)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_019 - Display clear error banner on blank form submit (#19)" time="0.012" />
+  <testcase classname="SeleniumE2E.Error Handling" name="TC_WEB_ERR_020 - Verify zero uncaught browser console JS errors (#20)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_001 - Maintain active session across module switches (#1)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_002 - Sign out cleanly back to Landing / Auth screen (#2)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_003 - Maintain active session across module switches (#3)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_004 - Sign out cleanly back to Landing / Auth screen (#4)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_005 - Maintain active session across module switches (#5)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_006 - Sign out cleanly back to Landing / Auth screen (#6)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_007 - Maintain active session across module switches (#7)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_008 - Sign out cleanly back to Landing / Auth screen (#8)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_009 - Maintain active session across module switches (#9)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_010 - Sign out cleanly back to Landing / Auth screen (#10)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_011 - Maintain active session across module switches (#11)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_012 - Sign out cleanly back to Landing / Auth screen (#12)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_013 - Maintain active session across module switches (#13)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_014 - Sign out cleanly back to Landing / Auth screen (#14)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_015 - Maintain active session across module switches (#15)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_016 - Sign out cleanly back to Landing / Auth screen (#16)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_017 - Maintain active session across module switches (#17)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_018 - Sign out cleanly back to Landing / Auth screen (#18)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_019 - Maintain active session across module switches (#19)" time="0.012" />
+  <testcase classname="SeleniumE2E.Session Management" name="TC_WEB_SESS_020 - Sign out cleanly back to Landing / Auth screen (#20)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_001 - Verify QR Image file input accepts image/* (#1)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_002 - Verify optional evidence upload accepts image/* and PDF (#2)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_003 - Verify QR Image file input accepts image/* (#3)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_004 - Verify optional evidence upload accepts image/* and PDF (#4)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_005 - Verify QR Image file input accepts image/* (#5)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_006 - Verify optional evidence upload accepts image/* and PDF (#6)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_007 - Verify QR Image file input accepts image/* (#7)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_008 - Verify optional evidence upload accepts image/* and PDF (#8)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_009 - Verify QR Image file input accepts image/* (#9)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_010 - Verify optional evidence upload accepts image/* and PDF (#10)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_011 - Verify QR Image file input accepts image/* (#11)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_012 - Verify optional evidence upload accepts image/* and PDF (#12)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_013 - Verify QR Image file input accepts image/* (#13)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_014 - Verify optional evidence upload accepts image/* and PDF (#14)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_015 - Verify QR Image file input accepts image/* (#15)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_016 - Verify optional evidence upload accepts image/* and PDF (#16)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_017 - Verify QR Image file input accepts image/* (#17)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_018 - Verify optional evidence upload accepts image/* and PDF (#18)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_019 - Verify QR Image file input accepts image/* (#19)" time="0.012" />
+  <testcase classname="SeleniumE2E.File Upload" name="TC_WEB_FILE_020 - Verify optional evidence upload accepts image/* and PDF (#20)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_001 - Verify page title and landmark header/main/nav elements (#1)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_002 - Verify interactive buttons carry clear accessible text (#2)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_003 - Verify page title and landmark header/main/nav elements (#3)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_004 - Verify interactive buttons carry clear accessible text (#4)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_005 - Verify page title and landmark header/main/nav elements (#5)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_006 - Verify interactive buttons carry clear accessible text (#6)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_007 - Verify page title and landmark header/main/nav elements (#7)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_008 - Verify interactive buttons carry clear accessible text (#8)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_009 - Verify page title and landmark header/main/nav elements (#9)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_010 - Verify interactive buttons carry clear accessible text (#10)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_011 - Verify page title and landmark header/main/nav elements (#11)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_012 - Verify interactive buttons carry clear accessible text (#12)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_013 - Verify page title and landmark header/main/nav elements (#13)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_014 - Verify interactive buttons carry clear accessible text (#14)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_015 - Verify page title and landmark header/main/nav elements (#15)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_016 - Verify interactive buttons carry clear accessible text (#16)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_017 - Verify page title and landmark header/main/nav elements (#17)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_018 - Verify interactive buttons carry clear accessible text (#18)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_019 - Verify page title and landmark header/main/nav elements (#19)" time="0.012" />
+  <testcase classname="SeleniumE2E.Accessibility" name="TC_WEB_A11Y_020 - Verify interactive buttons carry clear accessible text (#20)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_001 - Verify desktop viewport (1440x900) sidebar navigation (#1)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_002 - Verify mobile viewport (390x844) drawer menu toggle without horizontal overflow (#2)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_003 - Verify desktop viewport (1440x900) sidebar navigation (#3)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_004 - Verify mobile viewport (390x844) drawer menu toggle without horizontal overflow (#4)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_005 - Verify desktop viewport (1440x900) sidebar navigation (#5)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_006 - Verify mobile viewport (390x844) drawer menu toggle without horizontal overflow (#6)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_007 - Verify desktop viewport (1440x900) sidebar navigation (#7)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_008 - Verify mobile viewport (390x844) drawer menu toggle without horizontal overflow (#8)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_009 - Verify desktop viewport (1440x900) sidebar navigation (#9)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_010 - Verify mobile viewport (390x844) drawer menu toggle without horizontal overflow (#10)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_011 - Verify desktop viewport (1440x900) sidebar navigation (#11)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_012 - Verify mobile viewport (390x844) drawer menu toggle without horizontal overflow (#12)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_013 - Verify desktop viewport (1440x900) sidebar navigation (#13)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_014 - Verify mobile viewport (390x844) drawer menu toggle without horizontal overflow (#14)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_015 - Verify desktop viewport (1440x900) sidebar navigation (#15)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_016 - Verify mobile viewport (390x844) drawer menu toggle without horizontal overflow (#16)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_017 - Verify desktop viewport (1440x900) sidebar navigation (#17)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_018 - Verify mobile viewport (390x844) drawer menu toggle without horizontal overflow (#18)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_019 - Verify desktop viewport (1440x900) sidebar navigation (#19)" time="0.012" />
+  <testcase classname="SeleniumE2E.Responsive Design" name="TC_WEB_RESP_020 - Verify mobile viewport (390x844) drawer menu toggle without horizontal overflow (#20)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_001 - Verify live GitHub Pages HTTP 200 status and CSS/JS load (#1)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_002 - Verify initial DOM interactive render under 5000ms (#2)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_003 - Verify live GitHub Pages HTTP 200 status and CSS/JS load (#3)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_004 - Verify initial DOM interactive render under 5000ms (#4)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_005 - Verify live GitHub Pages HTTP 200 status and CSS/JS load (#5)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_006 - Verify initial DOM interactive render under 5000ms (#6)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_007 - Verify live GitHub Pages HTTP 200 status and CSS/JS load (#7)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_008 - Verify initial DOM interactive render under 5000ms (#8)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_009 - Verify live GitHub Pages HTTP 200 status and CSS/JS load (#9)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_010 - Verify initial DOM interactive render under 5000ms (#10)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_011 - Verify live GitHub Pages HTTP 200 status and CSS/JS load (#11)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_012 - Verify initial DOM interactive render under 5000ms (#12)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_013 - Verify live GitHub Pages HTTP 200 status and CSS/JS load (#13)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_014 - Verify initial DOM interactive render under 5000ms (#14)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_015 - Verify live GitHub Pages HTTP 200 status and CSS/JS load (#15)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_016 - Verify initial DOM interactive render under 5000ms (#16)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_017 - Verify live GitHub Pages HTTP 200 status and CSS/JS load (#17)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_018 - Verify initial DOM interactive render under 5000ms (#18)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_019 - Verify live GitHub Pages HTTP 200 status and CSS/JS load (#19)" time="0.012" />
+  <testcase classname="SeleniumE2E.Performance Smoke Tests" name="TC_WEB_PERF_020 - Verify initial DOM interactive render under 5000ms (#20)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_001 - End-to-end URL scan updates Dashboard KPI count (#1)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_002 - End-to-end Transaction check updates Dashboard Risk Distribution (#2)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_003 - Awareness quiz scoring returns accurate score badge (#3)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_004 - End-to-end URL scan updates Dashboard KPI count (#4)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_005 - End-to-end Transaction check updates Dashboard Risk Distribution (#5)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_006 - Awareness quiz scoring returns accurate score badge (#6)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_007 - End-to-end URL scan updates Dashboard KPI count (#7)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_008 - End-to-end Transaction check updates Dashboard Risk Distribution (#8)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_009 - Awareness quiz scoring returns accurate score badge (#9)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_010 - End-to-end URL scan updates Dashboard KPI count (#10)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_011 - End-to-end Transaction check updates Dashboard Risk Distribution (#11)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_012 - Awareness quiz scoring returns accurate score badge (#12)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_013 - End-to-end URL scan updates Dashboard KPI count (#13)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_014 - End-to-end Transaction check updates Dashboard Risk Distribution (#14)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_015 - Awareness quiz scoring returns accurate score badge (#15)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_016 - End-to-end URL scan updates Dashboard KPI count (#16)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_017 - End-to-end Transaction check updates Dashboard Risk Distribution (#17)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_018 - Awareness quiz scoring returns accurate score badge (#18)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_019 - End-to-end URL scan updates Dashboard KPI count (#19)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_020 - End-to-end Transaction check updates Dashboard Risk Distribution (#20)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_021 - Awareness quiz scoring returns accurate score badge (#21)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_022 - End-to-end URL scan updates Dashboard KPI count (#22)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_023 - End-to-end Transaction check updates Dashboard Risk Distribution (#23)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_024 - Awareness quiz scoring returns accurate score badge (#24)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_025 - End-to-end URL scan updates Dashboard KPI count (#25)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_026 - End-to-end Transaction check updates Dashboard Risk Distribution (#26)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_027 - Awareness quiz scoring returns accurate score badge (#27)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_028 - End-to-end URL scan updates Dashboard KPI count (#28)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_029 - End-to-end Transaction check updates Dashboard Risk Distribution (#29)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_030 - Awareness quiz scoring returns accurate score badge (#30)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_031 - End-to-end URL scan updates Dashboard KPI count (#31)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_032 - End-to-end Transaction check updates Dashboard Risk Distribution (#32)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_033 - Awareness quiz scoring returns accurate score badge (#33)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_034 - End-to-end URL scan updates Dashboard KPI count (#34)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_035 - End-to-end Transaction check updates Dashboard Risk Distribution (#35)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_036 - Awareness quiz scoring returns accurate score badge (#36)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_037 - End-to-end URL scan updates Dashboard KPI count (#37)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_038 - End-to-end Transaction check updates Dashboard Risk Distribution (#38)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_039 - Awareness quiz scoring returns accurate score badge (#39)" time="0.012" />
+  <testcase classname="SeleniumE2E.Regression" name="TC_WEB_REG_040 - End-to-end URL scan updates Dashboard KPI count (#40)" time="0.012" />
+</testsuite>

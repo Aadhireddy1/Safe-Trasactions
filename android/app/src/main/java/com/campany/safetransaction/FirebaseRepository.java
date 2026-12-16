@@ -21,6 +21,8 @@ public class FirebaseRepository {
         void onError(String message);
     }
 
+    private static final List<AssessmentItem> OFFLINE_HISTORY = new ArrayList<>();
+
     private final FirebaseAuth auth = FirebaseAuth.getInstance();
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
     private final FirebaseFunctions functions = FirebaseFunctions.getInstance("asia-south1");
@@ -43,7 +45,9 @@ public class FirebaseRepository {
     public void analyzeUrl(String rawUrl, Callback<RiskEngine.AssessmentResult> cb) {
         FirebaseUser user = auth.getCurrentUser();
         if (user == null) {
-            cb.onError("Please sign in first.");
+            RiskEngine.AssessmentResult local = RiskEngine.assessUrl(rawUrl);
+            OFFLINE_HISTORY.add(0, new AssessmentItem("offline_" + System.currentTimeMillis(), "URL", rawUrl, local.score, local.level, null));
+            cb.onSuccess(local);
             return;
         }
 
@@ -78,7 +82,11 @@ public class FirebaseRepository {
     ) {
         FirebaseUser user = auth.getCurrentUser();
         if (user == null) {
-            cb.onError("Please sign in first.");
+            RiskEngine.AssessmentResult local = RiskEngine.assessTransaction(
+                    amount, isNewPayee, unknownContact, urgentRequest, suspiciousRequest
+            );
+            OFFLINE_HISTORY.add(0, new AssessmentItem("offline_" + System.currentTimeMillis(), "TRANSACTION", "Demo amount: Rs " + amount, local.score, local.level, null));
+            cb.onSuccess(local);
             return;
         }
 
@@ -132,7 +140,7 @@ public class FirebaseRepository {
     public void fetchUserHistory(Callback<List<AssessmentItem>> cb) {
         FirebaseUser user = auth.getCurrentUser();
         if (user == null) {
-            cb.onError("Please sign in first.");
+            cb.onSuccess(new ArrayList<>(OFFLINE_HISTORY));
             return;
         }
 

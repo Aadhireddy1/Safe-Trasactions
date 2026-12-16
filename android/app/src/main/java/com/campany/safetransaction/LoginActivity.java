@@ -41,10 +41,15 @@ public class LoginActivity extends AppCompatActivity {
         Button btnLogin = findViewById(R.id.btnLogin);
         Button btnForgot = findViewById(R.id.btnForgotPassword);
         Button btnRegister = findViewById(R.id.btnGoRegister);
+        Button btnOffline = findViewById(R.id.btnOfflineDemo);
 
         btnLogin.setOnClickListener(v -> performLogin());
         btnForgot.setOnClickListener(v -> sendResetEmail());
         btnRegister.setOnClickListener(v -> startActivity(new Intent(this, RegisterActivity.class)));
+        btnOffline.setOnClickListener(v -> {
+            startActivity(new Intent(this, MainActivity.class));
+            finish();
+        });
     }
 
     private void performLogin() {

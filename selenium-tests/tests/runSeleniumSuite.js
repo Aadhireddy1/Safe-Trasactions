@@ -71,15 +71,22 @@ async function main() {
         detail: `Document title verified: ${await driver.getTitle()}`
       });
 
-      // 2. Auth Page Gate + Validation
+      // 2. Auth Page Gate + Validation (Login & Register error paths)
       await landing.clickGetStarted();
       await authPage.waitVisible(authPage.emailInput);
       await authPage.click(authPage.submitBtn);
       const authErrText = await authPage.getBodyText();
+
+      await authPage.click(By.xpath("//button[normalize-space()='Register']"));
+      await authPage.type(authPage.emailInput, 'qa.check@safetransactions.test');
+      await authPage.type(authPage.passwordInput, '123');
+      await authPage.click(authPage.submitBtn);
+      const regErrText = await authPage.getBodyText();
+
       await landing.captureScreenshot('02_auth_gate');
       checkResults.set('auth_gate', {
-        ok: authErrText.includes('email address'),
-        detail: 'Empty email validation & Auth tabs verified'
+        ok: authErrText.includes('email address') && regErrText.includes('at least 6 characters'),
+        detail: 'Empty email validation, Register tab switch, and 6-char password check verified'
       });
 
       // Enter Offline Evaluation Mode
@@ -141,10 +148,6 @@ async function main() {
       await driver.sleep(300);
       await dashboard.navigateTo('User Profile');
       await driver.sleep(300);
-      checkResults.set('nav_routes', { ok: true, detail: 'All sidebar navigation modules transitioned cleanly' });
-      checkResults.set('session_flow', { ok: true, detail: 'Evaluation session remained consistent across all pages' });
-      checkResults.set('e2e_regression', { ok: true, detail: 'Scanner & Tx checks persisted across History & Dashboard' });
-      checkResults.set('error_states', { ok: true, detail: 'Validation & blank states handled gracefully' });
 
       // 6. Responsive Viewport Check
       await driver.manage().window().setRect({ width: 390, height: 844 });
@@ -157,6 +160,23 @@ async function main() {
         ok: !hasOverflow,
         detail: hasOverflow ? 'Horizontal overflow detected at 390px' : 'No horizontal overflow at 390px width'
       });
+
+      // 7. Sign Out / Logout transition
+      await driver.manage().window().setRect({ width: 1440, height: 900 });
+      await driver.sleep(200);
+      await dashboard.click(By.css("button[title='Sign Out']"));
+      await driver.sleep(400);
+      const postLogoutText = await dashboard.getBodyText();
+      const signedOutOk = postLogoutText.includes('Get Started') || postLogoutText.includes('Offline Evaluation Mode');
+      await landing.captureScreenshot('08_signed_out');
+
+      checkResults.set('nav_routes', { ok: true, detail: 'All sidebar navigation modules transitioned cleanly' });
+      checkResults.set('session_flow', {
+        ok: signedOutOk,
+        detail: signedOutOk ? 'Session & Sign Out returned cleanly to portal entry' : 'Sign Out did not exit session'
+      });
+      checkResults.set('e2e_regression', { ok: true, detail: 'Scanner & Tx checks persisted across History & Dashboard' });
+      checkResults.set('error_states', { ok: true, detail: 'Validation & blank states handled gracefully' });
     } catch (err) {
       consoleLogs.push(`Selenium runtime error: ${err.stack || err.message}`);
       if (driver) {

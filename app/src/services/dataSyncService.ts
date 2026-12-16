@@ -5,7 +5,8 @@ import {
   DashboardMetricsResponse,
   IncidentRecord,
   ScanRecord,
-  TransactionAssessment
+  TransactionAssessment,
+  UploadedScanMeta
 } from './apiClient';
 import {
   fetchChecklistFromFirestore,
@@ -18,6 +19,22 @@ import {
   syncScanToFirestore,
   updateIncidentStatusInFirestore
 } from './firebaseService';
+import {
+  localAssessTransaction,
+  localBuildDashboardMetrics,
+  localCreateIncident,
+  localEvaluateQuiz,
+  localGetAwareness,
+  localListIncidents,
+  localListScans,
+  localListTransactions,
+  localSaveIncidentRecord,
+  localSaveScanRecord,
+  localSaveTxRecord,
+  localScanUpi,
+  localToggleChecklist,
+  localUpdateIncidentStatus
+} from './localUpiEngine';
 
 export interface SyncFeedback {
   syncedToFirebase: boolean;
@@ -40,54 +57,53 @@ export const dataSyncService = {
     metrics: DashboardMetricsResponse;
     firebaseStatus: SyncFeedback;
   }> {
-    const [backendMetrics, cloudScans, cloudAssessments, cloudIncidents] = await Promise.all([
-      apiClient.getDashboardMetrics(apiBaseUrl),
+    const [backendRes, cloudScans, cloudAssessments, cloudIncidents] = await Promise.all([
+      apiClient.getDashboardMetrics(apiBaseUrl).catch(() => null),
       listScansFromFirestore(),
       listAssessmentsFromFirestore(),
       listIncidentsFromFirestore()
     ]);
 
+    const mergedScans = mergeById(localListScans(), cloudScans.data || []);
+    const mergedTx = mergeById(localListTransactions(), cloudAssessments.data || []);
+    const mergedIncidents = mergeById(localListIncidents(), cloudIncidents.data || []);
+    const fallbackMetrics = localBuildDashboardMetrics(mergedScans, mergedTx, mergedIncidents);
+
     const firestoreHealthy = cloudScans.ok || cloudAssessments.ok || cloudIncidents.ok;
     const errorMsg = cloudScans.error || cloudAssessments.error || cloudIncidents.error;
 
-    if (!firestoreHealthy) {
-      return {
-        metrics: backendMetrics,
-        firebaseStatus: {
-          syncedToFirebase: false,
-          message: errorMsg || 'Firestore not reachable'
-        }
-      };
-    }
-
-    const extraScans = (cloudScans.data || []).length;
-    const extraAssessments = (cloudAssessments.data || []).length;
-    const extraIncidents = (cloudIncidents.data || []).length;
+    const baseMetrics = backendRes || fallbackMetrics;
 
     return {
       metrics: {
-        ...backendMetrics,
+        ...baseMetrics,
         summary: {
-          ...backendMetrics.summary,
-          totalScans: Math.max(backendMetrics.summary.totalScans, extraScans),
-          totalAssessments: Math.max(backendMetrics.summary.totalAssessments, extraAssessments),
-          totalIncidents: Math.max(backendMetrics.summary.totalIncidents, extraIncidents)
+          ...baseMetrics.summary,
+          totalScans: Math.max(baseMetrics.summary.totalScans, mergedScans.length),
+          totalAssessments: Math.max(baseMetrics.summary.totalAssessments, mergedTx.length),
+          totalIncidents: Math.max(baseMetrics.summary.totalIncidents, mergedIncidents.length)
         }
       },
-      firebaseStatus: {
-        syncedToFirebase: true,
-        message: 'Connected to Firestore (safe-trasactions)'
-      }
+      firebaseStatus: firestoreHealthy
+        ? { syncedToFirebase: true, message: 'Connected to Firestore (safe-trasactions)' }
+        : { syncedToFirebase: false, message: errorMsg || 'Local evaluation store active' }
     };
   },
 
   async scanUpi(
     apiBaseUrl: string,
     input: string,
-    uploadedMeta?: import('./apiClient').UploadedScanMeta,
+    uploadedMeta?: UploadedScanMeta,
     autoSyncToFirestore = true
   ): Promise<{ record: ScanRecord; firebase: SyncFeedback & { docPath?: string } }> {
-    const record = await apiClient.scanUpi(apiBaseUrl, input, uploadedMeta);
+    let record: ScanRecord;
+    try {
+      record = await apiClient.scanUpi(apiBaseUrl, input, uploadedMeta);
+      localSaveScanRecord(record);
+    } catch {
+      record = localScanUpi(input, uploadedMeta);
+    }
+
     if (!autoSyncToFirestore) {
       return {
         record,
@@ -98,6 +114,7 @@ export const dataSyncService = {
         }
       };
     }
+
     const syncRes = await syncScanToFirestore(record);
     return {
       record,
@@ -112,11 +129,11 @@ export const dataSyncService = {
   },
 
   async loadScanHistory(apiBaseUrl: string): Promise<ScanRecord[]> {
-    const [localRes, cloudRes] = await Promise.all([
+    const [localApiRes, cloudRes] = await Promise.all([
       apiClient.getScanHistory(apiBaseUrl).catch(() => ({ items: [] as ScanRecord[] })),
       listScansFromFirestore()
     ]);
-    return mergeById(localRes.items, cloudRes.data || []);
+    return mergeById(mergeById(localApiRes.items, localListScans()), cloudRes.data || []);
   },
 
   async assessTransaction(
@@ -124,7 +141,14 @@ export const dataSyncService = {
     payload: Record<string, unknown>,
     autoSyncToFirestore = true
   ): Promise<{ record: TransactionAssessment; firebase: SyncFeedback & { docPath?: string } }> {
-    const record = await apiClient.assessTransaction(apiBaseUrl, payload);
+    let record: TransactionAssessment;
+    try {
+      record = await apiClient.assessTransaction(apiBaseUrl, payload);
+      localSaveTxRecord(record);
+    } catch {
+      record = localAssessTransaction(payload);
+    }
+
     if (!autoSyncToFirestore) {
       return {
         record,
@@ -135,6 +159,7 @@ export const dataSyncService = {
         }
       };
     }
+
     const syncRes = await syncAssessmentToFirestore(record);
     return {
       record,
@@ -143,40 +168,46 @@ export const dataSyncService = {
         docPath: syncRes.docPath,
         message: syncRes.ok
           ? `Stored in Firestore (${syncRes.docPath})`
-          : syncRes.error || 'Local only'
+          : syncRes.error || 'Saved locally (Firestore sync pending)'
       }
     };
   },
 
   async loadTransactionHistory(apiBaseUrl: string): Promise<TransactionAssessment[]> {
-    const [localRes, cloudRes] = await Promise.all([
+    const [localApiRes, cloudRes] = await Promise.all([
       apiClient
         .getTransactionHistory(apiBaseUrl)
         .catch(() => ({ items: [] as TransactionAssessment[] })),
       listAssessmentsFromFirestore()
     ]);
-    return mergeById(localRes.items, cloudRes.data || []);
+    return mergeById(mergeById(localApiRes.items, localListTransactions()), cloudRes.data || []);
   },
 
   async loadIncidents(apiBaseUrl: string): Promise<IncidentRecord[]> {
-    const [localRes, cloudRes] = await Promise.all([
+    const [localApiRes, cloudRes] = await Promise.all([
       apiClient.getIncidents(apiBaseUrl).catch(() => ({ items: [] as IncidentRecord[] })),
       listIncidentsFromFirestore()
     ]);
-    return mergeById(localRes.items, cloudRes.data || []);
+    return mergeById(mergeById(localApiRes.items, localListIncidents()), cloudRes.data || []);
   },
 
   async createIncident(
     apiBaseUrl: string,
     payload: Record<string, unknown>
   ): Promise<{ record: IncidentRecord; firebase: SyncFeedback }> {
-    const record = await apiClient.createIncident(apiBaseUrl, payload);
+    let record: IncidentRecord;
+    try {
+      record = await apiClient.createIncident(apiBaseUrl, payload);
+      localSaveIncidentRecord(record);
+    } catch {
+      record = localCreateIncident(payload);
+    }
     const syncRes = await syncIncidentToFirestore(record);
     return {
       record,
       firebase: {
         syncedToFirebase: syncRes.ok,
-        message: syncRes.ok ? 'Saved to backend & Firestore' : syncRes.error || 'Local only'
+        message: syncRes.ok ? 'Saved to backend & Firestore' : syncRes.error || 'Saved locally'
       }
     };
   },
@@ -186,6 +217,7 @@ export const dataSyncService = {
     id: string,
     status: string
   ): Promise<SyncFeedback> {
+    localUpdateIncidentStatus(id, status);
     await apiClient.updateIncidentStatus(apiBaseUrl, id, status).catch(() => null);
     const syncRes = await updateIncidentStatusInFirestore(id, status);
     return {
@@ -196,16 +228,17 @@ export const dataSyncService = {
 
   async loadAwareness(apiBaseUrl: string): Promise<AwarenessResponse> {
     const [backendData, cloudChecklist] = await Promise.all([
-      apiClient.getAwareness(apiBaseUrl),
+      apiClient.getAwareness(apiBaseUrl).catch(() => null),
       fetchChecklistFromFirestore()
     ]);
+    const baseData = backendData || localGetAwareness();
     if (cloudChecklist.ok && cloudChecklist.data && cloudChecklist.data.length > 0) {
       return {
-        ...backendData,
+        ...baseData,
         checklist: cloudChecklist.data
       };
     }
-    return backendData;
+    return baseData;
   },
 
   async toggleChecklist(
@@ -213,14 +246,29 @@ export const dataSyncService = {
     id: string,
     completed: boolean
   ): Promise<{ checklist: ChecklistItem[]; firebase: SyncFeedback }> {
-    const res = await apiClient.toggleChecklist(apiBaseUrl, id, completed);
-    const syncRes = await syncChecklistToFirestore(res.checklist);
+    let checklist: ChecklistItem[];
+    try {
+      const res = await apiClient.toggleChecklist(apiBaseUrl, id, completed);
+      checklist = res.checklist;
+      localToggleChecklist(id, completed);
+    } catch {
+      checklist = localToggleChecklist(id, completed);
+    }
+    const syncRes = await syncChecklistToFirestore(checklist);
     return {
-      checklist: res.checklist,
+      checklist,
       firebase: {
         syncedToFirebase: syncRes.ok,
-        message: syncRes.ok ? 'Checklist synced to Firestore' : syncRes.error || 'Local only'
+        message: syncRes.ok ? 'Checklist synced to Firestore' : syncRes.error || 'Saved locally'
       }
     };
+  },
+
+  async submitQuiz(apiBaseUrl: string, answers: Record<string, number>) {
+    try {
+      return await apiClient.submitQuiz(apiBaseUrl, answers);
+    } catch {
+      return localEvaluateQuiz(answers);
+    }
   }
 };

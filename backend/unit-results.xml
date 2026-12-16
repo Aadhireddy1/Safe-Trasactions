@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Unit Tests — API &amp; Security" tests="17" failures="0" errors="0" skipped="0" time="1.31">
+  <testcase classname="backend.api.security" name="API end-to-end health, scan, transaction assessment, incident, and dashboard flow" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="HybridStorageAdapter mirrors writes to Firebase and handles errors gracefully" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="Auth &amp; Cloud Functions enforce request.auth and admin role checks" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="Firestore &amp; Storage rules enforce owner isolation and prevent client role escalation" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="Registration redirects to Sign In before entering dashboard across web &amp; app" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="URL Scanner detects HTTP, embedded credentials, IPv4, punycode &amp; brand keywords" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="Transaction risk engine honors 3-tier classification boundaries (0-29, 30-64, 65-100)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="API error handling returns clean 400 and 404 responses on invalid requests" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="classifyRiskLevel follows 3-tier workflow thresholds (0-29, 30-64, 65-100)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="analyzeUpiInput marks legitimate merchant UPI URI as LOW risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="analyzeUpiInput flags phishing HTTP shortened link with typosquat VPA as HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="analyzeUpiInput flags collect/refund lure URI as HIGH risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="assessTransactionRisk blocks transaction when OTP fraud and screen share are active" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="assessTransactionRisk approves trusted low-amount biometric MFA transaction" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="evaluateQuiz scores answers accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="analyzeUpiInput detects embedded URL credentials, deep subdomains, and brand-keyword domains" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="analyzeUpiInput analyzes Indian phone numbers, foreign numbers, and QR uploaded metadata" time="0.05"></testcase>
+</testsuite>

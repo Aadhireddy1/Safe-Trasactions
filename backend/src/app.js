@@ -21,8 +21,18 @@ function createApp(storage = getStorageAdapter()) {
   app.use('/api', createApiRouter(storage));
 
   app.use((err, _req, res, _next) => {
-    console.error('[API Error]', err.message);
-    res.status(500).json({ error: err.message || 'Internal server error' });
+    if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
+      return res.status(400).json({ error: 'Malformed JSON request body.' });
+    }
+    const status = Number.isInteger(err.statusCode)
+      ? err.statusCode
+      : Number.isInteger(err.status)
+        ? err.status
+        : 500;
+    if (status >= 500) {
+      console.error('[API Error]', err.message);
+    }
+    res.status(status).json({ error: err.message || 'Internal server error' });
   });
 
   return app;

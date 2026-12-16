@@ -16,8 +16,8 @@ import {
   collection,
   doc,
   Firestore,
-  getDocFromServer,
-  getDocsFromServer,
+  getDoc,
+  getDocs,
   getFirestore,
   limit,
   orderBy,
@@ -111,14 +111,54 @@ export function formatFirebaseAuthError(err: unknown): string {
   return err instanceof Error ? err.message : 'Firebase authentication failed';
 }
 
+const FIRESTORE_TIMEOUT_MS = 900;
+let firestoreBackoffUntil = 0;
+
+function isFirestoreCoolingDown(): boolean {
+  return Date.now() < firestoreBackoffUntil;
+}
+
+function markFirestoreHealthy() {
+  firestoreBackoffUntil = 0;
+}
+
+function markFirestoreDegraded() {
+  firestoreBackoffUntil = Date.now() + 25000;
+}
+
+function withTimeout<T>(promise: Promise<T>, ms = FIRESTORE_TIMEOUT_MS, label = 'Request timed out'): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      markFirestoreDegraded();
+      reject(new Error(label));
+    }, ms);
+    promise
+      .then((val) => {
+        clearTimeout(timer);
+        markFirestoreHealthy();
+        resolve(val);
+      })
+      .catch((err) => {
+        clearTimeout(timer);
+        markFirestoreDegraded();
+        reject(err);
+      });
+  });
+}
+
 export async function checkFirebaseConnection(): Promise<{
   connected: boolean;
   projectId: string;
   code: string;
   message: string;
 }> {
+  markFirestoreHealthy();
   try {
-    await getDocsFromServer(query(collection(firebaseDb, 'upi_scans'), limit(1)));
+    await withTimeout(
+      getDocs(query(collection(firebaseDb, 'upi_scans'), limit(1))),
+      1500,
+      'Firestore server check timed out'
+    );
     return {
       connected: true,
       projectId: firebaseConfig.projectId,
@@ -144,9 +184,9 @@ export async function checkFirebaseConnection(): Promise<{
 export async function ensureUserProfile(user: User, displayName?: string): Promise<UserProfile | null> {
   try {
     const userRef = doc(firebaseDb, 'users', user.uid);
-    const snap = await getDocFromServer(userRef).catch(() => null);
+    const snap = await withTimeout(getDoc(userRef), FIRESTORE_TIMEOUT_MS, 'Profile fetch timed out').catch(() => null);
     if (snap && snap.exists()) {
-      await setDoc(
+      void setDoc(
         userRef,
         stripUndefined({
           email: user.email || snap.data().email || '',
@@ -163,12 +203,16 @@ export async function ensureUserProfile(user: User, displayName?: string): Promi
       displayName: displayName?.trim() || user.displayName || (user.isAnonymous ? 'Guest User' : 'UPI Shield User'),
       role: 'user'
     };
-    await setDoc(userRef, {
-      ...profile,
-      platform: Platform.OS,
-      createdAt: serverTimestamp(),
-      lastLoginAt: serverTimestamp()
-    });
+    await withTimeout(
+      setDoc(userRef, {
+        ...profile,
+        platform: Platform.OS,
+        createdAt: serverTimestamp(),
+        lastLoginAt: serverTimestamp()
+      }),
+      FIRESTORE_TIMEOUT_MS,
+      'Profile write timed out'
+    ).catch(() => null);
     return profile;
   } catch (_err) {
     return null;
@@ -183,13 +227,17 @@ export async function syncUserPreferencesToFirestore(
     return { ok: false, error: 'Sign in to sync preferences to Firestore' };
   }
   try {
-    await setDoc(
-      doc(firebaseDb, 'users', current.uid),
-      stripUndefined({
-        preferences,
-        updatedAt: serverTimestamp()
-      }),
-      { merge: true }
+    await withTimeout(
+      setDoc(
+        doc(firebaseDb, 'users', current.uid),
+        stripUndefined({
+          preferences,
+          updatedAt: serverTimestamp()
+        }),
+        { merge: true }
+      ),
+      FIRESTORE_TIMEOUT_MS,
+      'Firestore preference sync timed out'
     );
     return { ok: true, docPath: `users/${current.uid}` };
   } catch (err) {
@@ -199,7 +247,7 @@ export async function syncUserPreferencesToFirestore(
 
 export async function fetchUserProfile(uid: string): Promise<UserProfile | null> {
   try {
-    const snap = await getDocFromServer(doc(firebaseDb, 'users', uid));
+    const snap = await withTimeout(getDoc(doc(firebaseDb, 'users', uid)), FIRESTORE_TIMEOUT_MS, 'Profile timed out');
     return snap.exists() ? (snap.data() as UserProfile) : null;
   } catch (_err) {
     return null;
@@ -244,8 +292,8 @@ export async function uploadEvidenceFile(file: File): Promise<{
 
 export async function signInWithEmail(email: string, password: string) {
   const cred = await signInWithEmailAndPassword(firebaseAuth, email.trim(), password);
-  await ensureUserProfile(cred.user);
-  await trackFirebaseEvent('login', { method: 'email' });
+  void ensureUserProfile(cred.user);
+  void trackFirebaseEvent('login', { method: 'email' });
   return cred.user;
 }
 
@@ -257,7 +305,7 @@ export async function signUpWithEmail(email: string, password: string, displayNa
       await updateProfile(cred.user, { displayName: displayName.trim() });
     }
     await ensureUserProfile(cred.user, displayName);
-    await trackFirebaseEvent('sign_up', { method: 'email' });
+    void trackFirebaseEvent('sign_up', { method: 'email' });
     await signOut(firebaseAuth);
     return cred.user;
   } finally {
@@ -267,8 +315,8 @@ export async function signUpWithEmail(email: string, password: string, displayNa
 
 export async function signInGuest() {
   const cred = await signInAnonymously(firebaseAuth);
-  await ensureUserProfile(cred.user, 'Guest User');
-  await trackFirebaseEvent('login', { method: 'anonymous' });
+  void ensureUserProfile(cred.user, 'Guest User');
+  void trackFirebaseEvent('login', { method: 'anonymous' });
   return cred.user;
 }
 
@@ -319,17 +367,21 @@ function getUid(): string {
 export async function syncScanToFirestore(record: ScanRecord): Promise<SyncOutcome<ScanRecord>> {
   const docPath = `upi_scans/${record.id}`;
   try {
-    await setDoc(
-      doc(firebaseDb, 'upi_scans', record.id),
-      stripUndefined({
-        ...record,
-        ownerUid: getUid(),
-        platform: Platform.OS,
-        syncedAt: new Date().toISOString()
-      })
+    await withTimeout(
+      setDoc(
+        doc(firebaseDb, 'upi_scans', record.id),
+        stripUndefined({
+          ...record,
+          ownerUid: getUid(),
+          platform: Platform.OS,
+          syncedAt: new Date().toISOString()
+        })
+      ),
+      FIRESTORE_TIMEOUT_MS,
+      'Queued offline — will sync to Firestore when online'
     );
     if (firebaseAuth.currentUser) {
-      await setDoc(
+      void setDoc(
         doc(firebaseDb, 'assessments', record.id),
         stripUndefined({
           uid: firebaseAuth.currentUser.uid,
@@ -346,7 +398,7 @@ export async function syncScanToFirestore(record: ScanRecord): Promise<SyncOutco
         })
       ).catch(() => null);
     }
-    await trackFirebaseEvent('upi_scan_completed', {
+    void trackFirebaseEvent('upi_scan_completed', {
       riskLevel: record.riskLevel,
       riskScore: record.riskScore
     });
@@ -355,15 +407,18 @@ export async function syncScanToFirestore(record: ScanRecord): Promise<SyncOutco
     return {
       ok: false,
       docPath,
-      error: err instanceof Error ? err.message : 'Firestore scan sync failed'
+      error: err instanceof Error ? err.message : 'Firestore scan sync pending'
     };
   }
 }
 
 export async function listScansFromFirestore(): Promise<SyncOutcome<ScanRecord[]>> {
+  if (isFirestoreCoolingDown()) {
+    return { ok: false, error: 'Firestore sync pending (offline cache active)' };
+  }
   try {
     const q = query(collection(firebaseDb, 'upi_scans'), orderBy('createdAt', 'desc'), limit(50));
-    const snap = await getDocsFromServer(q);
+    const snap = await withTimeout(getDocs(q), FIRESTORE_TIMEOUT_MS, 'Firestore scan read timed out');
     const items = snap.docs.map((d) => d.data() as ScanRecord);
     return { ok: true, data: items };
   } catch (err) {
@@ -376,17 +431,21 @@ export async function syncAssessmentToFirestore(
 ): Promise<SyncOutcome<TransactionAssessment>> {
   const docPath = `tx_assessments/${record.id}`;
   try {
-    await setDoc(
-      doc(firebaseDb, 'tx_assessments', record.id),
-      stripUndefined({
-        ...record,
-        ownerUid: getUid(),
-        platform: Platform.OS,
-        syncedAt: new Date().toISOString()
-      })
+    await withTimeout(
+      setDoc(
+        doc(firebaseDb, 'tx_assessments', record.id),
+        stripUndefined({
+          ...record,
+          ownerUid: getUid(),
+          platform: Platform.OS,
+          syncedAt: new Date().toISOString()
+        })
+      ),
+      FIRESTORE_TIMEOUT_MS,
+      'Queued offline — will sync to Firestore when online'
     );
     if (firebaseAuth.currentUser) {
-      await setDoc(
+      void setDoc(
         doc(firebaseDb, 'assessments', record.id),
         stripUndefined({
           uid: firebaseAuth.currentUser.uid,
@@ -402,7 +461,7 @@ export async function syncAssessmentToFirestore(
         })
       ).catch(() => null);
     }
-    await trackFirebaseEvent('tx_risk_assessed', {
+    void trackFirebaseEvent('tx_risk_assessed', {
       riskLevel: record.riskLevel,
       riskScore: record.riskScore
     });
@@ -411,19 +470,22 @@ export async function syncAssessmentToFirestore(
     return {
       ok: false,
       docPath,
-      error: err instanceof Error ? err.message : 'Firestore assessment sync failed'
+      error: err instanceof Error ? err.message : 'Firestore assessment sync pending'
     };
   }
 }
 
 export async function listAssessmentsFromFirestore(): Promise<SyncOutcome<TransactionAssessment[]>> {
+  if (isFirestoreCoolingDown()) {
+    return { ok: false, error: 'Firestore sync pending (offline cache active)' };
+  }
   try {
     const q = query(
       collection(firebaseDb, 'tx_assessments'),
       orderBy('createdAt', 'desc'),
       limit(50)
     );
-    const snap = await getDocsFromServer(q);
+    const snap = await withTimeout(getDocs(q), FIRESTORE_TIMEOUT_MS, 'Firestore assessment read timed out');
     const items = snap.docs.map((d) => d.data() as TransactionAssessment);
     return { ok: true, data: items };
   } catch (err) {
@@ -436,30 +498,37 @@ export async function syncIncidentToFirestore(
 ): Promise<SyncOutcome<IncidentRecord>> {
   const docPath = `incidents/${record.id}`;
   try {
-    await setDoc(
-      doc(firebaseDb, 'incidents', record.id),
-      stripUndefined({
-        ...record,
-        ownerUid: getUid(),
-        platform: Platform.OS,
-        syncedAt: new Date().toISOString()
-      })
+    await withTimeout(
+      setDoc(
+        doc(firebaseDb, 'incidents', record.id),
+        stripUndefined({
+          ...record,
+          ownerUid: getUid(),
+          platform: Platform.OS,
+          syncedAt: new Date().toISOString()
+        })
+      ),
+      FIRESTORE_TIMEOUT_MS,
+      'Queued offline — will sync to Firestore when online'
     );
-    await trackFirebaseEvent('incident_reported', { severity: record.severity });
+    void trackFirebaseEvent('incident_reported', { severity: record.severity });
     return { ok: true, data: record, docPath };
   } catch (err) {
     return {
       ok: false,
       docPath,
-      error: err instanceof Error ? err.message : 'Firestore incident sync failed'
+      error: err instanceof Error ? err.message : 'Firestore incident sync pending'
     };
   }
 }
 
 export async function listIncidentsFromFirestore(): Promise<SyncOutcome<IncidentRecord[]>> {
+  if (isFirestoreCoolingDown()) {
+    return { ok: false, error: 'Firestore sync pending (offline cache active)' };
+  }
   try {
     const q = query(collection(firebaseDb, 'incidents'), orderBy('createdAt', 'desc'), limit(50));
-    const snap = await getDocsFromServer(q);
+    const snap = await withTimeout(getDocs(q), FIRESTORE_TIMEOUT_MS, 'Firestore incident read timed out');
     const items = snap.docs.map((d) => d.data() as IncidentRecord);
     return { ok: true, data: items };
   } catch (err) {
@@ -472,10 +541,14 @@ export async function updateIncidentStatusInFirestore(
   status: string
 ): Promise<SyncOutcome<void>> {
   try {
-    await updateDoc(doc(firebaseDb, 'incidents', id), {
-      status,
-      updatedAt: new Date().toISOString()
-    });
+    await withTimeout(
+      updateDoc(doc(firebaseDb, 'incidents', id), {
+        status,
+        updatedAt: new Date().toISOString()
+      }),
+      FIRESTORE_TIMEOUT_MS,
+      'Firestore update timed out'
+    );
     return { ok: true };
   } catch (err) {
     return {
@@ -489,10 +562,14 @@ export async function syncChecklistToFirestore(
   checklist: ChecklistItem[]
 ): Promise<SyncOutcome<ChecklistItem[]>> {
   try {
-    await setDoc(doc(firebaseDb, 'user_checklists', getUid()), {
-      checklist,
-      updatedAt: new Date().toISOString()
-    });
+    await withTimeout(
+      setDoc(doc(firebaseDb, 'user_checklists', getUid()), {
+        checklist,
+        updatedAt: new Date().toISOString()
+      }),
+      FIRESTORE_TIMEOUT_MS,
+      'Checklist sync timed out'
+    );
     return { ok: true, data: checklist };
   } catch (err) {
     return {
@@ -503,8 +580,15 @@ export async function syncChecklistToFirestore(
 }
 
 export async function fetchChecklistFromFirestore(): Promise<SyncOutcome<ChecklistItem[] | null>> {
+  if (isFirestoreCoolingDown()) {
+    return { ok: false, error: 'Firestore sync pending (offline cache active)' };
+  }
   try {
-    const snap = await getDocFromServer(doc(firebaseDb, 'user_checklists', getUid()));
+    const snap = await withTimeout(
+      getDoc(doc(firebaseDb, 'user_checklists', getUid())),
+      FIRESTORE_TIMEOUT_MS,
+      'Checklist read timed out'
+    );
     if (!snap.exists()) {
       return { ok: true, data: null };
     }

@@ -23,6 +23,7 @@ export const config = {
   excelDir: path.join(ROOT, 'Test Results', 'Excel'),
   htmlDir: path.join(ROOT, 'Test Results', 'HTML'),
   jsonDir: path.join(ROOT, 'Test Results', 'JSON'),
+  xmlDir: path.join(ROOT, 'Test Results', 'XML'),
   screenshotsDir: path.join(ROOT, 'Test Results', 'Screenshots'),
   logsDir: path.join(ROOT, 'Test Results', 'Logs'),
   summaryDir: path.join(ROOT, 'Test Results', 'Summary')

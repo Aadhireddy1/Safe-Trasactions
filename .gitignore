@@ -12,7 +12,9 @@ app/android/app/src/main/assets/index.android.bundle
 backend/unit-test-results.txt
 
 # Android / Gradle
+.gradle/
 android/.gradle/
+app/android/.gradle/
 android/local.properties
 android/app/build/
 android/build/
