@@ -33,6 +33,9 @@ export function AuthPage({ initialMode = 'login', onBack }) {
         await login(email, password);
       } else if (mode === 'register') {
         await register(email, password, displayName);
+        setPassword('');
+        setMode('login');
+        setNotice('Account created successfully! Please sign in with your email and password to enter the application.');
       } else {
         await resetPassword(email);
         setNotice('Password reset instructions have been sent to your email address.');

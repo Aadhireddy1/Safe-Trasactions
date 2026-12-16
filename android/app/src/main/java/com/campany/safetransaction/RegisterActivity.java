@@ -51,9 +51,13 @@ public class RegisterActivity extends AppCompatActivity {
         auth.createUserWithEmailAndPassword(email, pass)
                 .addOnSuccessListener(res -> {
                     new FirebaseRepository().ensureUserProfile(res.getUser(), name);
-                    Intent intent = new Intent(this, MainActivity.class);
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    auth.signOut();
+                    Intent intent = new Intent(this, LoginActivity.class);
+                    intent.putExtra("prefillEmail", email);
+                    intent.putExtra("registeredNotice", "Account created successfully! Please sign in.");
+                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     startActivity(intent);
+                    finish();
                 })
                 .addOnFailureListener(e -> {
                     tvError.setText(e.getMessage());

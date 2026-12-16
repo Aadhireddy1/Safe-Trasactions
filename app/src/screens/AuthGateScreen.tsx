@@ -32,6 +32,7 @@ export function AuthGateScreen({
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const { theme } = useAppSettings();
   const { isDesktop } = useResponsiveLayout();
@@ -48,9 +49,13 @@ export function AuthGateScreen({
     }
     setLoading(true);
     setError(null);
+    setNotice(null);
     try {
       if (mode === 'REGISTER') {
         await signUpWithEmail(cleanEmail, password, displayName);
+        setPassword('');
+        setMode('LOGIN');
+        setNotice('Account created successfully! Please sign in with your email and password to enter the application.');
       } else {
         await signInWithEmail(cleanEmail, password);
       }
@@ -142,6 +147,7 @@ export function AuthGateScreen({
                   onPress={() => {
                     setMode(tab);
                     setError(null);
+                    setNotice(null);
                   }}
                 >
                   <Text style={[styles.modeText, { color: active ? '#FFFFFF' : theme.textSecondary }]}>
@@ -189,6 +195,12 @@ export function AuthGateScreen({
               secureTextEntry
             />
           </View>
+
+          {notice ? (
+            <View style={[styles.noticeBox, { backgroundColor: theme.safeBg, borderColor: theme.safe }]}>
+              <Text style={[styles.noticeText, { color: theme.safe }]}>{notice}</Text>
+            </View>
+          ) : null}
 
           {error ? (
             <View style={[styles.errorBox, { backgroundColor: theme.criticalBg, borderColor: theme.critical }]}>
@@ -359,6 +371,17 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     padding: 10,
     marginBottom: 12
+  },
+  noticeBox: {
+    borderWidth: 1,
+    borderRadius: 10,
+    padding: 10,
+    marginBottom: 12
+  },
+  noticeText: {
+    fontSize: 12,
+    fontWeight: '700',
+    lineHeight: 17
   },
   errorText: {
     fontSize: 12,

@@ -29,6 +29,15 @@ public class LoginActivity extends AppCompatActivity {
         etPassword = findViewById(R.id.etLoginPassword);
         tvStatus = findViewById(R.id.tvLoginStatus);
 
+        String prefillEmail = getIntent().getStringExtra("prefillEmail");
+        String registeredNotice = getIntent().getStringExtra("registeredNotice");
+        if (prefillEmail != null && !prefillEmail.isEmpty()) {
+            etEmail.setText(prefillEmail);
+        }
+        if (registeredNotice != null && !registeredNotice.isEmpty()) {
+            Toast.makeText(this, registeredNotice, Toast.LENGTH_LONG).show();
+        }
+
         Button btnLogin = findViewById(R.id.btnLogin);
         Button btnForgot = findViewById(R.id.btnForgotPassword);
         Button btnRegister = findViewById(R.id.btnGoRegister);

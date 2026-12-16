@@ -90,6 +90,12 @@ export async function trackFirebaseEvent(
   }
 }
 
+let registrationInProgress = false;
+
+export function isRegistrationInProgress(): boolean {
+  return registrationInProgress;
+}
+
 export function subscribeAuthState(callback: (user: User | null) => void) {
   return onAuthStateChanged(firebaseAuth, callback);
 }
@@ -244,13 +250,19 @@ export async function signInWithEmail(email: string, password: string) {
 }
 
 export async function signUpWithEmail(email: string, password: string, displayName?: string) {
-  const cred = await createUserWithEmailAndPassword(firebaseAuth, email.trim(), password);
-  if (displayName && displayName.trim()) {
-    await updateProfile(cred.user, { displayName: displayName.trim() });
+  registrationInProgress = true;
+  try {
+    const cred = await createUserWithEmailAndPassword(firebaseAuth, email.trim(), password);
+    if (displayName && displayName.trim()) {
+      await updateProfile(cred.user, { displayName: displayName.trim() });
+    }
+    await ensureUserProfile(cred.user, displayName);
+    await trackFirebaseEvent('sign_up', { method: 'email' });
+    await signOut(firebaseAuth);
+    return cred.user;
+  } finally {
+    registrationInProgress = false;
   }
-  await ensureUserProfile(cred.user, displayName);
-  await trackFirebaseEvent('sign_up', { method: 'email' });
-  return cred.user;
 }
 
 export async function signInGuest() {

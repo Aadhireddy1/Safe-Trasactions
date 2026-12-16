@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import {
   auth,
   db,
@@ -77,9 +77,13 @@ export function AuthProvider({ children }) {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isDemoMode, setIsDemoMode] = useState(false);
+  const suppressAuthRef = useRef(false);
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
+      if (suppressAuthRef.current) {
+        return;
+      }
       setUser(firebaseUser);
       if (firebaseUser) {
         setIsDemoMode(false);
@@ -101,13 +105,20 @@ export function AuthProvider({ children }) {
   };
 
   const register = async (email, password, displayName) => {
-    const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
-    if (displayName?.trim()) {
-      await updateProfile(cred.user, { displayName: displayName.trim() });
+    suppressAuthRef.current = true;
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
+      if (displayName?.trim()) {
+        await updateProfile(cred.user, { displayName: displayName.trim() });
+      }
+      await ensureUserDoc(cred.user, displayName?.trim());
+      await signOut(auth);
+      setUser(null);
+      setProfile(null);
+      return cred.user;
+    } finally {
+      suppressAuthRef.current = false;
     }
-    const userDoc = await ensureUserDoc(cred.user, displayName?.trim());
-    setProfile(userDoc);
-    return cred.user;
   };
 
   const resetPassword = async (email) => {

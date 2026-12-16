@@ -11,7 +11,11 @@ import {
 import type { User } from 'firebase/auth';
 import { getDefaultApiBaseUrl } from './src/config/apiConfig';
 import { AppSettingsProvider, useAppSettings } from './src/context/AppSettingsContext';
-import { subscribeAuthState, trackFirebaseEvent } from './src/services/firebaseService';
+import {
+  isRegistrationInProgress,
+  subscribeAuthState,
+  trackFirebaseEvent
+} from './src/services/firebaseService';
 import { useResponsiveLayout } from './src/components/UiComponents';
 import { DashboardScreen } from './src/screens/DashboardScreen';
 import { ScannerScreen } from './src/screens/ScannerScreen';
@@ -57,6 +61,9 @@ function AppShell() {
 
   useEffect(() => {
     const unsubscribe = subscribeAuthState((authUser) => {
+      if (isRegistrationInProgress()) {
+        return;
+      }
       setUser(authUser);
       setAuthResolved(true);
       if (authUser) {
