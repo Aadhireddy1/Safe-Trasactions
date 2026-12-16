@@ -30,20 +30,20 @@ export function DashboardScreen({
   refreshToken: number;
   onNavigateTab?: (tab: 'scanner' | 'analyzer' | 'incidents' | 'history' | 'awareness') => void;
 }) {
-  const [data, setData] = useState<DashboardMetricsResponse | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<DashboardMetricsResponse>(() => dataSyncService.getLocalDashboardSnapshot());
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { isDesktop } = useResponsiveLayout();
   const { theme, t } = useAppSettings();
 
   const loadMetrics = useCallback(async () => {
-    setLoading(true);
     setError(null);
+    setData(dataSyncService.getLocalDashboardSnapshot());
     try {
       const res = await dataSyncService.loadDashboard(apiBaseUrl);
       setData(res.metrics);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to reach backend API.');
+      setError(err instanceof Error ? err.message : null);
     } finally {
       setLoading(false);
     }

@@ -117,11 +117,17 @@ async function runLiveAppiumChecks() {
     results.set('splash_session_contract', { ok: loginVisible, detail: 'SplashActivity transitioned cleanly to LoginActivity' });
     results.set('auth_screen_contract', { ok: loginVisible, detail: 'Live Appium verified LoginActivity fields rendered on Android Emulator' });
 
-    // 2. RegisterActivity screen check & back to Login
+    // 2. RegisterActivity screen check, empty validation check & back to Login
     await (await scrollToId('btnGoRegister')).click();
     const regEmail = await waitEl('id:com.campany.safetransaction:id/etRegEmail');
-    const regVisible = await regEmail.isDisplayed();
-    results.set('register_screen_contract', { ok: regVisible, detail: 'Live Appium verified RegisterActivity registration form rendered' });
+    await (await scrollToId('btnRegister')).click();
+    const regErrEl = await waitEl('id:com.campany.safetransaction:id/tvRegError');
+    const regErrVisible = await regErrEl.isDisplayed();
+    const regVisible = (await regEmail.isDisplayed()) && regErrVisible;
+    results.set('register_screen_contract', {
+      ok: regVisible,
+      detail: 'Live Appium verified RegisterActivity form & empty-field validation error'
+    });
     await (await scrollToId('btnBackLogin')).click();
 
     // 3. Offline Evaluation Mode -> MainActivity + HomeFragment

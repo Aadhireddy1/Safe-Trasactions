@@ -110,8 +110,11 @@ async function main() {
       await landing.captureScreenshot('04_url_scanner_phishing');
 
       checkResults.set('scanner_validation', {
-        ok: blankScanText.includes('Enter a payment URL') && phishingScanText.includes('HIGH RISK'),
-        detail: 'Blank check & phishing URL scored HIGH RISK'
+        ok:
+          blankScanText.includes('Enter a payment URL') &&
+          phishingScanText.includes('HIGH RISK') &&
+          /\b([6-9]\d|100)\b/.test(phishingScanText),
+        detail: 'Blank check, risk score (65-100), & phishing URL scored HIGH RISK'
       });
       checkResults.set('qr_upload_present', {
         ok: (await driver.findElements(By.css("input[type='file']"))).length >= 2,
@@ -130,8 +133,8 @@ async function main() {
       );
       await landing.captureScreenshot('05_transaction_risk');
       checkResults.set('scanner_tx_forms', {
-        ok: txText.includes('HIGH RISK') && sensitiveInputs.length === 0,
-        detail: 'Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs'
+        ok: txText.includes('HIGH RISK') && /\b([6-9]\d|100)\b/.test(txText) && sensitiveInputs.length === 0,
+        detail: 'Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs'
       });
 
       // 5. History, Awareness & Profile Navigation
@@ -146,8 +149,11 @@ async function main() {
 
       await dashboard.navigateTo('Security Awareness');
       await driver.sleep(300);
+      const awarenessText = await dashboard.getBodyText();
       await dashboard.navigateTo('User Profile');
       await driver.sleep(300);
+      const profileText = await dashboard.getBodyText();
+      const navContentOk = awarenessText.includes('Phishing') && profileText.includes('Account');
 
       // 6. Responsive Viewport Check
       await driver.manage().window().setRect({ width: 390, height: 844 });
@@ -170,7 +176,10 @@ async function main() {
       const signedOutOk = postLogoutText.includes('Get Started') || postLogoutText.includes('Offline Evaluation Mode');
       await landing.captureScreenshot('08_signed_out');
 
-      checkResults.set('nav_routes', { ok: true, detail: 'All sidebar navigation modules transitioned cleanly' });
+      checkResults.set('nav_routes', {
+        ok: navContentOk,
+        detail: 'All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified'
+      });
       checkResults.set('session_flow', {
         ok: signedOutOk,
         detail: signedOutOk ? 'Session & Sign Out returned cleanly to portal entry' : 'Sign Out did not exit session'

@@ -101,7 +101,14 @@ export function ScannerScreen({
         apiBaseUrl,
         target,
         metaToSend,
-        prefs.autoSyncFirebase
+        prefs.autoSyncFirebase,
+        (cloud) => {
+          setSyncInfo({
+            synced: cloud.syncedToFirebase,
+            message: cloud.message,
+            docPath: cloud.docPath
+          });
+        }
       );
       setResult(record);
       setSyncInfo({

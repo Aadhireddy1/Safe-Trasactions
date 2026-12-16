@@ -111,7 +111,7 @@ export function formatFirebaseAuthError(err: unknown): string {
   return err instanceof Error ? err.message : 'Firebase authentication failed';
 }
 
-const FIRESTORE_TIMEOUT_MS = 900;
+const FIRESTORE_TIMEOUT_MS = 750;
 let firestoreBackoffUntil = 0;
 
 function isFirestoreCoolingDown(): boolean {
@@ -123,7 +123,7 @@ function markFirestoreHealthy() {
 }
 
 function markFirestoreDegraded() {
-  firestoreBackoffUntil = Date.now() + 25000;
+  firestoreBackoffUntil = Date.now() + 45000;
 }
 
 function withTimeout<T>(promise: Promise<T>, ms = FIRESTORE_TIMEOUT_MS, label = 'Request timed out'): Promise<T> {

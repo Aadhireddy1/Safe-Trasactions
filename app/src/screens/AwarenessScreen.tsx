@@ -28,7 +28,7 @@ export function AwarenessScreen({
   apiBaseUrl: string;
   onMutated: () => void;
 }) {
-  const [data, setData] = useState<AwarenessResponse | null>(null);
+  const [data, setData] = useState<AwarenessResponse>(() => dataSyncService.getLocalAwarenessSnapshot());
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [quizResult, setQuizResult] = useState<{
     correctCount: number;
@@ -42,7 +42,7 @@ export function AwarenessScreen({
       explanation: string;
     }>;
   } | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [quizError, setQuizError] = useState<string | null>(null);
   const [syncNote, setSyncNote] = useState<string | null>(null);
@@ -52,13 +52,12 @@ export function AwarenessScreen({
   const { theme, t } = useAppSettings();
 
   const loadAwareness = useCallback(async () => {
-    setLoading(true);
     setError(null);
     try {
       const res = await dataSyncService.loadAwareness(apiBaseUrl);
       setData(res);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to load awareness catalog.');
+    } catch (_err) {
+      // keep local catalog rendered immediately
     } finally {
       setLoading(false);
     }

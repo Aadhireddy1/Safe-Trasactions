@@ -47,9 +47,9 @@ export function IncidentsScreen({
   const [description, setDescription] = useState('');
   const [severity, setSeverity] = useState('HIGH');
 
-  const [incidents, setIncidents] = useState<IncidentRecord[]>([]);
+  const [incidents, setIncidents] = useState<IncidentRecord[]>(() => dataSyncService.getLocalIncidentsSnapshot());
   const [evidenceFile, setEvidenceFile] = useState<File | null>(null);
-  const [loadingList, setLoadingList] = useState(true);
+  const [loadingList, setLoadingList] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [syncNote, setSyncNote] = useState<string | null>(null);
@@ -61,7 +61,7 @@ export function IncidentsScreen({
   const { theme, t } = useAppSettings();
 
   const loadIncidents = useCallback(async () => {
-    setLoadingList(true);
+    setIncidents(dataSyncService.getLocalIncidentsSnapshot());
     try {
       const items = await dataSyncService.loadIncidents(apiBaseUrl);
       setIncidents(items);
@@ -112,16 +112,27 @@ export function IncidentsScreen({
         evidenceName = upload.fileName || evidenceFile.name;
       }
 
-      const { record, firebase } = await dataSyncService.createIncident(apiBaseUrl, {
-        title,
-        category,
-        vpaOrUrl,
-        amountAtRisk: Number(amountAtRisk) || 0,
-        description,
-        severity,
-        evidenceUrl,
-        evidenceName
-      });
+      const { record, firebase } = await dataSyncService.createIncident(
+        apiBaseUrl,
+        {
+          title,
+          category,
+          vpaOrUrl,
+          amountAtRisk: Number(amountAtRisk) || 0,
+          description,
+          severity,
+          evidenceUrl,
+          evidenceName
+        },
+        (cloud) => {
+          setSyncNote(
+            evidenceUrl
+              ? `${cloud.message} (incidents/${record.id}) • Evidence uploaded`
+              : `${cloud.message} (incidents/${record.id})`
+          );
+        }
+      );
+      setIncidents((prev) => [record, ...prev.filter((i) => i.id !== record.id)]);
       setTitle('');
       setVpaOrUrl('');
       setAmountAtRisk('');
@@ -132,7 +143,6 @@ export function IncidentsScreen({
           ? `${firebase.message} (incidents/${record.id}) • Evidence uploaded`
           : `${firebase.message} (incidents/${record.id})`
       );
-      await loadIncidents();
       onMutated();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to submit incident');

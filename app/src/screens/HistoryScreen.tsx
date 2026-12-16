@@ -65,6 +65,40 @@ function downloadWebFile(filename: string, content: string, mimeType: string) {
   URL.revokeObjectURL(url);
 }
 
+function buildUnifiedItems(scans: ScanRecord[], transactions: TransactionAssessment[]): UnifiedHistoryItem[] {
+  const scanItems: UnifiedHistoryItem[] = scans.map((s: ScanRecord) => ({
+    id: s.id,
+    kind: 'SCAN',
+    subType: s.inputType,
+    title: s.uploadedMeta?.fileName ? `${s.uploadedMeta.fileName} (${s.input})` : s.input,
+    riskScore: s.riskScore,
+    riskLevel: normalizeRiskTier(s.riskLevel, s.riskScore),
+    summary: s.recommendedAction || `${s.inputType} security inspection`,
+    reasons: (s.findings || []).map((f) => f.message),
+    createdAt: s.createdAt,
+    storagePath: `upi_scans/${s.id}`
+  }));
+
+  const txItems: UnifiedHistoryItem[] = transactions.map((tx: TransactionAssessment) => ({
+    id: tx.id,
+    kind: 'TRANSACTION',
+    subType: tx.transactionType,
+    title: `${tx.payeeVpa} • Rs ${tx.amount}`,
+    riskScore: tx.riskScore,
+    riskLevel: normalizeRiskTier(tx.riskLevel, tx.riskScore),
+    summary: `Recommendation: ${tx.recommendation.replace(/_/g, ' ')} • Protection ${tx.protectionScore}%`,
+    reasons: tx.explanation && tx.explanation.length > 0 ? tx.explanation : tx.flags,
+    createdAt: tx.createdAt,
+    storagePath: `tx_assessments/${tx.id}`
+  }));
+
+  return [...scanItems, ...txItems].sort((a, b) => {
+    const ta = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+    const tb = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+    return tb - ta;
+  });
+}
+
 export function HistoryScreen({
   apiBaseUrl,
   refreshToken
@@ -72,8 +106,13 @@ export function HistoryScreen({
   apiBaseUrl: string;
   refreshToken: number;
 }) {
-  const [items, setItems] = useState<UnifiedHistoryItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [items, setItems] = useState<UnifiedHistoryItem[]>(() =>
+    buildUnifiedItems(
+      dataSyncService.getLocalScanHistorySnapshot(),
+      dataSyncService.getLocalTransactionHistorySnapshot()
+    )
+  );
+  const [loading, setLoading] = useState(false);
   const [sourceFilter, setSourceFilter] = useState<'ALL' | 'SCAN' | 'TRANSACTION'>('ALL');
   const [tierFilter, setTierFilter] = useState<'ALL' | 'LOW' | 'MEDIUM' | 'HIGH'>('ALL');
   const [searchTerm, setSearchTerm] = useState('');
@@ -84,45 +123,18 @@ export function HistoryScreen({
   const { isDesktop } = useResponsiveLayout();
 
   const loadHistory = useCallback(async () => {
-    setLoading(true);
+    setItems(
+      buildUnifiedItems(
+        dataSyncService.getLocalScanHistorySnapshot(),
+        dataSyncService.getLocalTransactionHistorySnapshot()
+      )
+    );
     try {
       const [scans, transactions] = await Promise.all([
         dataSyncService.loadScanHistory(apiBaseUrl),
         dataSyncService.loadTransactionHistory(apiBaseUrl)
       ]);
-
-      const scanItems: UnifiedHistoryItem[] = scans.map((s: ScanRecord) => ({
-        id: s.id,
-        kind: 'SCAN',
-        subType: s.inputType,
-        title: s.uploadedMeta?.fileName ? `${s.uploadedMeta.fileName} (${s.input})` : s.input,
-        riskScore: s.riskScore,
-        riskLevel: normalizeRiskTier(s.riskLevel, s.riskScore),
-        summary: s.recommendedAction || `${s.inputType} security inspection`,
-        reasons: (s.findings || []).map((f) => f.message),
-        createdAt: s.createdAt,
-        storagePath: `upi_scans/${s.id}`
-      }));
-
-      const txItems: UnifiedHistoryItem[] = transactions.map((tx: TransactionAssessment) => ({
-        id: tx.id,
-        kind: 'TRANSACTION',
-        subType: tx.transactionType,
-        title: `${tx.payeeVpa} • Rs ${tx.amount}`,
-        riskScore: tx.riskScore,
-        riskLevel: normalizeRiskTier(tx.riskLevel, tx.riskScore),
-        summary: `Recommendation: ${tx.recommendation.replace(/_/g, ' ')} • Protection ${tx.protectionScore}%`,
-        reasons: tx.explanation && tx.explanation.length > 0 ? tx.explanation : tx.flags,
-        createdAt: tx.createdAt,
-        storagePath: `tx_assessments/${tx.id}`
-      }));
-
-      const merged = [...scanItems, ...txItems].sort((a, b) => {
-        const ta = a.createdAt ? new Date(a.createdAt).getTime() : 0;
-        const tb = b.createdAt ? new Date(b.createdAt).getTime() : 0;
-        return tb - ta;
-      });
-      setItems(merged);
+      setItems(buildUnifiedItems(scans, transactions));
     } finally {
       setLoading(false);
     }

@@ -144,10 +144,16 @@ export interface AwarenessResponse {
   checklist: ChecklistItem[];
 }
 
-const API_TIMEOUT_MS = 1000;
+const API_TIMEOUT_MS = 600;
+const apiBackoffMap = new Map<string, number>();
 
 async function requestJson<T>(baseUrl: string, path: string, options?: RequestInit): Promise<T> {
   const cleanBase = baseUrl.replace(/\/+$/, '');
+  const now = Date.now();
+  const blockedUntil = apiBackoffMap.get(cleanBase) || 0;
+  if (path !== '/health' && now < blockedUntil) {
+    throw new Error('Local API offline — using embedded security engine');
+  }
   const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timer = controller ? setTimeout(() => controller.abort(), API_TIMEOUT_MS) : null;
   try {
@@ -156,11 +162,17 @@ async function requestJson<T>(baseUrl: string, path: string, options?: RequestIn
       ...options,
       signal: controller ? controller.signal : undefined
     });
+    apiBackoffMap.delete(cleanBase);
     const body = await res.json().catch(() => ({}));
     if (!res.ok) {
       throw new Error(body.error || `Request failed with HTTP ${res.status}`);
     }
     return body as T;
+  } catch (err) {
+    if (err instanceof Error && (err.name === 'AbortError' || err.message.includes('Failed to fetch') || err.message.includes('NetworkError'))) {
+      apiBackoffMap.set(cleanBase, Date.now() + 20000);
+    }
+    throw err;
   } finally {
     if (timer) clearTimeout(timer);
   }

@@ -2,7 +2,7 @@ const path = require('path');
 
 const config = {
   port: Number(process.env.PORT) || 4000,
-  host: process.env.HOST || '0.0.0.0',
+  host: process.env.HOST || undefined,
   dataMode: process.env.DATA_MODE || 'hybrid', // 'local' | 'hybrid' | 'firebase'
   firebaseProjectId: process.env.FIREBASE_PROJECT_ID || 'safe-trasactions',
   firebaseConfig: {

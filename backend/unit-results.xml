@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="Unit Tests — API &amp; Security" tests="17" failures="0" errors="0" skipped="0" time="1.31">
+<testsuite name="Unit Tests — API &amp; Security" tests="19" failures="0" errors="0" skipped="0" time="1.3">
   <testcase classname="backend.api.security" name="API end-to-end health, scan, transaction assessment, incident, and dashboard flow" time="0.05"></testcase>
   <testcase classname="backend.api.security" name="HybridStorageAdapter mirrors writes to Firebase and handles errors gracefully" time="0.05"></testcase>
   <testcase classname="backend.api.security" name="Auth &amp; Cloud Functions enforce request.auth and admin role checks" time="0.05"></testcase>
@@ -8,6 +8,8 @@
   <testcase classname="backend.api.security" name="URL Scanner detects HTTP, embedded credentials, IPv4, punycode &amp; brand keywords" time="0.05"></testcase>
   <testcase classname="backend.api.security" name="Transaction risk engine honors 3-tier classification boundaries (0-29, 30-64, 65-100)" time="0.05"></testcase>
   <testcase classname="backend.api.security" name="API error handling returns clean 400 and 404 responses on invalid requests" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="Phone number &amp; typosquatted VPA phishing detection flags high-risk social engineering" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="Auth login, logout, and reset password flows exist across web &amp; Android apps" time="0.05"></testcase>
   <testcase classname="backend.api.security" name="classifyRiskLevel follows 3-tier workflow thresholds (0-29, 30-64, 65-100)" time="0.05"></testcase>
   <testcase classname="backend.api.security" name="analyzeUpiInput marks legitimate merchant UPI URI as LOW risk" time="0.05"></testcase>
   <testcase classname="backend.api.security" name="analyzeUpiInput flags phishing HTTP shortened link with typosquat VPA as HIGH" time="0.05"></testcase>

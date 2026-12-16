@@ -1,10 +1,10 @@
 {
-  "executedAt": "2026-12-16T20:29:27.756Z",
+  "executedAt": "2026-12-16T21:09:30.143Z",
   "deployment": {
     "baseUrl": "https://aadhireddy1.github.io/Safe-Trasactions/",
     "httpStatus": 200,
     "ok": true,
-    "loadMs": 657,
+    "loadMs": 792,
     "error": null
   },
   "metrics": {
@@ -14,7 +14,7 @@
     "failed": 0,
     "skipped": 0,
     "passRate": 100,
-    "durationSec": 10.42,
+    "durationSec": 10.28,
     "moduleBreakdown": [
       {
         "module": "Authentication",
@@ -1328,7 +1328,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1343,7 +1343,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1358,7 +1358,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1373,7 +1373,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1388,7 +1388,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1403,7 +1403,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1418,7 +1418,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1433,7 +1433,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1448,7 +1448,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1463,7 +1463,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1478,7 +1478,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1493,7 +1493,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1508,7 +1508,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1523,7 +1523,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1538,7 +1538,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1553,7 +1553,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1568,7 +1568,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1583,7 +1583,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1598,7 +1598,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1613,7 +1613,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1628,7 +1628,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1643,7 +1643,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1658,7 +1658,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1673,7 +1673,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1688,7 +1688,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1703,7 +1703,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1718,7 +1718,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1733,7 +1733,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1748,7 +1748,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -1763,7 +1763,7 @@
       "checkKey": "nav_routes",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "All sidebar navigation modules transitioned cleanly",
+      "actualResult": "All sidebar navigation modules (Dashboard, Scanner, Tx, History, Awareness, Profile) verified",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2528,7 +2528,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2543,7 +2543,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2558,7 +2558,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2573,7 +2573,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2588,7 +2588,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2603,7 +2603,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2618,7 +2618,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2633,7 +2633,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2648,7 +2648,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2663,7 +2663,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2678,7 +2678,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2693,7 +2693,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2708,7 +2708,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2723,7 +2723,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2738,7 +2738,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2753,7 +2753,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2768,7 +2768,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2783,7 +2783,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2798,7 +2798,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2813,7 +2813,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2828,7 +2828,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2843,7 +2843,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2858,7 +2858,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2873,7 +2873,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2888,7 +2888,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2903,7 +2903,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2918,7 +2918,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2933,7 +2933,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2948,7 +2948,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2963,7 +2963,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2978,7 +2978,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -2993,7 +2993,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -3008,7 +3008,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -3023,7 +3023,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -3038,7 +3038,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -3053,7 +3053,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -3068,7 +3068,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -3083,7 +3083,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -3098,7 +3098,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -3113,7 +3113,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -3128,7 +3128,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -3143,7 +3143,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -3158,7 +3158,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -3173,7 +3173,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -3188,7 +3188,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -3203,7 +3203,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -3218,7 +3218,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -3233,7 +3233,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -3248,7 +3248,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -3263,7 +3263,7 @@
       "checkKey": "scanner_tx_forms",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs",
+      "actualResult": "Scanner & Transaction risk forms evaluated HIGH RISK score without requesting PIN/OTP inputs",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4028,7 +4028,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4043,7 +4043,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4058,7 +4058,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4073,7 +4073,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4088,7 +4088,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4103,7 +4103,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4118,7 +4118,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4133,7 +4133,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4148,7 +4148,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4163,7 +4163,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4178,7 +4178,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4193,7 +4193,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4208,7 +4208,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4223,7 +4223,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4238,7 +4238,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4253,7 +4253,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4268,7 +4268,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4283,7 +4283,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4298,7 +4298,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4313,7 +4313,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4328,7 +4328,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4343,7 +4343,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4358,7 +4358,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4373,7 +4373,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4388,7 +4388,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4403,7 +4403,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4418,7 +4418,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4433,7 +4433,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4448,7 +4448,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4463,7 +4463,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4478,7 +4478,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4493,7 +4493,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4508,7 +4508,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4523,7 +4523,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4538,7 +4538,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4553,7 +4553,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4568,7 +4568,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4583,7 +4583,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4598,7 +4598,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -4613,7 +4613,7 @@
       "checkKey": "scanner_validation",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "Blank check & phishing URL scored HIGH RISK",
+      "actualResult": "Blank check, risk score (65-100), & phishing URL scored HIGH RISK",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6128,7 +6128,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6143,7 +6143,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6158,7 +6158,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6173,7 +6173,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6188,7 +6188,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6203,7 +6203,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6218,7 +6218,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6233,7 +6233,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6248,7 +6248,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6263,7 +6263,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6278,7 +6278,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6293,7 +6293,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6308,7 +6308,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6323,7 +6323,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6338,7 +6338,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6353,7 +6353,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6368,7 +6368,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6383,7 +6383,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6398,7 +6398,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6413,7 +6413,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 657ms",
+      "actualResult": "HTTP 200 in 792ms",
       "failureReason": "",
       "screenshot": ""
     },

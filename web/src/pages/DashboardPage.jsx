@@ -21,7 +21,7 @@ import {
   CartesianGrid
 } from 'recharts';
 import { useAuth } from '../context/AuthContext';
-import { fetchUserAssessments } from '../services/assessmentService';
+import { fetchUserAssessments, readLocalAssessmentsSnapshot } from '../services/assessmentService';
 import { RiskBadge } from '../components/RiskBadge';
 
 const RISK_COLORS = {
@@ -31,14 +31,14 @@ const RISK_COLORS = {
 };
 
 export function DashboardPage({ onNavigate }) {
-  const [assessments, setAssessments] = useState([]);
-  const [loading, setLoading] = useState(true);
   const { user, profile, isDemoMode } = useAuth();
+  const [assessments, setAssessments] = useState(() => readLocalAssessmentsSnapshot(user?.uid || profile?.uid));
+  const [loading, setLoading] = useState(false);
 
   const loadData = useCallback(async () => {
-    setLoading(true);
+    const uid = user?.uid || profile?.uid;
+    setAssessments(readLocalAssessmentsSnapshot(uid));
     try {
-      const uid = user?.uid || profile?.uid;
       const items = await fetchUserAssessments(uid, isDemoMode);
       setAssessments(items);
     } finally {

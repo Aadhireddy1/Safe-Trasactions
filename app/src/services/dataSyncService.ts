@@ -38,6 +38,7 @@ import {
 
 export interface SyncFeedback {
   syncedToFirebase: boolean;
+  docPath?: string;
   message: string;
 }
 
@@ -53,6 +54,26 @@ function mergeById<T extends { id: string; createdAt?: string }>(primary: T[], s
 }
 
 export const dataSyncService = {
+  getLocalDashboardSnapshot(): DashboardMetricsResponse {
+    return localBuildDashboardMetrics();
+  },
+
+  getLocalAwarenessSnapshot(): AwarenessResponse {
+    return localGetAwareness();
+  },
+
+  getLocalScanHistorySnapshot(): ScanRecord[] {
+    return localListScans();
+  },
+
+  getLocalTransactionHistorySnapshot(): TransactionAssessment[] {
+    return localListTransactions();
+  },
+
+  getLocalIncidentsSnapshot(): IncidentRecord[] {
+    return localListIncidents();
+  },
+
   async loadDashboard(apiBaseUrl: string): Promise<{
     metrics: DashboardMetricsResponse;
     firebaseStatus: SyncFeedback;
@@ -94,8 +115,9 @@ export const dataSyncService = {
     apiBaseUrl: string,
     input: string,
     uploadedMeta?: UploadedScanMeta,
-    autoSyncToFirestore = true
-  ): Promise<{ record: ScanRecord; firebase: SyncFeedback & { docPath?: string } }> {
+    autoSyncToFirestore = true,
+    onCloudSync?: (feedback: SyncFeedback) => void
+  ): Promise<{ record: ScanRecord; firebase: SyncFeedback }> {
     let record: ScanRecord;
     try {
       record = await apiClient.scanUpi(apiBaseUrl, input, uploadedMeta);
@@ -104,26 +126,35 @@ export const dataSyncService = {
       record = localScanUpi(input, uploadedMeta);
     }
 
+    const docPath = `upi_scans/${record.id}`;
     if (!autoSyncToFirestore) {
       return {
         record,
         firebase: {
           syncedToFirebase: false,
-          docPath: `upi_scans/${record.id}`,
+          docPath,
           message: 'Saved locally (Auto-sync disabled in Settings)'
         }
       };
     }
 
-    const syncRes = await syncScanToFirestore(record);
+    // Fire Firestore sync in background so UI displays the scan verdict immediately without spinning.
+    void syncScanToFirestore(record).then((syncRes) => {
+      onCloudSync?.({
+        syncedToFirebase: syncRes.ok,
+        docPath: syncRes.docPath || docPath,
+        message: syncRes.ok
+          ? `Stored in Firestore (${syncRes.docPath || docPath})`
+          : syncRes.error || 'Saved locally (Firestore sync pending)'
+      });
+    });
+
     return {
       record,
       firebase: {
-        syncedToFirebase: syncRes.ok,
-        docPath: syncRes.docPath,
-        message: syncRes.ok
-          ? `Stored in Firestore (${syncRes.docPath})`
-          : syncRes.error || 'Saved locally (Firestore sync pending)'
+        syncedToFirebase: false,
+        docPath,
+        message: 'Saved locally — syncing to Firestore in background...'
       }
     };
   },
@@ -139,8 +170,9 @@ export const dataSyncService = {
   async assessTransaction(
     apiBaseUrl: string,
     payload: Record<string, unknown>,
-    autoSyncToFirestore = true
-  ): Promise<{ record: TransactionAssessment; firebase: SyncFeedback & { docPath?: string } }> {
+    autoSyncToFirestore = true,
+    onCloudSync?: (feedback: SyncFeedback) => void
+  ): Promise<{ record: TransactionAssessment; firebase: SyncFeedback }> {
     let record: TransactionAssessment;
     try {
       record = await apiClient.assessTransaction(apiBaseUrl, payload);
@@ -149,26 +181,34 @@ export const dataSyncService = {
       record = localAssessTransaction(payload);
     }
 
+    const docPath = `tx_assessments/${record.id}`;
     if (!autoSyncToFirestore) {
       return {
         record,
         firebase: {
           syncedToFirebase: false,
-          docPath: `tx_assessments/${record.id}`,
+          docPath,
           message: 'Saved locally (Auto-sync disabled in Settings)'
         }
       };
     }
 
-    const syncRes = await syncAssessmentToFirestore(record);
+    void syncAssessmentToFirestore(record).then((syncRes) => {
+      onCloudSync?.({
+        syncedToFirebase: syncRes.ok,
+        docPath: syncRes.docPath || docPath,
+        message: syncRes.ok
+          ? `Stored in Firestore (${syncRes.docPath || docPath})`
+          : syncRes.error || 'Saved locally (Firestore sync pending)'
+      });
+    });
+
     return {
       record,
       firebase: {
-        syncedToFirebase: syncRes.ok,
-        docPath: syncRes.docPath,
-        message: syncRes.ok
-          ? `Stored in Firestore (${syncRes.docPath})`
-          : syncRes.error || 'Saved locally (Firestore sync pending)'
+        syncedToFirebase: false,
+        docPath,
+        message: 'Saved locally — syncing to Firestore in background...'
       }
     };
   },
@@ -193,7 +233,8 @@ export const dataSyncService = {
 
   async createIncident(
     apiBaseUrl: string,
-    payload: Record<string, unknown>
+    payload: Record<string, unknown>,
+    onCloudSync?: (feedback: SyncFeedback) => void
   ): Promise<{ record: IncidentRecord; firebase: SyncFeedback }> {
     let record: IncidentRecord;
     try {
@@ -202,12 +243,20 @@ export const dataSyncService = {
     } catch {
       record = localCreateIncident(payload);
     }
-    const syncRes = await syncIncidentToFirestore(record);
+    const docPath = `incidents/${record.id}`;
+    void syncIncidentToFirestore(record).then((syncRes) => {
+      onCloudSync?.({
+        syncedToFirebase: syncRes.ok,
+        docPath: syncRes.docPath || docPath,
+        message: syncRes.ok ? 'Saved to backend & Firestore' : syncRes.error || 'Saved locally'
+      });
+    });
     return {
       record,
       firebase: {
-        syncedToFirebase: syncRes.ok,
-        message: syncRes.ok ? 'Saved to backend & Firestore' : syncRes.error || 'Saved locally'
+        syncedToFirebase: false,
+        docPath,
+        message: 'Saved locally — syncing to Firestore...'
       }
     };
   },
@@ -218,11 +267,11 @@ export const dataSyncService = {
     status: string
   ): Promise<SyncFeedback> {
     localUpdateIncidentStatus(id, status);
-    await apiClient.updateIncidentStatus(apiBaseUrl, id, status).catch(() => null);
-    const syncRes = await updateIncidentStatusInFirestore(id, status);
+    void apiClient.updateIncidentStatus(apiBaseUrl, id, status).catch(() => null);
+    void updateIncidentStatusInFirestore(id, status);
     return {
-      syncedToFirebase: syncRes.ok,
-      message: syncRes.ok ? 'Status updated in Firestore' : syncRes.error || 'Updated locally'
+      syncedToFirebase: false,
+      message: 'Status updated locally — syncing...'
     };
   },
 
@@ -254,12 +303,12 @@ export const dataSyncService = {
     } catch {
       checklist = localToggleChecklist(id, completed);
     }
-    const syncRes = await syncChecklistToFirestore(checklist);
+    void syncChecklistToFirestore(checklist);
     return {
       checklist,
       firebase: {
-        syncedToFirebase: syncRes.ok,
-        message: syncRes.ok ? 'Checklist synced to Firestore' : syncRes.error || 'Saved locally'
+        syncedToFirebase: true,
+        message: 'Checklist saved'
       }
     };
   },

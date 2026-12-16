@@ -104,8 +104,43 @@ test('API error handling returns clean 400 and 404 responses on invalid requests
       body: JSON.stringify({ status: 'RESOLVED' })
     });
     assert.equal(r3.status, 404);
+
+    const r4 = await fetch(`${base}/api/scan/upi`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{invalid'
+    });
+    assert.equal(r4.status, 400);
   } finally {
     await new Promise((r) => server.close(r));
     if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
   }
+});
+
+test('Phone number & typosquatted VPA phishing detection flags high-risk social engineering', () => {
+  const tollFree = analyzeUpiInput('18001234567');
+  assert.ok(tollFree.findings.some((f) => f.code === 'TOLL_FREE_OR_TELEMARKETER'));
+  assert.ok(tollFree.riskScore >= 30);
+
+  const foreign = analyzeUpiInput('+44 7911123456');
+  assert.ok(foreign.findings.some((f) => f.code === 'FOREIGN_PHONE_NUMBER'));
+
+  const spoof = analyzeUpiInput('kyc-refund@paytmm');
+  assert.ok(spoof.findings.some((f) => f.code === 'TYPOSQUAT_PSP'));
+  assert.equal(spoof.riskLevel, 'HIGH');
+});
+
+test('Auth login, logout, and reset password flows exist across web & Android apps', () => {
+  const authPage = fs.readFileSync(path.join(ROOT, 'web', 'src', 'pages', 'AuthPage.jsx'), 'utf8');
+  const loginJava = fs.readFileSync(
+    path.join(ROOT, 'android', 'app', 'src', 'main', 'java', 'com', 'campany', 'safetransaction', 'LoginActivity.java'),
+    'utf8'
+  );
+  const profileJava = fs.readFileSync(
+    path.join(ROOT, 'android', 'app', 'src', 'main', 'java', 'com', 'campany', 'safetransaction', 'ProfileFragment.java'),
+    'utf8'
+  );
+  assert.ok(authPage.includes('resetPassword') && authPage.includes('login'));
+  assert.ok(loginJava.includes('signInWithEmailAndPassword') && loginJava.includes('sendPasswordResetEmail'));
+  assert.ok(profileJava.includes('signOut()'));
 });

@@ -110,7 +110,9 @@ export function TxAnalyzerScreen({
   const [rootedDevice, setRootedDevice] = useState(false);
 
   const [result, setResult] = useState<TransactionAssessment | null>(null);
-  const [history, setHistory] = useState<TransactionAssessment[]>([]);
+  const [history, setHistory] = useState<TransactionAssessment[]>(() =>
+    dataSyncService.getLocalTransactionHistorySnapshot()
+  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [syncInfo, setSyncInfo] = useState<{ synced: boolean; message: string; docPath?: string } | null>(null);
@@ -184,15 +186,22 @@ export function TxAnalyzerScreen({
           screenShareActive,
           rootedDevice
         },
-        prefs.autoSyncFirebase
+        prefs.autoSyncFirebase,
+        (cloud) => {
+          setSyncInfo({
+            synced: cloud.syncedToFirebase,
+            message: cloud.message,
+            docPath: cloud.docPath
+          });
+        }
       );
       setResult(record);
+      setHistory((prev) => [record, ...prev.filter((h) => h.id !== record.id)].slice(0, 100));
       setSyncInfo({
         synced: firebase.syncedToFirebase,
         message: firebase.message,
         docPath: firebase.docPath
       });
-      await loadHistory();
       onMutated();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Assessment failed');

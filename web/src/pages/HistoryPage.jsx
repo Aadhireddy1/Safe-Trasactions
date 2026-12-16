@@ -1,23 +1,23 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { History, Download, Search, RefreshCw } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { fetchUserAssessments } from '../services/assessmentService';
+import { fetchUserAssessments, readLocalAssessmentsSnapshot } from '../services/assessmentService';
 import { RiskBadge } from '../components/RiskBadge';
 
 export function HistoryPage() {
-  const [items, setItems] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const { user, profile, isDemoMode } = useAuth();
+  const [items, setItems] = useState(() => readLocalAssessmentsSnapshot(user?.uid || profile?.uid));
+  const [loading, setLoading] = useState(false);
   const [typeFilter, setTypeFilter] = useState('ALL');
   const [levelFilter, setLevelFilter] = useState('ALL');
   const [search, setSearch] = useState('');
   const [expandedId, setExpandedId] = useState(null);
 
-  const { user, profile, isDemoMode } = useAuth();
-
   const load = useCallback(async () => {
-    setLoading(true);
+    const uid = user?.uid || profile?.uid;
+    setItems(readLocalAssessmentsSnapshot(uid));
     try {
-      const data = await fetchUserAssessments(user?.uid || profile?.uid, isDemoMode);
+      const data = await fetchUserAssessments(uid, isDemoMode);
       setItems(data);
     } finally {
       setLoading(false);

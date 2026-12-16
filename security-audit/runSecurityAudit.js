@@ -185,6 +185,11 @@ async function runDynamicChecks() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ amount: -10 })
     });
+    const zeroTx = await fetch(`${baseUrl}/api/transactions/assess`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ amount: 0 })
+    });
     const nanTx = await fetch(`${baseUrl}/api/transactions/assess`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -207,29 +212,41 @@ async function runDynamicChecks() {
     });
 
     const boundariesOk =
+      classifyRiskLevel(-25) === 'LOW' &&
       classifyRiskLevel(0) === 'LOW' &&
       classifyRiskLevel(29) === 'LOW' &&
       classifyRiskLevel(30) === 'MEDIUM' &&
       classifyRiskLevel(64) === 'MEDIUM' &&
       classifyRiskLevel(65) === 'HIGH' &&
-      classifyRiskLevel(100) === 'HIGH';
+      classifyRiskLevel(100) === 'HIGH' &&
+      classifyRiskLevel(250) === 'HIGH';
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const emailValidationOk = !emailRegex.test('not-an-email') && emailRegex.test('qa.user@safetransactions.test');
     const urlCheck = analyzeUpiInput('http://user:pass@192.168.1.55/verify-kyc');
-    const urlScoreBounded = urlCheck.riskScore >= 0 && urlCheck.riskScore <= 100 && urlCheck.riskLevel === 'HIGH';
+    const malformedUrlCheck = analyzeUpiInput('https://');
+    const urlScoreBounded =
+      urlCheck.riskScore >= 0 &&
+      urlCheck.riskScore <= 100 &&
+      urlCheck.riskLevel === 'HIGH' &&
+      malformedUrlCheck.findings.some((f) => f.code === 'MALFORMED_URL');
 
     const storageRules = fs.readFileSync(path.join(ROOT, 'firebase', 'storage.rules'), 'utf8');
+    const webServiceCode = fs.readFileSync(path.join(ROOT, 'web', 'src', 'services', 'assessmentService.js'), 'utf8');
+    const appServiceCode = fs.readFileSync(path.join(ROOT, 'app', 'src', 'services', 'firebaseService.ts'), 'utf8');
     const storageUploadRulesOk =
       storageRules.includes('5 * 1024 * 1024') &&
-      storageRules.includes("image/.*|application/pdf") &&
-      storageRules.includes('request.auth.uid == uid');
+      storageRules.includes('image/.*|application/pdf') &&
+      storageRules.includes('request.auth.uid == uid') &&
+      webServiceCode.includes('5 * 1024 * 1024') &&
+      appServiceCode.includes('5 * 1024 * 1024');
 
     probes.set('input_validation', {
       ok:
         badScan.status === 400 &&
         wrongTypeScan.status === 400 &&
         badTx.status === 400 &&
+        zeroTx.status === 400 &&
         nanTx.status === 400 &&
         missingBodyInc.status === 400 &&
         malformedJsonRes.status === 400 &&
@@ -237,7 +254,7 @@ async function runDynamicChecks() {
         emailValidationOk &&
         urlScoreBounded &&
         storageUploadRulesOk,
-      detail: `Empty/Type/NaN/Missing/Malformed JSON -> 400; boundaries(29/30/64/65)=${boundariesOk}; email/URL/upload(<5MB MIME)=${storageUploadRulesOk}`
+      detail: `Empty/Zero/Type/NaN/Missing/Malformed JSON -> 400; boundaries(-25..250)=${boundariesOk}; email/URL/upload(<5MB MIME)=${storageUploadRulesOk}`
     });
     probes.set('functional_endpoints', {
       ok: healthRes.status === 200 && missingInc.status === 404,
