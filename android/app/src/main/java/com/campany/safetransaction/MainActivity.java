@@ -24,8 +24,6 @@ public class MainActivity extends AppCompatActivity {
                 selected = new TransactionFragment();
             } else if (id == R.id.nav_history) {
                 selected = new HistoryFragment();
-            } else if (id == R.id.nav_awareness) {
-                selected = new AwarenessFragment();
             } else if (id == R.id.nav_profile) {
                 selected = new ProfileFragment();
             } else {

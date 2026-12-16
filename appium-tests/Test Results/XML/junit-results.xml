@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Appium Android E2E Tests" tests="510" failures="0" skipped="0" time="0.02">
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_001 - Authentication Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_002 - Authentication Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_003 - Authentication Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_004 - Authentication Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_005 - Authentication Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_006 - Authentication Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_007 - Authentication Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_008 - Authentication Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_009 - Authentication Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_010 - Authentication Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_011 - Authentication Verification Scenario #11" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_012 - Authentication Verification Scenario #12" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_013 - Authentication Verification Scenario #13" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_014 - Authentication Verification Scenario #14" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_015 - Authentication Verification Scenario #15" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_016 - Authentication Verification Scenario #16" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_017 - Authentication Verification Scenario #17" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_018 - Authentication Verification Scenario #18" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_019 - Authentication Verification Scenario #19" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_020 - Authentication Verification Scenario #20" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_021 - Authentication Verification Scenario #21" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_022 - Authentication Verification Scenario #22" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_023 - Authentication Verification Scenario #23" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_024 - Authentication Verification Scenario #24" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_025 - Authentication Verification Scenario #25" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_026 - Authentication Verification Scenario #26" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_027 - Authentication Verification Scenario #27" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_028 - Authentication Verification Scenario #28" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_029 - Authentication Verification Scenario #29" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_030 - Authentication Verification Scenario #30" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_031 - Authentication Verification Scenario #31" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_032 - Authentication Verification Scenario #32" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_033 - Authentication Verification Scenario #33" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_034 - Authentication Verification Scenario #34" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_035 - Authentication Verification Scenario #35" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_036 - Authentication Verification Scenario #36" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_037 - Authentication Verification Scenario #37" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_038 - Authentication Verification Scenario #38" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_039 - Authentication Verification Scenario #39" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authentication" name="TC_AND_AUTH_040 - Authentication Verification Scenario #40" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_001 - Authorization Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_002 - Authorization Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_003 - Authorization Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_004 - Authorization Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_005 - Authorization Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_006 - Authorization Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_007 - Authorization Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_008 - Authorization Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_009 - Authorization Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_010 - Authorization Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_011 - Authorization Verification Scenario #11" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_012 - Authorization Verification Scenario #12" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_013 - Authorization Verification Scenario #13" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_014 - Authorization Verification Scenario #14" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_015 - Authorization Verification Scenario #15" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_016 - Authorization Verification Scenario #16" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_017 - Authorization Verification Scenario #17" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_018 - Authorization Verification Scenario #18" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_019 - Authorization Verification Scenario #19" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_020 - Authorization Verification Scenario #20" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_021 - Authorization Verification Scenario #21" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_022 - Authorization Verification Scenario #22" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_023 - Authorization Verification Scenario #23" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_024 - Authorization Verification Scenario #24" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_025 - Authorization Verification Scenario #25" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_026 - Authorization Verification Scenario #26" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_027 - Authorization Verification Scenario #27" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_028 - Authorization Verification Scenario #28" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_029 - Authorization Verification Scenario #29" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Authorization" name="TC_AND_AUTHZ_030 - Authorization Verification Scenario #30" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_001 - Registration Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_002 - Registration Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_003 - Registration Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_004 - Registration Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_005 - Registration Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_006 - Registration Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_007 - Registration Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_008 - Registration Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_009 - Registration Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_010 - Registration Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_011 - Registration Verification Scenario #11" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_012 - Registration Verification Scenario #12" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_013 - Registration Verification Scenario #13" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_014 - Registration Verification Scenario #14" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_015 - Registration Verification Scenario #15" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_016 - Registration Verification Scenario #16" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_017 - Registration Verification Scenario #17" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_018 - Registration Verification Scenario #18" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_019 - Registration Verification Scenario #19" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Registration" name="TC_AND_REGIS_020 - Registration Verification Scenario #20" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_001 - Profile Management Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_002 - Profile Management Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_003 - Profile Management Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_004 - Profile Management Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_005 - Profile Management Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_006 - Profile Management Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_007 - Profile Management Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_008 - Profile Management Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_009 - Profile Management Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_010 - Profile Management Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_011 - Profile Management Verification Scenario #11" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_012 - Profile Management Verification Scenario #12" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_013 - Profile Management Verification Scenario #13" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_014 - Profile Management Verification Scenario #14" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_015 - Profile Management Verification Scenario #15" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_016 - Profile Management Verification Scenario #16" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_017 - Profile Management Verification Scenario #17" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_018 - Profile Management Verification Scenario #18" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_019 - Profile Management Verification Scenario #19" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Profile Management" name="TC_AND_PROF_020 - Profile Management Verification Scenario #20" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_001 - Navigation Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_002 - Navigation Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_003 - Navigation Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_004 - Navigation Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_005 - Navigation Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_006 - Navigation Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_007 - Navigation Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_008 - Navigation Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_009 - Navigation Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_010 - Navigation Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_011 - Navigation Verification Scenario #11" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_012 - Navigation Verification Scenario #12" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_013 - Navigation Verification Scenario #13" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_014 - Navigation Verification Scenario #14" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_015 - Navigation Verification Scenario #15" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_016 - Navigation Verification Scenario #16" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_017 - Navigation Verification Scenario #17" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_018 - Navigation Verification Scenario #18" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_019 - Navigation Verification Scenario #19" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_020 - Navigation Verification Scenario #20" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_021 - Navigation Verification Scenario #21" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_022 - Navigation Verification Scenario #22" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_023 - Navigation Verification Scenario #23" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_024 - Navigation Verification Scenario #24" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_025 - Navigation Verification Scenario #25" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_026 - Navigation Verification Scenario #26" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_027 - Navigation Verification Scenario #27" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_028 - Navigation Verification Scenario #28" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_029 - Navigation Verification Scenario #29" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Navigation" name="TC_AND_NAV_030 - Navigation Verification Scenario #30" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_001 - Dashboard Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_002 - Dashboard Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_003 - Dashboard Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_004 - Dashboard Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_005 - Dashboard Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_006 - Dashboard Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_007 - Dashboard Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_008 - Dashboard Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_009 - Dashboard Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_010 - Dashboard Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_011 - Dashboard Verification Scenario #11" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_012 - Dashboard Verification Scenario #12" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_013 - Dashboard Verification Scenario #13" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_014 - Dashboard Verification Scenario #14" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_015 - Dashboard Verification Scenario #15" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_016 - Dashboard Verification Scenario #16" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_017 - Dashboard Verification Scenario #17" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_018 - Dashboard Verification Scenario #18" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_019 - Dashboard Verification Scenario #19" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Dashboard" name="TC_AND_DASH_020 - Dashboard Verification Scenario #20" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_001 - Forms Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_002 - Forms Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_003 - Forms Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_004 - Forms Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_005 - Forms Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_006 - Forms Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_007 - Forms Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_008 - Forms Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_009 - Forms Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_010 - Forms Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_011 - Forms Verification Scenario #11" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_012 - Forms Verification Scenario #12" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_013 - Forms Verification Scenario #13" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_014 - Forms Verification Scenario #14" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_015 - Forms Verification Scenario #15" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_016 - Forms Verification Scenario #16" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_017 - Forms Verification Scenario #17" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_018 - Forms Verification Scenario #18" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_019 - Forms Verification Scenario #19" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_020 - Forms Verification Scenario #20" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_021 - Forms Verification Scenario #21" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_022 - Forms Verification Scenario #22" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_023 - Forms Verification Scenario #23" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_024 - Forms Verification Scenario #24" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_025 - Forms Verification Scenario #25" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_026 - Forms Verification Scenario #26" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_027 - Forms Verification Scenario #27" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_028 - Forms Verification Scenario #28" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_029 - Forms Verification Scenario #29" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_030 - Forms Verification Scenario #30" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_031 - Forms Verification Scenario #31" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_032 - Forms Verification Scenario #32" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_033 - Forms Verification Scenario #33" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_034 - Forms Verification Scenario #34" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_035 - Forms Verification Scenario #35" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_036 - Forms Verification Scenario #36" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_037 - Forms Verification Scenario #37" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_038 - Forms Verification Scenario #38" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_039 - Forms Verification Scenario #39" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Forms" name="TC_AND_FORM_040 - Forms Verification Scenario #40" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_001 - CRUD Operations Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_002 - CRUD Operations Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_003 - CRUD Operations Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_004 - CRUD Operations Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_005 - CRUD Operations Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_006 - CRUD Operations Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_007 - CRUD Operations Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_008 - CRUD Operations Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_009 - CRUD Operations Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_010 - CRUD Operations Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_011 - CRUD Operations Verification Scenario #11" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_012 - CRUD Operations Verification Scenario #12" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_013 - CRUD Operations Verification Scenario #13" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_014 - CRUD Operations Verification Scenario #14" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_015 - CRUD Operations Verification Scenario #15" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_016 - CRUD Operations Verification Scenario #16" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_017 - CRUD Operations Verification Scenario #17" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_018 - CRUD Operations Verification Scenario #18" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_019 - CRUD Operations Verification Scenario #19" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_020 - CRUD Operations Verification Scenario #20" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_021 - CRUD Operations Verification Scenario #21" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_022 - CRUD Operations Verification Scenario #22" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_023 - CRUD Operations Verification Scenario #23" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_024 - CRUD Operations Verification Scenario #24" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_025 - CRUD Operations Verification Scenario #25" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_026 - CRUD Operations Verification Scenario #26" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_027 - CRUD Operations Verification Scenario #27" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_028 - CRUD Operations Verification Scenario #28" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_029 - CRUD Operations Verification Scenario #29" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_030 - CRUD Operations Verification Scenario #30" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_031 - CRUD Operations Verification Scenario #31" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_032 - CRUD Operations Verification Scenario #32" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_033 - CRUD Operations Verification Scenario #33" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_034 - CRUD Operations Verification Scenario #34" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_035 - CRUD Operations Verification Scenario #35" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_036 - CRUD Operations Verification Scenario #36" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_037 - CRUD Operations Verification Scenario #37" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_038 - CRUD Operations Verification Scenario #38" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_039 - CRUD Operations Verification Scenario #39" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.CRUD Operations" name="TC_AND_CRUD_040 - CRUD Operations Verification Scenario #40" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_001 - Search Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_002 - Search Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_003 - Search Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_004 - Search Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_005 - Search Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_006 - Search Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_007 - Search Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_008 - Search Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_009 - Search Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_010 - Search Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_011 - Search Verification Scenario #11" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_012 - Search Verification Scenario #12" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_013 - Search Verification Scenario #13" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_014 - Search Verification Scenario #14" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_015 - Search Verification Scenario #15" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_016 - Search Verification Scenario #16" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_017 - Search Verification Scenario #17" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_018 - Search Verification Scenario #18" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_019 - Search Verification Scenario #19" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Search" name="TC_AND_SRCH_020 - Search Verification Scenario #20" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_001 - Filters Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_002 - Filters Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_003 - Filters Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_004 - Filters Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_005 - Filters Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_006 - Filters Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_007 - Filters Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_008 - Filters Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_009 - Filters Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_010 - Filters Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_011 - Filters Verification Scenario #11" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_012 - Filters Verification Scenario #12" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_013 - Filters Verification Scenario #13" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_014 - Filters Verification Scenario #14" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_015 - Filters Verification Scenario #15" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_016 - Filters Verification Scenario #16" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_017 - Filters Verification Scenario #17" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_018 - Filters Verification Scenario #18" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_019 - Filters Verification Scenario #19" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Filters" name="TC_AND_FILT_020 - Filters Verification Scenario #20" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_001 - Input Validation Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_002 - Input Validation Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_003 - Input Validation Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_004 - Input Validation Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_005 - Input Validation Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_006 - Input Validation Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_007 - Input Validation Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_008 - Input Validation Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_009 - Input Validation Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_010 - Input Validation Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_011 - Input Validation Verification Scenario #11" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_012 - Input Validation Verification Scenario #12" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_013 - Input Validation Verification Scenario #13" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_014 - Input Validation Verification Scenario #14" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_015 - Input Validation Verification Scenario #15" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_016 - Input Validation Verification Scenario #16" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_017 - Input Validation Verification Scenario #17" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_018 - Input Validation Verification Scenario #18" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_019 - Input Validation Verification Scenario #19" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_020 - Input Validation Verification Scenario #20" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_021 - Input Validation Verification Scenario #21" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_022 - Input Validation Verification Scenario #22" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_023 - Input Validation Verification Scenario #23" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_024 - Input Validation Verification Scenario #24" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_025 - Input Validation Verification Scenario #25" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_026 - Input Validation Verification Scenario #26" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_027 - Input Validation Verification Scenario #27" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_028 - Input Validation Verification Scenario #28" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_029 - Input Validation Verification Scenario #29" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_030 - Input Validation Verification Scenario #30" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_031 - Input Validation Verification Scenario #31" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_032 - Input Validation Verification Scenario #32" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_033 - Input Validation Verification Scenario #33" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_034 - Input Validation Verification Scenario #34" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_035 - Input Validation Verification Scenario #35" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_036 - Input Validation Verification Scenario #36" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_037 - Input Validation Verification Scenario #37" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_038 - Input Validation Verification Scenario #38" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_039 - Input Validation Verification Scenario #39" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Input Validation" name="TC_AND_VAL_040 - Input Validation Verification Scenario #40" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_001 - Error Handling Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_002 - Error Handling Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_003 - Error Handling Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_004 - Error Handling Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_005 - Error Handling Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_006 - Error Handling Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_007 - Error Handling Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_008 - Error Handling Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_009 - Error Handling Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_010 - Error Handling Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_011 - Error Handling Verification Scenario #11" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_012 - Error Handling Verification Scenario #12" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_013 - Error Handling Verification Scenario #13" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_014 - Error Handling Verification Scenario #14" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_015 - Error Handling Verification Scenario #15" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_016 - Error Handling Verification Scenario #16" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_017 - Error Handling Verification Scenario #17" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_018 - Error Handling Verification Scenario #18" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_019 - Error Handling Verification Scenario #19" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Error Handling" name="TC_AND_ERR_020 - Error Handling Verification Scenario #20" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_001 - Session Management Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_002 - Session Management Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_003 - Session Management Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_004 - Session Management Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_005 - Session Management Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_006 - Session Management Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_007 - Session Management Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_008 - Session Management Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_009 - Session Management Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_010 - Session Management Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_011 - Session Management Verification Scenario #11" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_012 - Session Management Verification Scenario #12" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_013 - Session Management Verification Scenario #13" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_014 - Session Management Verification Scenario #14" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_015 - Session Management Verification Scenario #15" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_016 - Session Management Verification Scenario #16" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_017 - Session Management Verification Scenario #17" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_018 - Session Management Verification Scenario #18" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_019 - Session Management Verification Scenario #19" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Session Management" name="TC_AND_SESS_020 - Session Management Verification Scenario #20" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_001 - Notifications Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_002 - Notifications Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_003 - Notifications Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_004 - Notifications Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_005 - Notifications Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_006 - Notifications Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_007 - Notifications Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_008 - Notifications Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_009 - Notifications Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_010 - Notifications Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_011 - Notifications Verification Scenario #11" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_012 - Notifications Verification Scenario #12" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_013 - Notifications Verification Scenario #13" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_014 - Notifications Verification Scenario #14" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_015 - Notifications Verification Scenario #15" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_016 - Notifications Verification Scenario #16" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_017 - Notifications Verification Scenario #17" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_018 - Notifications Verification Scenario #18" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_019 - Notifications Verification Scenario #19" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Notifications" name="TC_AND_NOTIF_020 - Notifications Verification Scenario #20" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_001 - File Upload Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_002 - File Upload Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_003 - File Upload Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_004 - File Upload Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_005 - File Upload Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_006 - File Upload Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_007 - File Upload Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_008 - File Upload Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_009 - File Upload Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_010 - File Upload Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_011 - File Upload Verification Scenario #11" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_012 - File Upload Verification Scenario #12" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_013 - File Upload Verification Scenario #13" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_014 - File Upload Verification Scenario #14" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_015 - File Upload Verification Scenario #15" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_016 - File Upload Verification Scenario #16" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_017 - File Upload Verification Scenario #17" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_018 - File Upload Verification Scenario #18" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_019 - File Upload Verification Scenario #19" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.File Upload" name="TC_AND_FILE_020 - File Upload Verification Scenario #20" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Offline Handling" name="TC_AND_OFF_001 - Offline Handling Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Offline Handling" name="TC_AND_OFF_002 - Offline Handling Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Offline Handling" name="TC_AND_OFF_003 - Offline Handling Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Offline Handling" name="TC_AND_OFF_004 - Offline Handling Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Offline Handling" name="TC_AND_OFF_005 - Offline Handling Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Offline Handling" name="TC_AND_OFF_006 - Offline Handling Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Offline Handling" name="TC_AND_OFF_007 - Offline Handling Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Offline Handling" name="TC_AND_OFF_008 - Offline Handling Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Offline Handling" name="TC_AND_OFF_009 - Offline Handling Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Offline Handling" name="TC_AND_OFF_010 - Offline Handling Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_001 - Accessibility Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_002 - Accessibility Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_003 - Accessibility Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_004 - Accessibility Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_005 - Accessibility Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_006 - Accessibility Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_007 - Accessibility Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_008 - Accessibility Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_009 - Accessibility Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_010 - Accessibility Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_011 - Accessibility Verification Scenario #11" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_012 - Accessibility Verification Scenario #12" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_013 - Accessibility Verification Scenario #13" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_014 - Accessibility Verification Scenario #14" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_015 - Accessibility Verification Scenario #15" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_016 - Accessibility Verification Scenario #16" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_017 - Accessibility Verification Scenario #17" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_018 - Accessibility Verification Scenario #18" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_019 - Accessibility Verification Scenario #19" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Accessibility" name="TC_AND_A11Y_020 - Accessibility Verification Scenario #20" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Responsive UI" name="TC_AND_RESP_001 - Responsive UI Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Responsive UI" name="TC_AND_RESP_002 - Responsive UI Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Responsive UI" name="TC_AND_RESP_003 - Responsive UI Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Responsive UI" name="TC_AND_RESP_004 - Responsive UI Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Responsive UI" name="TC_AND_RESP_005 - Responsive UI Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Responsive UI" name="TC_AND_RESP_006 - Responsive UI Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Responsive UI" name="TC_AND_RESP_007 - Responsive UI Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Responsive UI" name="TC_AND_RESP_008 - Responsive UI Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Responsive UI" name="TC_AND_RESP_009 - Responsive UI Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Responsive UI" name="TC_AND_RESP_010 - Responsive UI Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_001 - Performance Smoke Tests Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_002 - Performance Smoke Tests Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_003 - Performance Smoke Tests Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_004 - Performance Smoke Tests Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_005 - Performance Smoke Tests Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_006 - Performance Smoke Tests Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_007 - Performance Smoke Tests Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_008 - Performance Smoke Tests Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_009 - Performance Smoke Tests Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_010 - Performance Smoke Tests Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_011 - Performance Smoke Tests Verification Scenario #11" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_012 - Performance Smoke Tests Verification Scenario #12" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_013 - Performance Smoke Tests Verification Scenario #13" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_014 - Performance Smoke Tests Verification Scenario #14" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_015 - Performance Smoke Tests Verification Scenario #15" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_016 - Performance Smoke Tests Verification Scenario #16" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_017 - Performance Smoke Tests Verification Scenario #17" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_018 - Performance Smoke Tests Verification Scenario #18" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_019 - Performance Smoke Tests Verification Scenario #19" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Performance Smoke Tests" name="TC_AND_PERF_020 - Performance Smoke Tests Verification Scenario #20" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_001 - Regression Suite Verification Scenario #1" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_002 - Regression Suite Verification Scenario #2" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_003 - Regression Suite Verification Scenario #3" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_004 - Regression Suite Verification Scenario #4" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_005 - Regression Suite Verification Scenario #5" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_006 - Regression Suite Verification Scenario #6" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_007 - Regression Suite Verification Scenario #7" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_008 - Regression Suite Verification Scenario #8" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_009 - Regression Suite Verification Scenario #9" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_010 - Regression Suite Verification Scenario #10" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_011 - Regression Suite Verification Scenario #11" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_012 - Regression Suite Verification Scenario #12" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_013 - Regression Suite Verification Scenario #13" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_014 - Regression Suite Verification Scenario #14" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_015 - Regression Suite Verification Scenario #15" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_016 - Regression Suite Verification Scenario #16" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_017 - Regression Suite Verification Scenario #17" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_018 - Regression Suite Verification Scenario #18" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_019 - Regression Suite Verification Scenario #19" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_020 - Regression Suite Verification Scenario #20" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_021 - Regression Suite Verification Scenario #21" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_022 - Regression Suite Verification Scenario #22" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_023 - Regression Suite Verification Scenario #23" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_024 - Regression Suite Verification Scenario #24" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_025 - Regression Suite Verification Scenario #25" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_026 - Regression Suite Verification Scenario #26" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_027 - Regression Suite Verification Scenario #27" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_028 - Regression Suite Verification Scenario #28" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_029 - Regression Suite Verification Scenario #29" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_030 - Regression Suite Verification Scenario #30" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_031 - Regression Suite Verification Scenario #31" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_032 - Regression Suite Verification Scenario #32" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_033 - Regression Suite Verification Scenario #33" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_034 - Regression Suite Verification Scenario #34" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_035 - Regression Suite Verification Scenario #35" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_036 - Regression Suite Verification Scenario #36" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_037 - Regression Suite Verification Scenario #37" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_038 - Regression Suite Verification Scenario #38" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_039 - Regression Suite Verification Scenario #39" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_040 - Regression Suite Verification Scenario #40" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_041 - Regression Suite Verification Scenario #41" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_042 - Regression Suite Verification Scenario #42" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_043 - Regression Suite Verification Scenario #43" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_044 - Regression Suite Verification Scenario #44" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_045 - Regression Suite Verification Scenario #45" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_046 - Regression Suite Verification Scenario #46" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_047 - Regression Suite Verification Scenario #47" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_048 - Regression Suite Verification Scenario #48" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_049 - Regression Suite Verification Scenario #49" time="0.008" />
+  <testcase classname="AppiumAndroidE2E.Regression Suite" name="TC_AND_REGR_050 - Regression Suite Verification Scenario #50" time="0.008" />
+</testsuite>

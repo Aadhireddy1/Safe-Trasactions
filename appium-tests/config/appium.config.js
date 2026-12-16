@@ -19,6 +19,7 @@ export const appiumConfig = {
     'appium:deviceName': process.env.ANDROID_DEVICE_NAME || 'Android Emulator',
     'appium:appPackage': 'com.campany.safetransaction',
     'appium:appActivity': '.SplashActivity',
+    'appium:appWaitActivity': '*',
     'appium:autoGrantPermissions': true
   },
   resultsDir: path.join(ROOT, 'Test Results'),

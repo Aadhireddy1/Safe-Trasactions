@@ -46,7 +46,7 @@ public class FirebaseRepository {
         FirebaseUser user = auth.getCurrentUser();
         if (user == null) {
             RiskEngine.AssessmentResult local = RiskEngine.assessUrl(rawUrl);
-            OFFLINE_HISTORY.add(0, new AssessmentItem("offline_" + System.currentTimeMillis(), "URL", rawUrl, local.score, local.level, null));
+            OFFLINE_HISTORY.add(0, new AssessmentItem("offline_" + System.currentTimeMillis(), "URL", rawUrl, local.score, local.level, local.reasons, System.currentTimeMillis()));
             cb.onSuccess(local);
             return;
         }
@@ -85,7 +85,7 @@ public class FirebaseRepository {
             RiskEngine.AssessmentResult local = RiskEngine.assessTransaction(
                     amount, isNewPayee, unknownContact, urgentRequest, suspiciousRequest
             );
-            OFFLINE_HISTORY.add(0, new AssessmentItem("offline_" + System.currentTimeMillis(), "TRANSACTION", "Demo amount: Rs " + amount, local.score, local.level, null));
+            OFFLINE_HISTORY.add(0, new AssessmentItem("offline_" + System.currentTimeMillis(), "TRANSACTION", "Demo amount: Rs " + amount, local.score, local.level, local.reasons, System.currentTimeMillis()));
             cb.onSuccess(local);
             return;
         }

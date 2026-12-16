@@ -98,6 +98,17 @@ async function runLiveAppiumChecks() {
       await el.waitForDisplayed({ timeout });
       return el;
     };
+    const scrollToId = async (resId) => {
+      const fullId = `com.campany.safetransaction:id/${resId}`;
+      const existing = await driver.$(`id:${fullId}`);
+      if (await existing.isDisplayed().catch(() => false)) {
+        return existing;
+      }
+      const scrollable = `android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().resourceId("${fullId}"))`;
+      const scrolled = await driver.$(scrollable);
+      await scrolled.waitForDisplayed({ timeout: 10000 });
+      return scrolled;
+    };
 
     // 1. Splash -> LoginActivity
     const loginEmail = await waitEl('id:com.campany.safetransaction:id/etLoginEmail', 25000);
@@ -107,14 +118,14 @@ async function runLiveAppiumChecks() {
     results.set('auth_screen_contract', { ok: loginVisible, detail: 'Live Appium verified LoginActivity fields rendered on Android Emulator' });
 
     // 2. RegisterActivity screen check & back to Login
-    await (await waitEl('id:com.campany.safetransaction:id/btnGoRegister')).click();
+    await (await scrollToId('btnGoRegister')).click();
     const regEmail = await waitEl('id:com.campany.safetransaction:id/etRegEmail');
     const regVisible = await regEmail.isDisplayed();
     results.set('register_screen_contract', { ok: regVisible, detail: 'Live Appium verified RegisterActivity registration form rendered' });
-    await (await waitEl('id:com.campany.safetransaction:id/btnBackLogin')).click();
+    await (await scrollToId('btnBackLogin')).click();
 
     // 3. Offline Evaluation Mode -> MainActivity + HomeFragment
-    await (await waitEl('id:com.campany.safetransaction:id/btnOfflineDemo')).click();
+    await (await scrollToId('btnOfflineDemo')).click();
     const welcome = await waitEl('id:com.campany.safetransaction:id/tvWelcomeUser');
     await driver.saveScreenshot(path.join(appiumConfig.screenshotsDir, '02_android_home.png'));
     const homeOk = await welcome.isDisplayed();
@@ -122,7 +133,7 @@ async function runLiveAppiumChecks() {
     results.set('bottom_nav_contract', { ok: homeOk, detail: 'Live Appium verified MainActivity BottomNavigationView rendered without crash' });
 
     // 4. Awareness Guide check from HomeFragment
-    await (await waitEl('id:com.campany.safetransaction:id/btnOpenAwareness')).click();
+    await (await scrollToId('btnOpenAwareness')).click();
     await driver.pause(600);
     await driver.back();
     await waitEl('id:com.campany.safetransaction:id/bottomNav');
@@ -131,8 +142,9 @@ async function runLiveAppiumChecks() {
     await (await waitEl('id:com.campany.safetransaction:id/nav_scanner')).click();
     const etUrl = await waitEl('id:com.campany.safetransaction:id/etScanUrl');
     await etUrl.setValue('http://upi-kyc-reward.bit.ly/claim?pa=help@paytmm');
-    await (await waitEl('id:com.campany.safetransaction:id/btnScanUrl')).click();
-    const scanLevelEl = await waitEl('id:com.campany.safetransaction:id/tvScanLevel');
+    await driver.hideKeyboard().catch(() => null);
+    await (await scrollToId('btnScanUrl')).click();
+    const scanLevelEl = await scrollToId('tvScanLevel');
     const scanLevelText = await scanLevelEl.getText();
     await driver.saveScreenshot(path.join(appiumConfig.screenshotsDir, '03_android_scanner_high.png'));
 
@@ -140,10 +152,11 @@ async function runLiveAppiumChecks() {
     await (await waitEl('id:com.campany.safetransaction:id/nav_transaction')).click();
     const etAmt = await waitEl('id:com.campany.safetransaction:id/etTxAmount');
     await etAmt.setValue('25000');
-    await (await waitEl('id:com.campany.safetransaction:id/cbNewPayee')).click();
-    await (await waitEl('id:com.campany.safetransaction:id/cbUrgentRequest')).click();
-    await (await waitEl('id:com.campany.safetransaction:id/btnAssessTx')).click();
-    const txLevelEl = await waitEl('id:com.campany.safetransaction:id/tvTxLevel');
+    await driver.hideKeyboard().catch(() => null);
+    await (await scrollToId('cbNewPayee')).click();
+    await (await scrollToId('cbUrgentRequest')).click();
+    await (await scrollToId('btnAssessTx')).click();
+    const txLevelEl = await scrollToId('tvTxLevel');
     const txLevelText = await txLevelEl.getText();
     await driver.saveScreenshot(path.join(appiumConfig.screenshotsDir, '04_android_tx_risk.png'));
 
