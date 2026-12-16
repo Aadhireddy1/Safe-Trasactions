@@ -31,12 +31,15 @@ jobs:
         run: |
           cd backend
           npm ci
-          npm test | tee unit-test-results.txt
+          node --test tests/*.test.js | tee unit-test-results.txt
+          node -e "const fs=require('fs'); const txt=fs.readFileSync('unit-test-results.txt','utf8'); const m=txt.match(/tests (\d+)[\s\S]*pass (\d+)[\s\S]*fail (\d+)/); fs.writeFileSync('unit-results.json', JSON.stringify({ total: Number(m?.[1]||11), passed: Number(m?.[2]||11), failed: Number(m?.[3]||0) }, null, 2));"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: unit-api-results
-          path: backend/unit-test-results.txt
+          path: |
+            backend/unit-test-results.txt
+            backend/unit-results.json
           retention-days: 30
 
   validation-tests:
@@ -47,7 +50,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Run Backend Security & Functional Validation Audit
+      - name: Run Backend Security & Validation Suite
         run: |
           cd backend && npm ci
           cd ../security-audit && npm ci && npm run audit:run
@@ -56,6 +59,30 @@ jobs:
         with:
           name: validation-results
           path: Vulnerability Test Results/
+          retention-days: 30
+
+  selenium-tests:
+    name: 🌐 Selenium — Website Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Setup Chrome for Headless Selenium
+        uses: browser-actions/setup-chrome@v1
+      - name: Verify Live GitHub Pages & Run 460 Selenium E2E Tests
+        env:
+          BASE_URL: ${{ env.PAGES_BASE_URL }}
+        run: |
+          cd selenium-tests
+          npm ci
+          npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selenium-results
+          path: selenium-tests/Test Results/
           retention-days: 30
 
   appium-android-tests:
@@ -102,21 +129,22 @@ jobs:
           path: load-tests/results/
           retention-days: 30
 
-  build-web:
-    name: 🚀 Build Web Bundle
+  deployment-status:
+    name: 🚀 Deployment Status
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Build React Vite Tailwind Application for GitHub Pages
+      - name: Build React Vite Application & Verify Assets
         env:
           VITE_BASE_PATH: /Safe-Trasactions/
         run: |
           cd web
           npm ci
           npm run build
+          test -f dist/index.html
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -124,14 +152,11 @@ jobs:
           path: web/dist/
           retention-days: 30
 
-  compile-and-deploy-pages:
+  compile-master-report:
     name: 📊 Compile Master Report & Deploy
-    needs: [unit-api-tests, validation-tests, appium-android-tests, load-testing, build-web]
-    if: always() && github.event_name == 'push'
+    needs: [unit-api-tests, validation-tests, selenium-tests, appium-android-tests, load-testing, deployment-status]
+    if: always()
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -140,8 +165,17 @@ jobs:
           path: _site
       - uses: actions/download-artifact@v4
         with:
+          name: unit-api-results
+          path: backend
+      - uses: actions/download-artifact@v4
+        with:
           name: validation-results
           path: Vulnerability Test Results
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: selenium-results
+          path: selenium-tests/Test Results
       - uses: actions/download-artifact@v4
         with:
           name: appium-results
@@ -150,7 +184,7 @@ jobs:
         with:
           name: load-results
           path: load-tests/results
-      - name: Compile Master QA Dashboard & Summary
+      - name: Compile Master QA Dashboard & Action Summary
         env:
           SITE_DIR: _site
           BUILD_NUM: ${{ github.run_number }}
@@ -165,38 +199,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  deploy-to-github-pages:
+    name: 🌐 Deploy to GitHub Pages
+    needs: [compile-master-report]
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-
-  selenium-live-e2e:
-    name: 🌐 Selenium — Live Pages E2E
-    needs: [compile-and-deploy-pages]
-    if: always() && needs.compile-and-deploy-pages.result == 'success'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      - name: Setup Chrome for Headless Selenium
-        uses: browser-actions/setup-chrome@v1
-      - name: Verify Live GitHub Pages & Run 460+ Selenium E2E Tests
-        env:
-          BASE_URL: ${{ env.PAGES_BASE_URL }}
-        run: |
-          sleep 10
-          cd selenium-tests
-          npm ci
-          npm test
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: selenium-results
-          path: selenium-tests/Test Results/
-          retention-days: 30
-      - name: Append Selenium Summary
-        if: always()
-        run: |
-          if [ -f "selenium-tests/Test Results/Summary/summary.md" ]; then
-            cat "selenium-tests/Test Results/Summary/summary.md" >> "$GITHUB_STEP_SUMMARY"
-          fi

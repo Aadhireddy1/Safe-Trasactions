@@ -27,8 +27,8 @@ jobs:
       - name: Build Debug APK
         run: |
           cd android
-          gradle wrapper --gradle-version 8.7 || true
-          ./gradlew assembleDebug || true
+          chmod +x gradlew
+          ./gradlew assembleDebug
       - name: Setup Appium & Dependencies
         run: |
           npm install -g appium
@@ -37,10 +37,12 @@ jobs:
       - name: Run Android Emulator + Appium Server + E2E Suite
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: 30
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
             appium --port 4723 &
             APPIUM_PID=$!

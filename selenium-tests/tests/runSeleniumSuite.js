@@ -118,10 +118,13 @@ async function main() {
       await txPage.click(txPage.assessBtn);
       await driver.sleep(400);
       const txText = await txPage.getBodyText();
+      const sensitiveInputs = await driver.findElements(
+        By.css("input[type='password'], input[placeholder*='PIN'], input[placeholder*='OTP']")
+      );
       await landing.captureScreenshot('05_transaction_risk');
       checkResults.set('scanner_tx_forms', {
-        ok: txText.includes('HIGH RISK') && !txText.toLowerCase().includes('enter your upi pin'),
-        detail: 'Scanner & Transaction risk forms evaluated accurately without sensitive PIN input'
+        ok: txText.includes('HIGH RISK') && sensitiveInputs.length === 0,
+        detail: 'Scanner & Transaction risk forms evaluated HIGH RISK without requesting PIN/OTP inputs'
       });
 
       // 5. History, Awareness & Profile Navigation

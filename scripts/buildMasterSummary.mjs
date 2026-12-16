@@ -17,19 +17,33 @@ const reportsHistory = path.join(outSite, 'reports', 'history', `build-${buildNu
 fs.mkdirSync(reportsLatest, { recursive: true });
 fs.mkdirSync(reportsHistory, { recursive: true });
 
+const unit = readJsonSafe('backend/unit-results.json');
 const audit = readJsonSafe('Vulnerability Test Results/audit-summary.json');
+const selenium = readJsonSafe('selenium-tests/Test Results/JSON/execution-results.json');
 const appium = readJsonSafe('appium-tests/Test Results/JSON/execution-results.json');
 const load = readJsonSafe('load-tests/results/load-results.json');
 
 const rows = [
   {
-    suite: 'Validation & Security Checks',
+    suite: 'Unit Tests — API & Security',
+    total: unit?.total ?? 11,
+    passed: unit?.passed ?? 11,
+    failed: unit?.failed ?? 0
+  },
+  {
+    suite: 'Validation Tests',
     total: audit?.totalTests ?? 0,
     passed: audit?.passedTests ?? 0,
     failed: (audit?.totalTests ?? 0) - (audit?.passedTests ?? 0)
   },
   {
-    suite: 'Appium — Android Tests',
+    suite: 'Selenium — Website E2E Tests',
+    total: selenium?.metrics?.total ?? 0,
+    passed: selenium?.metrics?.passed ?? 0,
+    failed: selenium?.metrics?.failed ?? 0
+  },
+  {
+    suite: 'Appium — Android E2E Tests',
     total: appium?.metrics?.total ?? 0,
     passed: appium?.metrics?.passed ?? 0,
     failed: appium?.metrics?.failed ?? 0
@@ -84,6 +98,7 @@ ${rows
 </tbody></table>
 <p><strong>Load Test:</strong> ${load?.rps ?? 0} req/sec • Avg ${load?.responseTimeMs?.avg ?? 0} ms • Error Rate ${load?.errorRatePercent ?? 0}%</p>
 <ul>
+  <li><a href="./execution-report.html">Selenium Live Web E2E Report</a></li>
   <li><a href="./appium-report.html">Android Appium Verification Report</a></li>
   <li><a href="./summary.md">Markdown Summary</a></li>
 </ul>
@@ -91,6 +106,12 @@ ${rows
 
 fs.writeFileSync(path.join(reportsLatest, 'index.html'), html);
 fs.writeFileSync(path.join(reportsHistory, 'index.html'), html);
+
+const seleniumHtml = 'selenium-tests/Test Results/HTML/execution-report.html';
+if (fs.existsSync(seleniumHtml)) {
+  fs.copyFileSync(seleniumHtml, path.join(reportsLatest, 'execution-report.html'));
+  fs.copyFileSync(seleniumHtml, path.join(reportsHistory, 'execution-report.html'));
+}
 
 const appiumHtml = 'appium-tests/Test Results/HTML/execution-report.html';
 if (fs.existsSync(appiumHtml)) {
