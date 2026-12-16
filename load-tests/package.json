@@ -1,0 +1,12 @@
+{
+  "name": "upi-security-load-tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:baseline": "node runLoadTest.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  }
+}

@@ -1,0 +1,28 @@
+config:
+  target: "http://127.0.0.1:4000"
+  phases:
+    - duration: 60
+      arrivalRate: 100
+      name: "Baseline Load (100 VUs / 60s)"
+    - duration: 30
+      arrivalRate: 200
+      rampTo: 500
+      name: "Stress & Spike Ramp (200-500 req/s)"
+scenarios:
+  - name: "Health & Scan & Assess Flow"
+    flow:
+      - get:
+          url: "/api/health"
+      - post:
+          url: "/api/scan/upi"
+          json:
+            input: "upi://pay?pa=freshmart@okicici&pn=FreshMart&am=450"
+      - post:
+          url: "/api/transactions/assess"
+          json:
+            amount: 1200
+            payeeVpa: "freshmart@okicici"
+            transactionType: "QR_SCAN"
+            payeeTrust: "VERIFIED_MERCHANT"
+            networkType: "CELLULAR"
+            authMethod: "BIOMETRIC_MFA"

@@ -1,0 +1,13 @@
+{
+  "name": "upi-security-selenium-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/runSeleniumSuite.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "selenium-webdriver": "^4.29.0"
+  }
+}

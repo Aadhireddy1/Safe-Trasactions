@@ -1,0 +1,7 @@
+{
+  "appPackage": "com.campany.safetransaction",
+  "launchActivity": ".SplashActivity",
+  "targetSdk": 35,
+  "minSdk": 24,
+  "firebaseProjectId": "safe-trasactions"
+}

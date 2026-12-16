@@ -129,6 +129,8 @@ export async function runUrlSecurityScan({ input, uid, isDemoMode, evidenceFile 
         riskLevel: record.riskLevel,
         reasons: record.reasons,
         indicators: record.indicators,
+        parsedDetails: record.parsed || null,
+        recommendedAction: record.recommendation || null,
         evidenceUrl: evidenceMeta?.downloadUrl || null,
         createdAt: serverTimestamp()
       });
@@ -198,6 +200,9 @@ export async function runTransactionRiskAssessment({ payload, uid, isDemoMode })
         riskLevel: record.riskLevel,
         reasons: record.reasons,
         indicators: record.indicators,
+        recommendation: record.recommendation || null,
+        recommendedActions: record.recommendedActions || [],
+        payloadDetails: payload || null,
         createdAt: serverTimestamp()
       });
       record.id = docRef.id;

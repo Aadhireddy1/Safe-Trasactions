@@ -140,6 +140,15 @@ export async function ensureUserProfile(user: User, displayName?: string): Promi
     const userRef = doc(firebaseDb, 'users', user.uid);
     const snap = await getDocFromServer(userRef).catch(() => null);
     if (snap && snap.exists()) {
+      await setDoc(
+        userRef,
+        stripUndefined({
+          email: user.email || snap.data().email || '',
+          platform: Platform.OS,
+          lastLoginAt: serverTimestamp()
+        }),
+        { merge: true }
+      ).catch(() => null);
       return snap.data() as UserProfile;
     }
     const profile: UserProfile = {
@@ -148,10 +157,37 @@ export async function ensureUserProfile(user: User, displayName?: string): Promi
       displayName: displayName?.trim() || user.displayName || (user.isAnonymous ? 'Guest User' : 'UPI Shield User'),
       role: 'user'
     };
-    await setDoc(userRef, { ...profile, createdAt: serverTimestamp() });
+    await setDoc(userRef, {
+      ...profile,
+      platform: Platform.OS,
+      createdAt: serverTimestamp(),
+      lastLoginAt: serverTimestamp()
+    });
     return profile;
   } catch (_err) {
     return null;
+  }
+}
+
+export async function syncUserPreferencesToFirestore(
+  preferences: Record<string, unknown>
+): Promise<SyncOutcome<void>> {
+  const current = firebaseAuth.currentUser;
+  if (!current) {
+    return { ok: false, error: 'Sign in to sync preferences to Firestore' };
+  }
+  try {
+    await setDoc(
+      doc(firebaseDb, 'users', current.uid),
+      stripUndefined({
+        preferences,
+        updatedAt: serverTimestamp()
+      }),
+      { merge: true }
+    );
+    return { ok: true, docPath: `users/${current.uid}` };
+  } catch (err) {
+    return { ok: false, error: formatFirestoreError(err, 'Preference sync failed') };
   }
 }
 
@@ -280,6 +316,24 @@ export async function syncScanToFirestore(record: ScanRecord): Promise<SyncOutco
         syncedAt: new Date().toISOString()
       })
     );
+    if (firebaseAuth.currentUser) {
+      await setDoc(
+        doc(firebaseDb, 'assessments', record.id),
+        stripUndefined({
+          uid: firebaseAuth.currentUser.uid,
+          type: record.inputType || 'URL',
+          inputSummary: record.input.slice(0, 250),
+          riskScore: record.riskScore,
+          riskLevel: record.riskLevel,
+          reasons: (record.findings || []).map((f) => f.message),
+          indicators: record.threatCategories || [],
+          parsedDetails: record.parsed || null,
+          uploadedMeta: record.uploadedMeta || null,
+          recommendedAction: record.recommendedAction || null,
+          createdAt: serverTimestamp()
+        })
+      ).catch(() => null);
+    }
     await trackFirebaseEvent('upi_scan_completed', {
       riskLevel: record.riskLevel,
       riskScore: record.riskScore
@@ -319,6 +373,23 @@ export async function syncAssessmentToFirestore(
         syncedAt: new Date().toISOString()
       })
     );
+    if (firebaseAuth.currentUser) {
+      await setDoc(
+        doc(firebaseDb, 'assessments', record.id),
+        stripUndefined({
+          uid: firebaseAuth.currentUser.uid,
+          type: 'TRANSACTION',
+          inputSummary: `${record.payeeVpa} (Rs ${record.amount})`,
+          riskScore: record.riskScore,
+          riskLevel: record.riskLevel,
+          reasons: record.explanation || record.flags || [],
+          indicators: record.flags || [],
+          recommendation: record.recommendation,
+          protectionScore: record.protectionScore,
+          createdAt: serverTimestamp()
+        })
+      ).catch(() => null);
+    }
     await trackFirebaseEvent('tx_risk_assessed', {
       riskLevel: record.riskLevel,
       riskScore: record.riskScore

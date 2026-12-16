@@ -6,8 +6,10 @@ node_modules/
 # Build outputs
 dist/
 build/
+_site/
 functions/lib/
 app/android/app/src/main/assets/index.android.bundle
+backend/unit-test-results.txt
 
 # Android / Gradle
 android/.gradle/

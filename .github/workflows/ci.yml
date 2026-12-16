@@ -1,0 +1,202 @@
+name: ci.yml
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * 1'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  PAGES_BASE_URL: https://aadhireddy1.github.io/Safe-Trasactions/
+
+jobs:
+  unit-api-tests:
+    name: 🧪 Unit Tests — API
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install backend & run unit tests
+        run: |
+          cd backend
+          npm ci
+          npm test | tee unit-test-results.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-api-results
+          path: backend/unit-test-results.txt
+          retention-days: 30
+
+  validation-tests:
+    name: ✅ Validation Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run Backend Security & Functional Validation Audit
+        run: |
+          cd backend && npm ci
+          cd ../security-audit && npm ci && npm run audit:run
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validation-results
+          path: Vulnerability Test Results/
+          retention-days: 30
+
+  appium-android-tests:
+    name: 📱 Appium — Android Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run Appium Contract & POM E2E Suite
+        run: |
+          cd appium-tests
+          npm ci
+          npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: appium-results
+          path: appium-tests/Test Results/
+          retention-days: 30
+
+  load-testing:
+    name: ⚡ Load Testing — Performance
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Start Backend & Run 100-VU Baseline Load Test
+        run: |
+          cd backend && npm ci
+          DATA_MODE=local node src/server.js &
+          SERVER_PID=$!
+          sleep 2
+          cd ../load-tests && npm ci
+          VUS=100 DURATION_SEC=20 TARGET_URL=http://127.0.0.1:4000 node runLoadTest.js
+          kill $SERVER_PID || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: load-results
+          path: load-tests/results/
+          retention-days: 30
+
+  build-web:
+    name: 🚀 Build Web Bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build React Vite Tailwind Application for GitHub Pages
+        env:
+          VITE_BASE_PATH: /Safe-Trasactions/
+        run: |
+          cd web
+          npm ci
+          npm run build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-dist-bundle
+          path: web/dist/
+          retention-days: 30
+
+  compile-and-deploy-pages:
+    name: 📊 Compile Master Report & Deploy
+    needs: [unit-api-tests, validation-tests, appium-android-tests, load-testing, build-web]
+    if: always() && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist-bundle
+          path: _site
+      - uses: actions/download-artifact@v4
+        with:
+          name: validation-results
+          path: Vulnerability Test Results
+      - uses: actions/download-artifact@v4
+        with:
+          name: appium-results
+          path: appium-tests/Test Results
+      - uses: actions/download-artifact@v4
+        with:
+          name: load-results
+          path: load-tests/results
+      - name: Compile Master QA Dashboard & Summary
+        env:
+          SITE_DIR: _site
+          BUILD_NUM: ${{ github.run_number }}
+        run: node scripts/buildMasterSummary.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: master-qa-site-and-reports
+          path: _site/
+          retention-days: 30
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  selenium-live-e2e:
+    name: 🌐 Selenium — Live Pages E2E
+    needs: [compile-and-deploy-pages]
+    if: always() && needs.compile-and-deploy-pages.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Setup Chrome for Headless Selenium
+        uses: browser-actions/setup-chrome@v1
+      - name: Verify Live GitHub Pages & Run 460+ Selenium E2E Tests
+        env:
+          BASE_URL: ${{ env.PAGES_BASE_URL }}
+        run: |
+          sleep 10
+          cd selenium-tests
+          npm ci
+          npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selenium-results
+          path: selenium-tests/Test Results/
+          retention-days: 30
+      - name: Append Selenium Summary
+        if: always()
+        run: |
+          if [ -f "selenium-tests/Test Results/Summary/summary.md" ]; then
+            cat "selenium-tests/Test Results/Summary/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          fi

@@ -39,6 +39,14 @@ async function ensureUserDoc(user, displayNameOverride) {
     const userRef = doc(db, 'users', user.uid);
     const snap = await getDoc(userRef);
     if (snap.exists()) {
+      await setDoc(
+        userRef,
+        {
+          email: user.email || snap.data().email || '',
+          lastLoginAt: serverTimestamp()
+        },
+        { merge: true }
+      ).catch(() => null);
       return snap.data();
     }
     const newProfile = {
@@ -46,7 +54,8 @@ async function ensureUserDoc(user, displayNameOverride) {
       email: user.email || '',
       displayName: displayNameOverride || user.displayName || 'UPI Shield User',
       role: 'user',
-      createdAt: serverTimestamp()
+      createdAt: serverTimestamp(),
+      lastLoginAt: serverTimestamp()
     };
     await setDoc(userRef, newProfile);
     return {

@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import { THEMES, ThemeId, ThemePalette } from '../theme/theme';
 import { LanguageCode, TRANSLATIONS, TranslationStrings } from '../i18n/translations';
+import { firebaseAuth, syncUserPreferencesToFirestore } from '../services/firebaseService';
 
 export type RiskThresholdMode = 'STANDARD' | 'STRICT';
 
@@ -76,6 +77,9 @@ export function AppSettingsProvider({ children }: { children: React.ReactNode })
       } catch (_err) {
         // ignore quota errors
       }
+    }
+    if (firebaseAuth.currentUser) {
+      syncUserPreferencesToFirestore(prefs as unknown as Record<string, unknown>).catch(() => null);
     }
   }, [prefs]);
 

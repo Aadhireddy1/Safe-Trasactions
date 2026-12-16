@@ -1,0 +1,40 @@
+name: Backend Security Review
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  security-audit:
+    name: SAST, Secret Scan, Dependency Audit & Backend Assessment
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Dependency Audit (npm audit)
+        run: |
+          cd backend && npm ci && npm audit --audit-level=high || true
+          cd ../web && npm ci && npm audit --audit-level=high || true
+      - name: Run Gitleaks Secret Scan
+        uses: gitleaks/gitleaks-action@v2
+        continue-on-error: true
+      - name: Run Backend Security Assessment & Generate Excel Reports
+        run: |
+          cd security-audit && npm ci && npm run audit:run
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-security-review
+          path: Vulnerability Test Results/
+          retention-days: 30
+      - name: Publish Security Executive Summary
+        if: always()
+        run: cat "Vulnerability Test Results/executive-summary.md" >> "$GITHUB_STEP_SUMMARY"

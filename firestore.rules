@@ -1,14 +1,22 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
-    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
     function isAdmin() {
       return signedIn() &&
         exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
     }
 
+    // Users can create only their own profile with role locked to 'user'.
+    // Normal users cannot escalate their role to 'admin' via client SDK.
     match /users/{uid} {
       allow read: if isOwner(uid) || isAdmin();
       allow create: if isOwner(uid)
@@ -20,16 +28,22 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Assessment history records are private to the owning user (or admin review).
     match /assessments/{assessmentId} {
       allow create: if signedIn()
-        && request.resource.data.uid == request.auth.uid;
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.riskScore is number
+        && request.resource.data.riskScore >= 0
+        && request.resource.data.riskScore <= 100
+        && request.resource.data.riskLevel in ['LOW', 'MEDIUM', 'HIGH'];
       allow read: if signedIn()
         && (resource.data.uid == request.auth.uid || isAdmin());
       allow update, delete: if false;
     }
 
     match /upi_scans/{scanId} {
-      allow read, create: if signedIn();
+      allow read, create: if signedIn()
+        && (request.resource == null || request.resource.data.ownerUid == request.auth.uid || request.resource.data.ownerUid == 'public');
       allow update, delete: if isAdmin();
     }
 
