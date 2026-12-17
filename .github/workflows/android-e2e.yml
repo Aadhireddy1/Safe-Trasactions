@@ -2,11 +2,6 @@ name: Android Appium E2E Pipeline
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'android/**'
-      - 'appium-tests/**'
-      - '.github/workflows/android-e2e.yml'
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -14,7 +9,7 @@ env:
 jobs:
   android-appium-e2e:
     name: Build APK, Start Emulator & Run Appium E2E
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -22,6 +17,12 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+      - name: Enable KVM group permissions for Android Emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -la /dev/kvm || true
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -38,13 +39,12 @@ jobs:
       - name: Run Android Emulator + Appium Server + E2E Suite
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 30
+          api-level: 29
           target: default
-          arch: arm64-v8a
-          profile: pixel_6
-          emulator-boot-timeout: 360
+          arch: x86_64
+          emulator-boot-timeout: 420
           disable-animations: true
-          emulator-options: -no-snapshot-save -no-window -no-audio -no-boot-anim
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
             nohup appium --port 4723 --relaxed-security </dev/null > "appium-tests/Test Results/Logs/appium-server.log" 2>&1 &
             APPIUM_PID=$!

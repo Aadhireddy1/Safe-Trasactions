@@ -120,8 +120,9 @@ async function runLiveAppiumChecks() {
     // 2. RegisterActivity screen check, empty validation check & back to Login
     await (await scrollToId('btnGoRegister')).click();
     const regEmail = await waitEl('id:com.campany.safetransaction:id/etRegEmail');
+    await driver.hideKeyboard().catch(() => null);
     await (await scrollToId('btnRegister')).click();
-    const regErrEl = await waitEl('id:com.campany.safetransaction:id/tvRegError');
+    const regErrEl = await scrollToId('tvRegError');
     const regErrVisible = await regErrEl.isDisplayed();
     const regVisible = (await regEmail.isDisplayed()) && regErrVisible;
     results.set('register_screen_contract', {
