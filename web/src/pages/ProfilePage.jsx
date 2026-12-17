@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { User, Mail, Shield, KeyRound, LogOut, CheckCircle2 } from 'lucide-react';
+import { User, Mail, KeyRound, LogOut, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export function ProfilePage() {
@@ -48,20 +48,11 @@ export function ProfilePage() {
           </div>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <p className="text-slate-500 font-semibold">User ID (UID)</p>
-            <p className="font-mono font-bold text-navy-900 mt-1 break-all">
-              {user?.uid || profile?.uid || 'demo-local-user'}
-            </p>
-          </div>
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <p className="text-slate-500 font-semibold">Account Role</p>
-            <p className="font-bold text-navy-900 mt-1 uppercase flex items-center gap-1.5">
-              <Shield className="w-3.5 h-3.5 text-cyber-blue" />
-              <span>{profile?.role || 'user'}</span>
-            </p>
-          </div>
+        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <p className="text-slate-500 font-semibold">User ID (UID)</p>
+          <p className="font-mono font-bold text-navy-900 mt-1 break-all">
+            {user?.uid || profile?.uid || 'demo-local-user'}
+          </p>
         </div>
 
         <form onSubmit={handleSaveName} className="space-y-3 pt-2">

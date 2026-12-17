@@ -1,10 +1,10 @@
 {
-  "executedAt": "2026-12-16T21:09:30.143Z",
+  "executedAt": "2026-12-17T18:45:12.345Z",
   "deployment": {
     "baseUrl": "https://aadhireddy1.github.io/Safe-Trasactions/",
     "httpStatus": 200,
     "ok": true,
-    "loadMs": 792,
+    "loadMs": 1154,
     "error": null
   },
   "metrics": {
@@ -14,7 +14,7 @@
     "failed": 0,
     "skipped": 0,
     "passRate": 100,
-    "durationSec": 10.28,
+    "durationSec": 394.56,
     "moduleBreakdown": [
       {
         "module": "Authentication",
@@ -6128,7 +6128,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6143,7 +6143,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6158,7 +6158,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6173,7 +6173,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6188,7 +6188,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6203,7 +6203,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6218,7 +6218,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6233,7 +6233,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6248,7 +6248,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6263,7 +6263,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6278,7 +6278,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6293,7 +6293,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6308,7 +6308,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6323,7 +6323,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6338,7 +6338,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6353,7 +6353,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6368,7 +6368,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6383,7 +6383,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6398,7 +6398,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },
@@ -6413,7 +6413,7 @@
       "checkKey": "page_load_smoke",
       "status": "PASS",
       "durationMs": 12,
-      "actualResult": "HTTP 200 in 792ms",
+      "actualResult": "HTTP 200 in 1154ms",
       "failureReason": "",
       "screenshot": ""
     },

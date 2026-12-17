@@ -153,7 +153,7 @@ async function main() {
       await dashboard.navigateTo('User Profile');
       await driver.sleep(300);
       const profileText = await dashboard.getBodyText();
-      const navContentOk = awarenessText.includes('Phishing') && profileText.includes('Account');
+      const navContentOk = awarenessText.includes('Phishing') && profileText.includes('Display Name');
 
       // 6. Responsive Viewport Check
       await driver.manage().window().setRect({ width: 390, height: 844 });
