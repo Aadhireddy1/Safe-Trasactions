@@ -140,7 +140,7 @@ async function runLiveAppiumChecks() {
     await driver.pause(500);
 
     // 3. Offline Evaluation Mode -> MainActivity + HomeFragment
-    await (await scrollToId('sectionCapabilities')).catch(() => null);
+    await scrollToId('sectionCapabilities').catch(() => null);
     await (await scrollToId('btnOfflineDemo')).click();
     const welcome = await waitEl('id:com.campany.safetransaction:id/tvWelcomeUser', 20000);
     await driver.saveScreenshot(path.join(appiumConfig.screenshotsDir, '02_android_home.png'));
@@ -194,6 +194,7 @@ async function runLiveAppiumChecks() {
     await (await scrollToId('btnSettingsResetAll')).click();
     await driver.pause(600);
     await (await waitEl('id:com.campany.safetransaction:id/nav_profile')).click();
+    await driver.hideKeyboard().catch(() => null);
     const btnLogout = await scrollToId('btnLogout');
     await btnLogout.click();
     const backAtLogin = await (await waitEl('id:com.campany.safetransaction:id/etLoginEmail', 20000)).isDisplayed();

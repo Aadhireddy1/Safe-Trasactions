@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="Unit Tests — API &amp; Security" tests="444" failures="0" errors="0" skipped="0" time="1.46">
+<testsuite name="Unit Tests — API &amp; Security" tests="445" failures="0" errors="0" skipped="0" time="1.93">
   <testcase classname="backend.api.security" name="API end-to-end health, scan, transaction assessment, incident, and dashboard flow" time="0.05"></testcase>
   <testcase classname="backend.api.security" name="[BOUNDARY-001] classifyRiskLevel(-50) returns LOW" time="0.05"></testcase>
   <testcase classname="backend.api.security" name="[BOUNDARY-002] classifyRiskLevel(-1) returns LOW" time="0.05"></testcase>
@@ -426,6 +426,7 @@
   <testcase classname="backend.api.security" name="[API-AWR-04] POST /api/awareness/checklist returns 404 on unknown item id" time="0.05"></testcase>
   <testcase classname="backend.api.security" name="[API-404-01] Unknown GET API route returns 404 cleanly" time="0.05"></testcase>
   <testcase classname="backend.api.security" name="[API-CORS-01] CORS headers permit configured cross-origin frontend requests" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-CLEANUP-01] Closes live API test server and temp storage cleanly" time="0.05"></testcase>
   <testcase classname="backend.api.security" name="HybridStorageAdapter mirrors writes to Firebase and handles errors gracefully" time="0.05"></testcase>
   <testcase classname="backend.api.security" name="Auth &amp; Cloud Functions enforce request.auth and admin role checks" time="0.05"></testcase>
   <testcase classname="backend.api.security" name="Firestore &amp; Storage rules enforce owner isolation and prevent client role escalation" time="0.05"></testcase>

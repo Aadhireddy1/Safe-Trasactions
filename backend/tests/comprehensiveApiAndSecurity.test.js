@@ -1,4 +1,4 @@
-const { test, before, after } = require('node:test');
+const test = require('node:test');
 const assert = require('node:assert/strict');
 const os = require('node:os');
 const path = require('node:path');
@@ -424,25 +424,19 @@ let server;
 let baseUrl;
 let tmpDb;
 
-before(async () => {
+async function ensureServer() {
+  if (server && baseUrl) return baseUrl;
   tmpDb = path.join(os.tmpdir(), `upi-comprehensive-${Date.now()}-${Math.random().toString(16).slice(2)}.json`);
   const storage = new LocalStorageAdapter(tmpDb);
   const app = createApp(storage);
   server = app.listen(0);
   await new Promise((resolve) => server.once('listening', resolve));
   baseUrl = `http://127.0.0.1:${server.address().port}`;
-});
-
-after(async () => {
-  if (server) {
-    await new Promise((resolve) => server.close(resolve));
-  }
-  if (tmpDb && fs.existsSync(tmpDb)) {
-    fs.unlinkSync(tmpDb);
-  }
-});
+  return baseUrl;
+}
 
 test('[API-001] GET / returns API metadata banner', async () => {
+  await ensureServer();
   const res = await fetch(`${baseUrl}/`);
   assert.equal(res.status, 200);
   const data = await res.json();
@@ -734,4 +728,16 @@ test('[API-CORS-01] CORS headers permit configured cross-origin frontend request
   });
   assert.equal(res.status, 200);
   assert.ok(res.headers.get('access-control-allow-origin'));
+});
+
+test('[API-CLEANUP-01] Closes live API test server and temp storage cleanly', async () => {
+  if (server) {
+    if (typeof server.closeAllConnections === 'function') server.closeAllConnections();
+    await new Promise((resolve) => server.close(resolve));
+    server = null;
+  }
+  if (tmpDb && fs.existsSync(tmpDb)) {
+    fs.unlinkSync(tmpDb);
+  }
+  assert.equal(server, null);
 });

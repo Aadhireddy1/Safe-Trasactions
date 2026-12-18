@@ -1,8 +1,8 @@
 {
-  "total": 444,
-  "passed": 444,
+  "total": 445,
+  "passed": 445,
   "failed": 0,
-  "durationSec": 1.46,
+  "durationSec": 1.93,
   "cases": [
     {
       "passed": true,
@@ -1707,6 +1707,10 @@
     {
       "passed": true,
       "name": "[API-CORS-01] CORS headers permit configured cross-origin frontend requests"
+    },
+    {
+      "passed": true,
+      "name": "[API-CLEANUP-01] Closes live API test server and temp storage cleanly"
     },
     {
       "passed": true,

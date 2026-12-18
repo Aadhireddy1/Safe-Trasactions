@@ -74,6 +74,13 @@ ${cases
   fs.writeFileSync(path.join(BACKEND_DIR, 'unit-results.xml'), xml);
 
   console.log(`Unit & Security Tests: ${passed}/${total} passed (${failed} failed) in ${durationSec}s`);
+  if (exitCode !== 0 || failed > 0) {
+    const failedNames = cases.filter((c) => !c.passed).map((c) => c.name).slice(0, 10);
+    console.error(`Failed cases (${failedNames.length}): ${failedNames.join(' | ')}`);
+    console.error(`::error title=Unit & Security Tests Failed::exit=${exitCode} failed=${failed} :: ${failedNames.join(' | ')}`);
+    console.error(stdout.slice(-3000));
+    if (stderr) console.error(stderr.slice(-1500));
+  }
   process.exit(exitCode || 0);
 }
 
