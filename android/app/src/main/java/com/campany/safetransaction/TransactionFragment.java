@@ -1,5 +1,6 @@
 package com.campany.safetransaction;
 
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
@@ -9,6 +10,7 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -19,22 +21,28 @@ import androidx.fragment.app.Fragment;
 
 public class TransactionFragment extends Fragment {
 
-    private EditText etAmount;
+    private EditText etAmount, etPayeeVpa;
     private CheckBox cbNewPayee, cbUnknown, cbUrgent, cbSuspicious;
-    private LinearLayout layoutResult;
-    private TextView tvLevel, tvReasons;
+    private LinearLayout layoutResult, layoutEmpty;
+    private ProgressBar pbMeter;
+    private TextView tvLevel, tvReasons, tvScoreValue, tvActions;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_transaction, container, false);
         etAmount = view.findViewById(R.id.etTxAmount);
+        etPayeeVpa = view.findViewById(R.id.etTxPayeeVpa);
         cbNewPayee = view.findViewById(R.id.cbNewPayee);
         cbUnknown = view.findViewById(R.id.cbUnknownContact);
         cbUrgent = view.findViewById(R.id.cbUrgentRequest);
         cbSuspicious = view.findViewById(R.id.cbSuspiciousRequest);
         layoutResult = view.findViewById(R.id.layoutTxResult);
+        layoutEmpty = view.findViewById(R.id.layoutTxEmpty);
+        pbMeter = view.findViewById(R.id.pbTxMeter);
         tvLevel = view.findViewById(R.id.tvTxLevel);
+        tvScoreValue = view.findViewById(R.id.tvTxScoreValue);
+        tvActions = view.findViewById(R.id.tvTxActions);
         tvReasons = view.findViewById(R.id.tvTxReasons);
         Button btnAssess = view.findViewById(R.id.btnAssessTx);
 
@@ -44,6 +52,7 @@ public class TransactionFragment extends Fragment {
         if (btnSafeTx != null) {
             btnSafeTx.setOnClickListener(v -> {
                 etAmount.setText("450");
+                if (etPayeeVpa != null) etPayeeVpa.setText("freshmart@okicici");
                 cbNewPayee.setChecked(false);
                 cbUnknown.setChecked(false);
                 cbUrgent.setChecked(false);
@@ -55,6 +64,7 @@ public class TransactionFragment extends Fragment {
         if (btnScamTx != null) {
             btnScamTx.setOnClickListener(v -> {
                 etAmount.setText("55000");
+                if (etPayeeVpa != null) etPayeeVpa.setText("kyc.support@paytmm");
                 cbNewPayee.setChecked(true);
                 cbUnknown.setChecked(true);
                 cbUrgent.setChecked(true);
@@ -68,19 +78,26 @@ public class TransactionFragment extends Fragment {
     private void runAssessment() {
         String amtStr = etAmount.getText().toString().trim();
         if (TextUtils.isEmpty(amtStr)) {
-            Toast.makeText(getContext(), "Enter a demo transaction amount.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), "Enter a valid positive transaction amount.", Toast.LENGTH_SHORT).show();
             return;
         }
         double amount;
         try {
             amount = Double.parseDouble(amtStr);
+            if (amount <= 0) {
+                Toast.makeText(getContext(), "Enter a valid positive transaction amount.", Toast.LENGTH_SHORT).show();
+                return;
+            }
         } catch (NumberFormatException e) {
             Toast.makeText(getContext(), "Enter a valid number.", Toast.LENGTH_SHORT).show();
             return;
         }
 
+        String payeeVpa = etPayeeVpa != null ? etPayeeVpa.getText().toString().trim() : "";
+
         new FirebaseRepository().analyzeTransaction(
                 amount,
+                payeeVpa,
                 cbNewPayee.isChecked(),
                 cbUnknown.isChecked(),
                 cbUrgent.isChecked(),
@@ -89,23 +106,45 @@ public class TransactionFragment extends Fragment {
                     @Override
                     public void onSuccess(RiskEngine.AssessmentResult res) {
                         if (!isAdded()) return;
+                        if (layoutEmpty != null) layoutEmpty.setVisibility(View.GONE);
                         layoutResult.setVisibility(View.VISIBLE);
+
+                        if (tvScoreValue != null) {
+                            tvScoreValue.setText(res.score + " / 100");
+                        }
                         tvLevel.setText(res.level + " RISK (" + res.score + "/100)");
 
                         int colorRes = "HIGH".equals(res.level)
+                                ? R.color.risk_high_text
+                                : ("MEDIUM".equals(res.level) ? R.color.risk_medium_text : R.color.risk_low_text);
+                        int barColorRes = "HIGH".equals(res.level)
                                 ? R.color.risk_high
                                 : ("MEDIUM".equals(res.level) ? R.color.risk_medium : R.color.risk_low);
                         int bgRes = "HIGH".equals(res.level)
                                 ? R.drawable.bg_risk_high
                                 : ("MEDIUM".equals(res.level) ? R.drawable.bg_risk_medium : R.drawable.bg_risk_low);
+
                         tvLevel.setTextColor(ContextCompat.getColor(requireContext(), colorRes));
                         tvLevel.setBackgroundResource(bgRes);
+
+                        if (pbMeter != null) {
+                            pbMeter.setProgress(res.score);
+                            pbMeter.setProgressTintList(ColorStateList.valueOf(ContextCompat.getColor(requireContext(), barColorRes)));
+                        }
 
                         StringBuilder sb = new StringBuilder();
                         for (String r : res.reasons) {
                             sb.append("• ").append(r).append("\n");
                         }
-                        tvReasons.setText(sb.toString());
+                        tvReasons.setText(sb.toString().trim());
+
+                        if (tvActions != null) {
+                            StringBuilder act = new StringBuilder();
+                            for (String a : RiskEngine.getRecommendedActions(res.level)) {
+                                act.append("• ").append(a).append("\n");
+                            }
+                            tvActions.setText(act.toString().trim());
+                        }
                     }
 
                     @Override

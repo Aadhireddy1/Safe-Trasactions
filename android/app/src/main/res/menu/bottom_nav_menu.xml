@@ -2,22 +2,22 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/nav_home"
-        android:icon="@android:drawable/ic_menu_compass"
+        android:icon="@drawable/ic_dashboard"
         android:title="Home" />
     <item
         android:id="@+id/nav_scanner"
-        android:icon="@android:drawable/ic_menu_search"
+        android:icon="@drawable/ic_link"
         android:title="Scanner" />
     <item
         android:id="@+id/nav_transaction"
-        android:icon="@android:drawable/ic_menu_manage"
+        android:icon="@drawable/ic_activity"
         android:title="Tx Risk" />
     <item
         android:id="@+id/nav_history"
-        android:icon="@android:drawable/ic_menu_recent_history"
+        android:icon="@drawable/ic_history"
         android:title="History" />
     <item
         android:id="@+id/nav_profile"
-        android:icon="@android:drawable/ic_menu_myplaces"
+        android:icon="@drawable/ic_user"
         android:title="Profile" />
 </menu>

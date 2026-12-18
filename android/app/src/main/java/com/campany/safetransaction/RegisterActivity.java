@@ -11,6 +11,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.UserProfileChangeRequest;
 
 public class RegisterActivity extends AppCompatActivity {
 
@@ -22,6 +23,7 @@ public class RegisterActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
+        EdgeToEdgeHelper.apply(this, findViewById(R.id.registerTopHeader), findViewById(R.id.registerScroll));
 
         auth = FirebaseAuth.getInstance();
         etName = findViewById(R.id.etRegName);
@@ -31,9 +33,13 @@ public class RegisterActivity extends AppCompatActivity {
 
         Button btnRegister = findViewById(R.id.btnRegister);
         Button btnBackLogin = findViewById(R.id.btnBackLogin);
+        TextView tabRegLogin = findViewById(R.id.tabRegLogin);
 
         btnRegister.setOnClickListener(v -> registerUser());
         btnBackLogin.setOnClickListener(v -> finish());
+        if (tabRegLogin != null) {
+            tabRegLogin.setOnClickListener(v -> finish());
+        }
     }
 
     private void registerUser() {
@@ -50,6 +56,11 @@ public class RegisterActivity extends AppCompatActivity {
         tvError.setVisibility(View.GONE);
         auth.createUserWithEmailAndPassword(email, pass)
                 .addOnSuccessListener(res -> {
+                    if (res.getUser() != null) {
+                        res.getUser().updateProfile(
+                                new UserProfileChangeRequest.Builder().setDisplayName(name).build()
+                        );
+                    }
                     new FirebaseRepository().ensureUserProfile(res.getUser(), name);
                     auth.signOut();
                     Intent intent = new Intent(this, LoginActivity.class);

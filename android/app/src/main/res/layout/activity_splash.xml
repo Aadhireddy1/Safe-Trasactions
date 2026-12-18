@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/splashRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/navy_900"
@@ -7,29 +9,48 @@
     android:orientation="vertical"
     android:padding="28dp">
 
-    <TextView
-        android:layout_width="72dp"
-        android:layout_height="72dp"
+    <FrameLayout
+        android:layout_width="76dp"
+        android:layout_height="76dp"
         android:background="@drawable/bg_logo_badge"
-        android:gravity="center"
-        android:text="US"
-        android:textColor="#FFFFFF"
-        android:textSize="26sp"
-        android:textStyle="bold" />
+        android:padding="18dp">
 
-    <TextView
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="UPI Security Shield Logo"
+            android:src="@drawable/ic_shield"
+            app:tint="#FFFFFF" />
+    </FrameLayout>
+
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:background="@drawable/bg_pill_dark"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
         android:paddingLeft="14dp"
-        android:paddingTop="5dp"
+        android:paddingTop="6dp"
         android:paddingRight="14dp"
-        android:paddingBottom="5dp"
-        android:text="FINTECH CYBERSECURITY PLATFORM"
-        android:textColor="@color/cyber_teal"
-        android:textSize="11sp"
-        android:textStyle="bold" />
+        android:paddingBottom="6dp">
+
+        <ImageView
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_marginEnd="6dp"
+            android:contentDescription="Lock Icon"
+            android:src="@drawable/ic_lock"
+            app:tint="@color/cyber_teal" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="FINTECH CYBERSECURITY PLATFORM"
+            android:textColor="@color/cyber_teal"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
     <TextView
         android:layout_width="wrap_content"
@@ -46,7 +67,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:gravity="center"
-        android:text="Intelligent Platform for Detecting &amp; Preventing UPI Payment Fraud"
+        android:text="Initializing UPI Security Assessment System..."
         android:textColor="#94A3B8"
         android:textSize="13sp" />
 

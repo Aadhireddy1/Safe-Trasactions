@@ -3,15 +3,15 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_light"
-    android:padding="16dp">
+    android:background="@color/bg_light">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingBottom="14dp">
+        android:padding="16dp">
 
+        <!-- Transaction Form Card matching Web TransactionRiskPage -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -19,34 +19,81 @@
             android:orientation="vertical"
             android:padding="18dp">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Transaction Risk Assessment"
-                android:textColor="@color/navy_900"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Analyze contextual fraud indicators before sending money."
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp" />
-
-            <!-- Web-matching Blue Privacy Guarantee Callout -->
-            <TextView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_privacy_banner"
-                android:padding="12dp"
-                android:text="Privacy Guarantee: Never enter your UPI PIN, OTP, CVV, or bank password in this tool."
-                android:textColor="#0C4A6E"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
+                <FrameLayout
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_icon_teal"
+                    android:padding="10dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="Transaction Icon"
+                        android:src="@drawable/ic_activity"
+                        app:tint="@color/cyber_teal" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Transaction Risk Assessment"
+                        android:textColor="@color/navy_900"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Analyze contextual fraud indicators before sending money."
+                        android:textColor="@color/text_muted"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Privacy Guarantee Banner matching Web -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_offline_banner"
+                android:gravity="top"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginTop="1dp"
+                    android:contentDescription="Privacy Lock"
+                    android:src="@drawable/ic_lock"
+                    app:tint="@color/cyber_blue" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="Privacy Guarantee: Never enter your UPI PIN, OTP, CVV, or bank password in this or any assessment tool."
+                    android:textColor="#0C4A6E"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Presets matching Web -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -60,13 +107,15 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
+                    android:backgroundTint="@color/risk_low_bg"
                     android:minHeight="36dp"
-                    android:text="Low-Risk Scenario"
+                    android:text="Load Low-Risk Scenario"
                     android:textAllCaps="false"
-                    android:textColor="@color/risk_low"
+                    android:textColor="@color/risk_low_text"
                     android:textSize="11sp"
+                    android:textStyle="bold"
                     app:cornerRadius="20dp"
-                    app:strokeColor="#A7F3D0" />
+                    app:strokeColor="@color/risk_low_border" />
 
                 <Button
                     android:id="@+id/btnPresetScamTx"
@@ -75,82 +124,148 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
+                    android:backgroundTint="@color/risk_high_bg"
                     android:minHeight="36dp"
                     android:text="Simulate High-Risk Scam"
                     android:textAllCaps="false"
-                    android:textColor="@color/risk_high"
+                    android:textColor="@color/risk_high_text"
                     android:textSize="11sp"
+                    android:textStyle="bold"
                     app:cornerRadius="20dp"
-                    app:strokeColor="#FECACA" />
+                    app:strokeColor="@color/risk_high_border" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="horizontal"
+                android:weightSum="2">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Demo Amount (INR)"
+                        android:textColor="@color/text_primary"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etTxAmount"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/bg_input_rounded"
+                        android:hint="Enter amount"
+                        android:inputType="numberDecimal"
+                        android:padding="12dp"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Payee VPA (Optional)"
+                        android:textColor="@color/text_primary"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etTxPayeeVpa"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/bg_input_rounded"
+                        android:hint="merchant@okicici"
+                        android:inputType="textEmailAddress"
+                        android:padding="12dp"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp" />
+                </LinearLayout>
             </LinearLayout>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="Demo Transaction Amount (INR)"
-                android:textColor="@color/text_primary"
+                android:layout_marginTop="16dp"
+                android:text="RISK INDICATORS"
+                android:textColor="@color/navy_900"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <!-- Individually Bordered Indicator Cards matching Web -->
+            <CheckBox
+                android:id="@+id/cbNewPayee"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_subtle_box"
+                android:buttonTint="@color/navy_900"
+                android:padding="8dp"
+                android:text="New Payee (No prior trusted payment history)"
+                android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
-            <EditText
-                android:id="@+id/etTxAmount"
+            <CheckBox
+                android:id="@+id/cbUnknownContact"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/bg_input_rounded"
-                android:hint="Enter amount in INR"
-                android:inputType="numberDecimal"
-                android:padding="13dp"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="8dp"
                 android:background="@drawable/bg_subtle_box"
-                android:orientation="vertical"
-                android:padding="10dp">
+                android:buttonTint="@color/navy_900"
+                android:padding="8dp"
+                android:text="Unknown Contact (Caller or sender unverified)"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
-                <CheckBox
-                    android:id="@+id/cbNewPayee"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Payee is a new recipient"
-                    android:textColor="@color/text_primary"
-                    android:textSize="13sp" />
+            <CheckBox
+                android:id="@+id/cbUrgentRequest"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_subtle_box"
+                android:buttonTint="@color/navy_900"
+                android:padding="8dp"
+                android:text="Urgent Payment Request (Threat of suspension)"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
-                <CheckBox
-                    android:id="@+id/cbUnknownContact"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Request came from an unknown contact"
-                    android:textColor="@color/text_primary"
-                    android:textSize="13sp" />
-
-                <CheckBox
-                    android:id="@+id/cbUrgentRequest"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Urgent payment / account block threat"
-                    android:textColor="@color/text_primary"
-                    android:textSize="13sp" />
-
-                <CheckBox
-                    android:id="@+id/cbSuspiciousRequest"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Suspicious collect, cashback, or refund request"
-                    android:textColor="@color/text_primary"
-                    android:textSize="13sp" />
-            </LinearLayout>
+            <CheckBox
+                android:id="@+id/cbSuspiciousRequest"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_subtle_box"
+                android:buttonTint="@color/navy_900"
+                android:padding="8dp"
+                android:text="Suspicious Collect Trap, Refund, or Prize Claim"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <Button
                 android:id="@+id/btnAssessTx"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="16dp"
                 android:backgroundTint="@color/navy_900"
                 android:padding="13dp"
                 android:text="Assess Transaction Risk"
@@ -160,6 +275,44 @@
                 app:cornerRadius="12dp" />
         </LinearLayout>
 
+        <!-- Empty Report State matching Web -->
+        <LinearLayout
+            android:id="@+id/layoutTxEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card_rounded"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="26dp">
+
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:contentDescription="Report"
+                android:src="@drawable/ic_activity"
+                app:tint="#CBD5E1" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Transaction Risk Report"
+                android:textColor="@color/navy_900"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="Enter a demo transaction scenario to receive a 0–100 score, classification, and recommended safety actions."
+                android:textColor="@color/text_muted"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Transaction Result Card matching Web -->
         <LinearLayout
             android:id="@+id/layoutTxResult"
             android:layout_width="match_parent"
@@ -170,36 +323,104 @@
             android:padding="18dp"
             android:visibility="gone">
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Risk Verdict"
-                android:textColor="@color/text_secondary"
-                android:textSize="11sp"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TRANSACTION RISK SCORE"
+                        android:textColor="@color/text_muted"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvTxScoreValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="0 / 100"
+                        android:textColor="@color/navy_900"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvTxLevel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_subtle_box"
+                    android:paddingLeft="12dp"
+                    android:paddingTop="6dp"
+                    android:paddingRight="12dp"
+                    android:paddingBottom="6dp"
+                    android:text="LOW RISK (0/100)"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/pbTxMeter"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="10dp"
+                android:layout_marginTop="12dp"
+                android:max="100"
+                android:progress="0"
+                android:progressDrawable="@drawable/progress_risk_bar" />
 
             <TextView
-                android:id="@+id/tvTxLevel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/bg_subtle_box"
-                android:paddingLeft="12dp"
-                android:paddingTop="6dp"
-                android:paddingRight="12dp"
-                android:paddingBottom="6dp"
-                android:text="LOW RISK (0/100)"
-                android:textSize="15sp"
+                android:layout_marginTop="14dp"
+                android:text="Assessment Reasons"
+                android:textColor="@color/navy_900"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvTxReasons"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="6dp"
                 android:lineSpacingExtra="4dp"
                 android:textColor="@color/text_secondary"
-                android:textSize="13sp" />
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_subtle_box"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Recommended Safety Actions"
+                    android:textColor="@color/navy_900"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvTxActions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:lineSpacingExtra="3dp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

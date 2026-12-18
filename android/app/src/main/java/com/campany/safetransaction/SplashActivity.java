@@ -14,6 +14,7 @@ public class SplashActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
+        EdgeToEdgeHelper.apply(this, findViewById(R.id.splashRoot), findViewById(R.id.splashRoot));
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             Class<?> target = FirebaseAuth.getInstance().getCurrentUser() != null
@@ -21,6 +22,6 @@ public class SplashActivity extends AppCompatActivity {
                     : LoginActivity.class;
             startActivity(new Intent(SplashActivity.this, target));
             finish();
-        }, 1200);
+        }, 900);
     }
 }

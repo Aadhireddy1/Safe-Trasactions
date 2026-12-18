@@ -3,15 +3,15 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_light"
-    android:padding="16dp">
+    android:background="@color/bg_light">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingBottom="14dp">
+        android:padding="16dp">
 
+        <!-- Scanner Input Card matching Web UrlScannerPage -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -19,27 +19,56 @@
             android:orientation="vertical"
             android:padding="18dp">
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="UPI URL &amp; VPA Security Scanner"
-                android:textColor="@color/navy_900"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Inspects HTTPS, punycode, embedded credentials, IP hosts, shorteners &amp; phishing keywords."
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp" />
+                <FrameLayout
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_icon_sky"
+                    android:padding="10dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="Scanner Icon"
+                        android:src="@drawable/ic_link"
+                        app:tint="@color/cyber_blue" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="UPI URL &amp; QR Security Scanner"
+                        android:textColor="@color/navy_900"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Inspects HTTPS, punycode, embedded credentials, IP hosts, shorteners &amp; phishing keywords."
+                        android:textColor="@color/text_muted"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </LinearLayout>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:text="Payment URL, UPI URI, or Payee VPA"
+                android:text="Payment URL, UPI URI, Phone, or Payee VPA"
                 android:textColor="@color/text_primary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -54,7 +83,7 @@
                 android:hint="https://... or upi://pay?pa=merchant@okicici or payee@ybl"
                 android:inputType="textUri|textMultiLine"
                 android:minLines="3"
-                android:padding="13dp"
+                android:padding="12dp"
                 android:textColor="@color/text_primary"
                 android:textSize="13sp" />
 
@@ -75,15 +104,17 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
+                        android:backgroundTint="@color/sky_50"
                         android:minHeight="34dp"
-                        android:paddingLeft="10dp"
-                        android:paddingRight="10dp"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp"
                         android:text="Safe Merchant UPI"
                         android:textAllCaps="false"
-                        android:textColor="@color/risk_low"
+                        android:textColor="@color/sky_800"
                         android:textSize="11sp"
+                        android:textStyle="bold"
                         app:cornerRadius="20dp"
-                        app:strokeColor="#A7F3D0" />
+                        app:strokeColor="@color/sky_200" />
 
                     <Button
                         android:id="@+id/btnPresetPhishUrl"
@@ -91,32 +122,67 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
+                        android:backgroundTint="@color/sky_50"
                         android:minHeight="34dp"
-                        android:paddingLeft="10dp"
-                        android:paddingRight="10dp"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp"
                         android:text="Phishing HTTP Link"
                         android:textAllCaps="false"
-                        android:textColor="@color/risk_high"
+                        android:textColor="@color/sky_800"
                         android:textSize="11sp"
+                        android:textStyle="bold"
                         app:cornerRadius="20dp"
-                        app:strokeColor="#FECACA" />
+                        app:strokeColor="@color/sky_200" />
 
                     <Button
                         android:id="@+id/btnPresetCredsUrl"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:backgroundTint="@color/sky_50"
                         android:minHeight="34dp"
-                        android:paddingLeft="10dp"
-                        android:paddingRight="10dp"
-                        android:text="Embedded Creds"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp"
+                        android:text="Embedded Creds + Brand"
                         android:textAllCaps="false"
-                        android:textColor="@color/risk_medium"
+                        android:textColor="@color/sky_800"
                         android:textSize="11sp"
+                        android:textStyle="bold"
                         app:cornerRadius="20dp"
-                        app:strokeColor="#FDE68A" />
+                        app:strokeColor="@color/sky_200" />
                 </LinearLayout>
             </HorizontalScrollView>
+
+            <!-- Web Dashed Upload Strip -->
+            <LinearLayout
+                android:id="@+id/btnPickQrImage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_dashed_upload"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:contentDescription="QR Upload"
+                    android:src="@drawable/ic_upload"
+                    app:tint="@color/cyber_blue" />
+
+                <TextView
+                    android:id="@+id/tvQrPickLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="Choose QR Image / Inspect Payload"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <Button
                 android:id="@+id/btnScanUrl"
@@ -141,6 +207,44 @@
                 android:visibility="gone" />
         </LinearLayout>
 
+        <!-- Empty Ready-to-Scan Card matching Web -->
+        <LinearLayout
+            android:id="@+id/layoutScanEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card_rounded"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="26dp">
+
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:contentDescription="Ready to Scan"
+                android:src="@drawable/ic_shield_alert"
+                app:tint="#CBD5E1" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Ready to Scan"
+                android:textColor="@color/navy_900"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="Submit a payment link, UPI URI, VPA, or phone number to compute a 0–100 risk score."
+                android:textColor="@color/text_muted"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Scan Result Card matching Web -->
         <LinearLayout
             android:id="@+id/layoutScanResult"
             android:layout_width="match_parent"
@@ -151,36 +255,118 @@
             android:padding="18dp"
             android:visibility="gone">
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Assessment Report"
-                android:textColor="@color/text_secondary"
-                android:textSize="11sp"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="COMPUTED RISK SCORE"
+                        android:textColor="@color/text_muted"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvScanScoreValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="0 / 100"
+                        android:textColor="@color/navy_900"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvScanLevel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_subtle_box"
+                    android:paddingLeft="12dp"
+                    android:paddingTop="6dp"
+                    android:paddingRight="12dp"
+                    android:paddingBottom="6dp"
+                    android:text="LOW RISK (0/100)"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/pbScanMeter"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="10dp"
+                android:layout_marginTop="12dp"
+                android:max="100"
+                android:progress="0"
+                android:progressDrawable="@drawable/progress_risk_bar" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_subtle_box"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Recommendation"
+                    android:textColor="@color/navy_900"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvScanRecommendation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:lineSpacingExtra="3dp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/tvScanLevel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/bg_subtle_box"
-                android:paddingLeft="12dp"
-                android:paddingTop="6dp"
-                android:paddingRight="12dp"
-                android:paddingBottom="6dp"
-                android:text="LOW RISK (0/100)"
-                android:textSize="15sp"
+                android:layout_marginTop="14dp"
+                android:text="Detected Indicators &amp; Reasons"
+                android:textColor="@color/navy_900"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvScanReasons"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="6dp"
                 android:lineSpacingExtra="4dp"
                 android:textColor="@color/text_secondary"
-                android:textSize="13sp" />
+                android:textSize="12sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="10dp"
+                android:background="@color/slate_100" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Disclaimer: A Low Risk score does not guarantee a link is authentic. This is an educational risk assessment tool, not a live banking fraud system."
+                android:textColor="@color/text_muted"
+                android:textSize="10sp" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

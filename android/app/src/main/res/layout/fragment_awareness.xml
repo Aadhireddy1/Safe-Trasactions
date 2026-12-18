@@ -1,49 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_light"
-    android:padding="16dp">
+    android:background="@color/bg_light">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingBottom="14dp">
+        android:padding="16dp">
 
+        <!-- Navy Header Card matching Web AwarenessPage -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_navy_hero"
-            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
             android:padding="18dp">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="SECURITY AWARENESS"
-                android:textColor="@color/cyber_teal"
-                android:textSize="11sp"
-                android:textStyle="bold" />
+            <FrameLayout
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_pill_dark"
+                android:padding="11dp">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="UPI Fraud Defense Guide"
-                android:textColor="#FFFFFF"
-                android:textSize="19sp"
-                android:textStyle="bold" />
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Book"
+                    android:src="@drawable/ic_book"
+                    app:tint="@color/cyber_blue" />
+            </FrameLayout>
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Recognize phishing links, QR traps, OTP fraud, and social engineering."
-                android:textColor="#CBD5E1"
-                android:textSize="12sp" />
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="UPI Security Awareness &amp; Defense Guide"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Learn how attackers exploit phishing links, QR codes, OTP theft, and social engineering."
+                    android:textColor="#CBD5E1"
+                    android:textSize="11sp" />
+            </LinearLayout>
         </LinearLayout>
 
+        <!-- Topic 1 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -52,10 +68,25 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <FrameLayout
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_icon_sky"
+                android:padding="8dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Link"
+                    android:src="@drawable/ic_link"
+                    app:tint="@color/cyber_blue" />
+            </FrameLayout>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="1. UPI Phishing Attacks &amp; Fake Payment Links"
+                android:layout_marginTop="10dp"
+                android:text="UPI Phishing Attacks &amp; Fake Payment Links"
                 android:textColor="@color/navy_900"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -63,12 +94,21 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="Reject shortened URLs (bit.ly, tinyurl) claiming urgent bank KYC updates, and check for typosquatted handles (@paytmm, @oksb1) or non-HTTPS domains."
+                android:layout_marginTop="4dp"
+                android:text="Attackers send SMS or WhatsApp links resembling bank KYC portals or cashback rewards to redirect users to malicious domains."
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="• Reject shortened URLs (bit.ly, tinyurl) claiming urgent bank KYC updates.\n• Check for typosquatted handles (@paytmm, @oksb1) and non-HTTPS domains."
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
         </LinearLayout>
 
+        <!-- Topic 2 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -77,10 +117,25 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <FrameLayout
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_icon_sky"
+                android:padding="8dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="QR"
+                    android:src="@drawable/ic_qr_code"
+                    app:tint="@color/cyber_blue" />
+            </FrameLayout>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="2. QR-Code Payment Scams"
+                android:layout_marginTop="10dp"
+                android:text="QR-Code Payment Scams"
                 android:textColor="@color/navy_900"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -88,12 +143,21 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="Scanning a UPI QR code and entering your PIN always debits money—never receives refunds. Always verify the displayed merchant name."
+                android:layout_marginTop="4dp"
+                android:text="Scammers send QR codes to marketplace sellers claiming scanning it will credit money into their bank account."
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="• Scanning a UPI QR code and entering your PIN ALWAYS debits money.\n• Always check the registered payee name inside your UPI app."
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
         </LinearLayout>
 
+        <!-- Topic 3 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -102,10 +166,25 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <FrameLayout
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_icon_sky"
+                android:padding="8dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="OTP Key"
+                    android:src="@drawable/ic_key"
+                    app:tint="@color/cyber_blue" />
+            </FrameLayout>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="3. OTP Fraud &amp; Remote Screen-Sharing"
+                android:layout_marginTop="10dp"
+                android:text="OTP Fraud &amp; Remote Screen-Sharing"
                 android:textColor="@color/navy_900"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -113,12 +192,21 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="No bank or NPCI officer ever asks for your UPI PIN, OTP, or asks you to install AnyDesk/TeamViewer before initiating a refund."
+                android:layout_marginTop="4dp"
+                android:text="Fraudsters ask victims to share SMS OTPs or install AnyDesk/TeamViewer disguised as bank support."
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="• No bank or NPCI officer ever asks for your UPI PIN or OTP.\n• Uninstall remote screen-sharing apps before opening any banking app."
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
         </LinearLayout>
 
+        <!-- Topic 4 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -127,10 +215,25 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <FrameLayout
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_icon_sky"
+                android:padding="8dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Users"
+                    android:src="@drawable/ic_user"
+                    app:tint="@color/cyber_blue" />
+            </FrameLayout>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="4. Social Engineering &amp; Urgency Pressure"
+                android:layout_marginTop="10dp"
+                android:text="Social Engineering &amp; Urgency Pressure"
                 android:textColor="@color/navy_900"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -138,12 +241,21 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="Artificial deadlines ('account suspended in 30 minutes') pressure victims into skipping verification. Pause and verify via official bank channels."
+                android:layout_marginTop="4dp"
+                android:text="Artificial deadlines ('account blocked in 30 minutes') pressure victims into skipping verification."
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="• Call your bank directly via the official number printed on your debit card.\n• Confirm urgent friend/family requests via direct voice call."
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
         </LinearLayout>
 
+        <!-- Topic 5 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -152,10 +264,25 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <FrameLayout
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_icon_sky"
+                android:padding="8dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Fake Care"
+                    android:src="@drawable/ic_phone_off"
+                    app:tint="@color/cyber_blue" />
+            </FrameLayout>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="5. Fake Customer-Care Numbers"
+                android:layout_marginTop="10dp"
+                android:text="Fake Customer-Care Numbers"
                 android:textColor="@color/navy_900"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -163,12 +290,21 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="Use only official support numbers inside your verified banking/UPI application—never numbers pasted in search ads or social comments."
+                android:layout_marginTop="4dp"
+                android:text="Fraudsters seed fake helpline numbers on search ads and social comments to intercept support requests."
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="• Use only support channels inside your official banking/UPI application.\n• Banks never ask for 'verification transfers' to activate support."
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
         </LinearLayout>
 
+        <!-- Topic 6 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -177,10 +313,25 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <FrameLayout
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_icon_emerald"
+                android:padding="8dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Safe"
+                    android:src="@drawable/ic_check_circle"
+                    app:tint="@color/risk_low" />
+            </FrameLayout>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="6. Safe UPI Payment Practices"
+                android:layout_marginTop="10dp"
+                android:text="Safe UPI Payment Practices"
                 android:textColor="@color/navy_900"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -188,10 +339,189 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="Enable biometric device lock separate from your 6-digit UPI PIN, set daily transaction limits, and avoid open public Wi-Fi during transfers."
+                android:layout_marginTop="4dp"
+                android:text="Consistent security hygiene reduces exposure to phishing, spoofing, and unauthorized transfers."
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="• Enable biometric lock separate from your 6-digit UPI PIN.\n• Set daily transaction limits and avoid open public Wi-Fi."
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Interactive Quick Readiness Self-Check Quiz matching Web AwarenessPage -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card_rounded"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Quick Readiness Self-Check"
+                        android:textColor="@color/navy_900"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Test your ability to spot common UPI traps"
+                        android:textColor="@color/text_muted"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvQuizScore"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_risk_low"
+                    android:paddingLeft="10dp"
+                    android:paddingTop="4dp"
+                    android:paddingRight="10dp"
+                    android:paddingBottom="4dp"
+                    android:text="Score: 0 / 2"
+                    android:textColor="@color/risk_low_text"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Q1 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_subtle_box"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Q1. Someone sends a QR code saying &quot;Scan and enter UPI PIN to receive Rs 3,000 refund.&quot; What is true?"
+                    android:textColor="@color/navy_900"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/quiz1Opt0"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_chip_unselected"
+                    android:padding="10dp"
+                    android:text="Scanning and entering a UPI PIN always sends/debits money, never receives it"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/quiz1Opt1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_chip_unselected"
+                    android:padding="10dp"
+                    android:text="Entering a PIN works for refunds under Rs 5,000"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/quiz1Opt2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_chip_unselected"
+                    android:padding="10dp"
+                    android:text="It is safe if the message includes a bank logo"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- Q2 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_subtle_box"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Q2. Which indicator strongly suggests a phishing payment URL?"
+                    android:textColor="@color/navy_900"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/quiz2Opt0"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_chip_unselected"
+                    android:padding="10dp"
+                    android:text="Official HTTPS bank portal reached from the banking app"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/quiz2Opt1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_chip_unselected"
+                    android:padding="10dp"
+                    android:text="http:// link with embedded credentials or bit.ly shortener mentioning urgent KYC"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/quiz2Opt2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_chip_unselected"
+                    android:padding="10dp"
+                    android:text="Checking beneficiary name before tapping Pay"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnCheckQuiz"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:backgroundTint="@color/cyber_blue"
+                android:paddingLeft="18dp"
+                android:paddingRight="18dp"
+                android:text="Check Answers"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:cornerRadius="10dp" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

@@ -6,6 +6,7 @@ import android.text.TextUtils;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -23,6 +24,7 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
+        EdgeToEdgeHelper.apply(this, findViewById(R.id.loginTopHeader), findViewById(R.id.loginFooter));
 
         auth = FirebaseAuth.getInstance();
         etEmail = findViewById(R.id.etLoginEmail);
@@ -43,9 +45,27 @@ public class LoginActivity extends AppCompatActivity {
         Button btnRegister = findViewById(R.id.btnGoRegister);
         Button btnOffline = findViewById(R.id.btnOfflineDemo);
 
+        TextView tabRegister = findViewById(R.id.tabAuthRegister);
+        TextView tabForgot = findViewById(R.id.tabAuthForgot);
+        TextView btnHeaderOverview = findViewById(R.id.btnHeaderOverview);
+        ScrollView loginScroll = findViewById(R.id.loginScroll);
+        View sectionCapabilities = findViewById(R.id.sectionCapabilities);
+
         btnLogin.setOnClickListener(v -> performLogin());
         btnForgot.setOnClickListener(v -> sendResetEmail());
         btnRegister.setOnClickListener(v -> startActivity(new Intent(this, RegisterActivity.class)));
+
+        if (tabRegister != null) {
+            tabRegister.setOnClickListener(v -> startActivity(new Intent(this, RegisterActivity.class)));
+        }
+        if (tabForgot != null) {
+            tabForgot.setOnClickListener(v -> sendResetEmail());
+        }
+        if (btnHeaderOverview != null && loginScroll != null && sectionCapabilities != null) {
+            btnHeaderOverview.setOnClickListener(v ->
+                    loginScroll.smoothScrollTo(0, sectionCapabilities.getTop()));
+        }
+
         btnOffline.setOnClickListener(v -> {
             startActivity(new Intent(this, MainActivity.class));
             finish();

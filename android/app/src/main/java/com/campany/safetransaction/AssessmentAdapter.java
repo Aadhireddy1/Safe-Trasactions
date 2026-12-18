@@ -3,6 +3,7 @@ package com.campany.safetransaction;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -11,11 +12,14 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.text.DateFormat;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class AssessmentAdapter extends RecyclerView.Adapter<AssessmentAdapter.ViewHolder> {
 
     private final List<AssessmentItem> items;
+    private final Set<String> expandedIds = new HashSet<>();
 
     public AssessmentAdapter(List<AssessmentItem> items) {
         this.items = items;
@@ -35,8 +39,8 @@ public class AssessmentAdapter extends RecyclerView.Adapter<AssessmentAdapter.Vi
         holder.tvBadge.setText(item.riskLevel + " (" + item.riskScore + ")");
 
         int colorRes = "HIGH".equals(item.riskLevel)
-                ? R.color.risk_high
-                : ("MEDIUM".equals(item.riskLevel) ? R.color.risk_medium : R.color.risk_low);
+                ? R.color.risk_high_text
+                : ("MEDIUM".equals(item.riskLevel) ? R.color.risk_medium_text : R.color.risk_low_text);
         int bgRes = "HIGH".equals(item.riskLevel)
                 ? R.drawable.bg_risk_high
                 : ("MEDIUM".equals(item.riskLevel) ? R.drawable.bg_risk_medium : R.drawable.bg_risk_low);
@@ -52,6 +56,20 @@ public class AssessmentAdapter extends RecyclerView.Adapter<AssessmentAdapter.Vi
             sb.append("• ").append(r).append("\n");
         }
         holder.tvReasons.setText(sb.toString().trim());
+
+        if (holder.layoutReasons != null) {
+            boolean expanded = expandedIds.contains(item.id) || position == 0;
+            holder.layoutReasons.setVisibility(expanded ? View.VISIBLE : View.GONE);
+            holder.itemView.setOnClickListener(v -> {
+                if (expandedIds.contains(item.id)) {
+                    expandedIds.remove(item.id);
+                    holder.layoutReasons.setVisibility(View.GONE);
+                } else {
+                    expandedIds.add(item.id);
+                    holder.layoutReasons.setVisibility(View.VISIBLE);
+                }
+            });
+        }
     }
 
     @Override
@@ -61,6 +79,7 @@ public class AssessmentAdapter extends RecyclerView.Adapter<AssessmentAdapter.Vi
 
     static class ViewHolder extends RecyclerView.ViewHolder {
         final TextView tvSummary, tvBadge, tvMeta, tvReasons;
+        final LinearLayout layoutReasons;
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -68,6 +87,7 @@ public class AssessmentAdapter extends RecyclerView.Adapter<AssessmentAdapter.Vi
             tvBadge = itemView.findViewById(R.id.tvItemBadge);
             tvMeta = itemView.findViewById(R.id.tvItemMeta);
             tvReasons = itemView.findViewById(R.id.tvItemReasons);
+            layoutReasons = itemView.findViewById(R.id.layoutItemReasons);
         }
     }
 }

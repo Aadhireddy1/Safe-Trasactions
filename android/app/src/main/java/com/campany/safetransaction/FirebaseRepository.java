@@ -3,6 +3,7 @@ package com.campany.safetransaction;
 import com.google.firebase.Timestamp;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.auth.UserProfileChangeRequest;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -22,10 +23,15 @@ public class FirebaseRepository {
     }
 
     private static final List<AssessmentItem> OFFLINE_HISTORY = new ArrayList<>();
+    private static String offlineDisplayName = "Evaluation User (Local Mode)";
 
     private final FirebaseAuth auth = FirebaseAuth.getInstance();
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
     private final FirebaseFunctions functions = FirebaseFunctions.getInstance("asia-south1");
+
+    public static String getOfflineDisplayName() {
+        return offlineDisplayName;
+    }
 
     public void ensureUserProfile(FirebaseUser user, String displayName) {
         if (user == null) return;
@@ -40,6 +46,30 @@ public class FirebaseRepository {
                 db.collection("users").document(user.getUid()).set(profile);
             }
         });
+    }
+
+    public void updateDisplayName(String newName, Callback<String> cb) {
+        String trimmed = newName == null ? "" : newName.trim();
+        if (trimmed.isEmpty()) {
+            cb.onError("Enter a valid display name.");
+            return;
+        }
+        FirebaseUser user = auth.getCurrentUser();
+        if (user == null) {
+            offlineDisplayName = trimmed;
+            cb.onSuccess(trimmed);
+            return;
+        }
+
+        UserProfileChangeRequest req = new UserProfileChangeRequest.Builder()
+                .setDisplayName(trimmed)
+                .build();
+        user.updateProfile(req)
+                .addOnSuccessListener(unused -> db.collection("users").document(user.getUid())
+                        .update("displayName", trimmed)
+                        .addOnSuccessListener(v -> cb.onSuccess(trimmed))
+                        .addOnFailureListener(e -> cb.onSuccess(trimmed)))
+                .addOnFailureListener(e -> cb.onError(e.getMessage() != null ? e.getMessage() : "Unable to update display name."));
     }
 
     public void analyzeUrl(String rawUrl, Callback<RiskEngine.AssessmentResult> cb) {
@@ -66,7 +96,6 @@ public class FirebaseRepository {
                     cb.onSuccess(new RiskEngine.AssessmentResult(score, level, reasons));
                 })
                 .addOnFailureListener(err -> {
-                    // Fallback to local modular RiskEngine + direct Firestore save
                     RiskEngine.AssessmentResult local = RiskEngine.assessUrl(rawUrl);
                     saveAssessment(user.getUid(), "URL", rawUrl, local, cb);
                 });
@@ -80,18 +109,36 @@ public class FirebaseRepository {
             boolean suspiciousRequest,
             Callback<RiskEngine.AssessmentResult> cb
     ) {
+        analyzeTransaction(amount, "", isNewPayee, unknownContact, urgentRequest, suspiciousRequest, cb);
+    }
+
+    public void analyzeTransaction(
+            double amount,
+            String payeeVpa,
+            boolean isNewPayee,
+            boolean unknownContact,
+            boolean urgentRequest,
+            boolean suspiciousRequest,
+            Callback<RiskEngine.AssessmentResult> cb
+    ) {
+        String cleanVpa = payeeVpa == null ? "" : payeeVpa.trim();
+        String summary = cleanVpa.isEmpty()
+                ? "Demo amount: Rs " + Math.round(amount)
+                : "Rs " + Math.round(amount) + " -> " + cleanVpa;
+
         FirebaseUser user = auth.getCurrentUser();
         if (user == null) {
             RiskEngine.AssessmentResult local = RiskEngine.assessTransaction(
-                    amount, isNewPayee, unknownContact, urgentRequest, suspiciousRequest
+                    amount, cleanVpa, isNewPayee, unknownContact, urgentRequest, suspiciousRequest
             );
-            OFFLINE_HISTORY.add(0, new AssessmentItem("offline_" + System.currentTimeMillis(), "TRANSACTION", "Demo amount: Rs " + amount, local.score, local.level, local.reasons, System.currentTimeMillis()));
+            OFFLINE_HISTORY.add(0, new AssessmentItem("offline_" + System.currentTimeMillis(), "TRANSACTION", summary, local.score, local.level, local.reasons, System.currentTimeMillis()));
             cb.onSuccess(local);
             return;
         }
 
         Map<String, Object> payload = new HashMap<>();
         payload.put("amount", amount);
+        if (!cleanVpa.isEmpty()) payload.put("payeeVpa", cleanVpa);
         payload.put("isNewPayee", isNewPayee);
         payload.put("unknownContact", unknownContact);
         payload.put("urgentRequest", urgentRequest);
@@ -110,9 +157,9 @@ public class FirebaseRepository {
                 })
                 .addOnFailureListener(err -> {
                     RiskEngine.AssessmentResult local = RiskEngine.assessTransaction(
-                            amount, isNewPayee, unknownContact, urgentRequest, suspiciousRequest
+                            amount, cleanVpa, isNewPayee, unknownContact, urgentRequest, suspiciousRequest
                     );
-                    saveAssessment(user.getUid(), "TRANSACTION", "Demo amount: Rs " + amount, local, cb);
+                    saveAssessment(user.getUid(), "TRANSACTION", summary, local, cb);
                 });
     }
 
