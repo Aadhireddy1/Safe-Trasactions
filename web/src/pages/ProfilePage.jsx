@@ -1,22 +1,32 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { User, Mail, KeyRound, LogOut, CheckCircle2, SlidersHorizontal } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export function ProfilePage({ onNavigate }) {
   const { user, profile, isDemoMode, updateUserDisplayName, resetPassword, logout } = useAuth();
   const [nameInput, setNameInput] = useState(profile?.displayName || '');
+  const [phoneInput, setPhoneInput] = useState(profile?.phone || '');
+  const [notesInput, setNotesInput] = useState(profile?.notes || '');
   const [status, setStatus] = useState('');
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (profile) {
+      setNameInput(profile.displayName || '');
+      setPhoneInput(profile.phone || '');
+      setNotesInput(profile.notes || '');
+    }
+  }, [profile]);
 
   const handleSaveName = async (e) => {
     e.preventDefault();
     setStatus('');
     setError('');
     try {
-      await updateUserDisplayName(nameInput);
-      setStatus('Profile display name updated.');
+      await updateUserDisplayName(nameInput, { phone: phoneInput, notes: notesInput });
+      setStatus('User details saved to Firestore & synced across Web and Android.');
     } catch (err) {
-      setError(err.message || 'Failed to update display name.');
+      setError(err.message || 'Failed to update user details.');
     }
   };
 
@@ -55,22 +65,47 @@ export function ProfilePage({ onNavigate }) {
           </p>
         </div>
 
-        <form onSubmit={handleSaveName} className="space-y-3 pt-2">
-          <label className="block text-xs font-bold text-slate-700">Display Name</label>
-          <div className="flex gap-3">
+        <form onSubmit={handleSaveName} className="space-y-4 pt-2">
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">Display Name</label>
             <input
               type="text"
               value={nameInput}
               onChange={(e) => setNameInput(e.target.value)}
-              className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyber-blue"
+              placeholder="Enter display name"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyber-blue"
             />
-            <button
-              type="submit"
-              className="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold"
-            >
-              Save Changes
-            </button>
           </div>
+
+          <div className="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">Phone Number (Optional)</label>
+              <input
+                type="tel"
+                value={phoneInput}
+                onChange={(e) => setPhoneInput(e.target.value)}
+                placeholder="+91 98XXXXXXXX"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyber-blue"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">Account Notes / Organization</label>
+              <input
+                type="text"
+                value={notesInput}
+                onChange={(e) => setNotesInput(e.target.value)}
+                placeholder="Department, bank handle notes..."
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyber-blue"
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold"
+          >
+            Save Changes to Firestore
+          </button>
         </form>
 
         {status && (

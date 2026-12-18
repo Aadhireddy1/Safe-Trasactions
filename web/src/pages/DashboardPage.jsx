@@ -22,7 +22,11 @@ import {
 } from 'recharts';
 import { useAuth } from '../context/AuthContext';
 import { useSettings } from '../context/SettingsContext';
-import { fetchUserAssessments, readLocalAssessmentsSnapshot } from '../services/assessmentService';
+import {
+  fetchUserAssessments,
+  readLocalAssessmentsSnapshot,
+  subscribeToUserAssessments
+} from '../services/assessmentService';
 import { RiskBadge } from '../components/RiskBadge';
 
 const RISK_COLORS = {
@@ -49,8 +53,14 @@ export function DashboardPage({ onNavigate }) {
   }, [user, profile, isDemoMode]);
 
   useEffect(() => {
-    loadData();
-  }, [loadData]);
+    const uid = user?.uid || profile?.uid;
+    setAssessments(readLocalAssessmentsSnapshot(uid));
+    const unsubscribe = subscribeToUserAssessments(uid, isDemoMode, (items) => {
+      setAssessments(items);
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, [user, profile?.uid, isDemoMode]);
 
   const totalAssessments = assessments.length;
   const urlScans = assessments.filter((a) => a.type !== 'TRANSACTION');
@@ -85,7 +95,10 @@ export function DashboardPage({ onNavigate }) {
             {t.welcome}, {profile?.displayName || 'User'}
           </h3>
           <p className="text-sm text-slate-500">
-            {t.dashSub}
+            {t.dashSub}{' '}
+            <span className="inline-block ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-cyber-blue border border-sky-200">
+              {user && !isDemoMode ? `Firestore Sync: ${user.email}` : 'Offline Mode'}
+            </span>
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

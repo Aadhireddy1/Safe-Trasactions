@@ -2,7 +2,11 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { History, Download, Search, RefreshCw } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useSettings } from '../context/SettingsContext';
-import { fetchUserAssessments, readLocalAssessmentsSnapshot } from '../services/assessmentService';
+import {
+  fetchUserAssessments,
+  readLocalAssessmentsSnapshot,
+  subscribeToUserAssessments
+} from '../services/assessmentService';
 import { RiskBadge } from '../components/RiskBadge';
 
 export function HistoryPage() {
@@ -27,8 +31,14 @@ export function HistoryPage() {
   }, [user, profile, isDemoMode]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    const uid = user?.uid || profile?.uid;
+    setItems(readLocalAssessmentsSnapshot(uid));
+    const unsubscribe = subscribeToUserAssessments(uid, isDemoMode, (data) => {
+      setItems(data);
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, [user, profile?.uid, isDemoMode]);
 
   const filtered = items.filter((item) => {
     if (typeFilter !== 'ALL' && item.type !== typeFilter) return false;
@@ -149,16 +159,29 @@ export function HistoryPage() {
                     className="w-full text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-navy-900 truncate">{item.inputSummary}</p>
+                      <div className="flex items-center gap-2">
+                        <p className="text-sm font-bold text-navy-900 truncate">{item.inputSummary}</p>
+                        {item.platform && (
+                          <span className="px-1.5 py-0.5 rounded bg-sky-50 text-cyber-blue text-[10px] font-bold uppercase shrink-0">
+                            {item.platform}
+                          </span>
+                        )}
+                      </div>
                       <p className="text-xs text-slate-500 mt-0.5">
-                        {item.type} • {new Date(item.createdAt).toLocaleString()}
+                        {item.type} • {new Date(item.createdAt).toLocaleString()} • {item.source === 'firestore' ? 'Cloud Firestore' : 'Local'}
                       </p>
                     </div>
                     <RiskBadge level={item.riskLevel} score={item.riskScore} />
                   </button>
 
                   {isOpen && (
-                    <div className="mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <div className="mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                      {item.notes && (
+                        <div className="p-2.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">
+                          <span className="font-bold text-navy-900">Notes: </span>
+                          {item.notes}
+                        </div>
+                      )}
                       <p className="text-xs font-extrabold text-navy-900">Assessment Details &amp; Reasons</p>
                       <ul className="list-disc pl-4 space-y-1 text-xs text-slate-700">
                         {item.reasons.map((reason, idx) => (

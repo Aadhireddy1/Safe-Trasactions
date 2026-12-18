@@ -29,6 +29,8 @@ public class ProfileFragment extends Fragment {
         TextView tvUid = view.findViewById(R.id.tvProfileUid);
         TextView tvRole = view.findViewById(R.id.tvProfileRole);
         EditText etDisplayName = view.findViewById(R.id.etProfileDisplayName);
+        EditText etPhone = view.findViewById(R.id.etProfilePhone);
+        EditText etNotes = view.findViewById(R.id.etProfileNotes);
         Button btnSaveName = view.findViewById(R.id.btnSaveDisplayName);
         TextView tvStatus = view.findViewById(R.id.tvProfileStatus);
         Button btnReset = view.findViewById(R.id.btnProfileResetPassword);
@@ -57,11 +59,15 @@ public class ProfileFragment extends Fragment {
                     .addOnSuccessListener(doc -> {
                         if (!isAdded() || !doc.exists()) return;
                         String name = doc.getString("displayName");
+                        String phone = doc.getString("phone");
+                        String notes = doc.getString("notes");
                         String role = doc.getString("role");
                         if (name != null && !name.isEmpty()) {
                             tvName.setText(name);
                             if (etDisplayName != null) etDisplayName.setText(name);
                         }
+                        if (phone != null && etPhone != null) etPhone.setText(phone);
+                        if (notes != null && etNotes != null) etNotes.setText(notes);
                         if (role != null && tvRole != null) {
                             tvRole.setText("Role: " + role.toUpperCase());
                         }
@@ -71,6 +77,8 @@ public class ProfileFragment extends Fragment {
             tvName.setText(offlineName);
             tvEmail.setText("Local Evaluation Mode");
             if (etDisplayName != null) etDisplayName.setText(offlineName);
+            if (etPhone != null) etPhone.setText(FirebaseRepository.getOfflinePhone());
+            if (etNotes != null) etNotes.setText(FirebaseRepository.getOfflineNotes());
             if (tvUid != null) tvUid.setText("demo-local-user");
             if (btnReset != null) btnReset.setVisibility(View.GONE);
         }
@@ -78,12 +86,14 @@ public class ProfileFragment extends Fragment {
         if (btnSaveName != null && etDisplayName != null && tvStatus != null) {
             btnSaveName.setOnClickListener(v -> {
                 String nextName = etDisplayName.getText().toString().trim();
-                new FirebaseRepository().updateDisplayName(nextName, new FirebaseRepository.Callback<String>() {
+                String phoneVal = etPhone != null ? etPhone.getText().toString().trim() : "";
+                String notesVal = etNotes != null ? etNotes.getText().toString().trim() : "";
+                new FirebaseRepository().updateUserDetails(nextName, phoneVal, notesVal, new FirebaseRepository.Callback<String>() {
                     @Override
                     public void onSuccess(String updated) {
                         if (!isAdded()) return;
                         tvName.setText(updated);
-                        tvStatus.setText("Profile display name updated.");
+                        tvStatus.setText("User details saved to Firestore & synced across Web and Android.");
                         tvStatus.setBackgroundResource(R.drawable.bg_risk_low);
                         tvStatus.setTextColor(ContextCompat.getColor(requireContext(), R.color.risk_low_text));
                         tvStatus.setVisibility(View.VISIBLE);

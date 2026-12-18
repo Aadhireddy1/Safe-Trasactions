@@ -34,7 +34,7 @@ export function formatFirebaseError(err) {
   return err?.message || 'Authentication failed.';
 }
 
-const FIRESTORE_TIMEOUT_MS = 2000;
+const FIRESTORE_TIMEOUT_MS = 4500;
 
 function withTimeout(promise, ms = FIRESTORE_TIMEOUT_MS, label = 'Request timed out') {
   return new Promise((resolve, reject) => {
@@ -56,28 +56,28 @@ async function ensureUserDoc(user, displayNameOverride) {
     uid: user.uid,
     email: user.email || '',
     displayName: displayNameOverride || user.displayName || 'UPI Shield User',
+    phone: '',
+    notes: '',
     role: 'user'
   };
   try {
     const userRef = doc(db, 'users', user.uid);
     const snap = await withTimeout(getDoc(userRef), FIRESTORE_TIMEOUT_MS, 'Profile fetch timed out');
     if (snap.exists()) {
-      void setDoc(
-        userRef,
-        {
-          email: user.email || snap.data().email || '',
-          lastLoginAt: serverTimestamp()
-        },
-        { merge: true }
-      ).catch(() => null);
+      await updateDoc(userRef, {
+        email: user.email || snap.data().email || '',
+        lastPlatform: 'web',
+        lastLoginAt: serverTimestamp()
+      }).catch(() => null);
       return snap.data();
     }
     const newProfile = {
       ...fallbackProfile,
+      lastPlatform: 'web',
       createdAt: serverTimestamp(),
       lastLoginAt: serverTimestamp()
     };
-    void setDoc(userRef, newProfile).catch(() => null);
+    await setDoc(userRef, newProfile);
     return {
       ...fallbackProfile,
       createdAt: new Date().toISOString()
@@ -155,17 +155,36 @@ export function AuthProvider({ children }) {
     await sendPasswordResetEmail(auth, email.trim());
   };
 
-  const updateUserDisplayName = async (newName) => {
-    const clean = newName.trim();
+  const updateUserDisplayName = async (newName, extra = {}) => {
+    const clean = String(newName || '').trim();
     if (!clean) throw new Error('Display name cannot be empty.');
+    const patch = {
+      displayName: clean,
+      ...(extra.phone !== undefined ? { phone: String(extra.phone || '').trim() } : {}),
+      ...(extra.notes !== undefined ? { notes: String(extra.notes || '').trim() } : {}),
+      lastPlatform: 'web'
+    };
     if (isDemoMode) {
-      setProfile((prev) => ({ ...(prev || {}), displayName: clean }));
+      setProfile((prev) => ({ ...(prev || {}), ...patch }));
       return;
     }
     if (!auth.currentUser) throw new Error('Not signed in.');
     await updateProfile(auth.currentUser, { displayName: clean });
-    await updateDoc(doc(db, 'users', auth.currentUser.uid), { displayName: clean }).catch(() => null);
-    setProfile((prev) => ({ ...(prev || {}), displayName: clean }));
+    const userRef = doc(db, 'users', auth.currentUser.uid);
+    await updateDoc(userRef, {
+      ...patch,
+      updatedAt: serverTimestamp()
+    }).catch(() =>
+      setDoc(userRef, {
+        uid: auth.currentUser.uid,
+        email: auth.currentUser.email || '',
+        role: 'user',
+        ...patch,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      })
+    );
+    setProfile((prev) => ({ ...(prev || {}), ...patch }));
   };
 
   const enterDemoMode = () => {

@@ -14,6 +14,7 @@ const PRESETS = [
 
 export function UrlScannerPage() {
   const [input, setInput] = useState('');
+  const [notes, setNotes] = useState('');
   const [evidenceFile, setEvidenceFile] = useState(null);
   const [qrPreview, setQrPreview] = useState('');
   const [scanning, setScanning] = useState(false);
@@ -35,6 +36,7 @@ export function UrlScannerPage() {
     try {
       const record = await runUrlSecurityScan({
         input: target,
+        notes,
         uid: user?.uid || profile?.uid,
         isDemoMode,
         evidenceFile,
@@ -63,6 +65,7 @@ export function UrlScannerPage() {
       setInput(decoded.decodedText);
       const record = await runUrlSecurityScan({
         input: decoded.decodedText,
+        notes,
         uid: user?.uid || profile?.uid,
         isDemoMode,
         evidenceFile: file,
@@ -99,6 +102,19 @@ export function UrlScannerPage() {
             onChange={(e) => setInput(e.target.value)}
             placeholder="https://... or upi://pay?pa=merchant@okicici or payee@ybl"
             className="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-cyber-blue"
+          />
+        </div>
+
+        <div>
+          <label className="block text-xs font-bold text-slate-700 mb-1.5">
+            Incident Details / Notes (Optional — stored in Firestore)
+          </label>
+          <input
+            type="text"
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            placeholder="e.g., Received via SMS / merchant support check"
+            className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-cyber-blue"
           />
         </div>
 
@@ -245,8 +261,21 @@ export function UrlScannerPage() {
               </ul>
             </div>
 
-            <p className="text-[11px] text-slate-400 border-t border-slate-100 pt-3">
-              Disclaimer: A Low Risk score does not guarantee a link is authentic. This is an educational risk assessment tool, not a live banking fraud system.
+            <p className="text-[11px] text-slate-400 border-t border-slate-100 pt-3 flex flex-wrap items-center justify-between gap-2">
+              <span>Disclaimer: A Low Risk score does not guarantee a link is authentic. Educational assessment tool only.</span>
+              <span
+                className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                  result.source === 'firestore'
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    : 'bg-amber-50 text-amber-700 border border-amber-200'
+                }`}
+              >
+                {result.source === 'firestore'
+                  ? 'Saved to Firestore (Synced Web + Android)'
+                  : result.syncError
+                  ? `Saved Locally (${result.syncError})`
+                  : 'Saved Locally (Sign in with Firebase to sync)'}
+              </span>
             </p>
           </>
         )}

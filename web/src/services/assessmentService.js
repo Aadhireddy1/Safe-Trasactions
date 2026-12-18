@@ -8,7 +8,6 @@ import {
   doc,
   getDoc,
   getDocs,
-  orderBy,
   query,
   where,
   limit,
@@ -18,42 +17,27 @@ import {
   httpsCallable,
   serverTimestamp
 } from '../firebase/config';
+import { onSnapshot } from 'firebase/firestore';
 import {
   analyzeTransactionRuleEngine,
   analyzeUrlRuleEngine
 } from '../utils/riskEngine';
 
 const LOCAL_HISTORY_KEY = 'upi_shield_local_assessments_v1';
-const CLOUD_TIMEOUT_MS = 800;
-let cloudBackoffUntil = 0;
+const FIRESTORE_TIMEOUT_MS = 4000;
 
-function isCloudCoolingDown() {
-  return Date.now() < cloudBackoffUntil;
-}
-
-function markCloudHealthy() {
-  cloudBackoffUntil = 0;
-}
-
-function markCloudDegraded() {
-  cloudBackoffUntil = Date.now() + 45000;
-}
-
-function withTimeout(promise, ms = CLOUD_TIMEOUT_MS, label = 'Cloud request timed out') {
+function withTimeout(promise, ms = FIRESTORE_TIMEOUT_MS, label = 'Cloud request timed out') {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
-      markCloudDegraded();
       reject(new Error(label));
     }, ms);
     promise
       .then((val) => {
         clearTimeout(timer);
-        markCloudHealthy();
         resolve(val);
       })
       .catch((err) => {
         clearTimeout(timer);
-        markCloudDegraded();
         reject(err);
       });
   });
@@ -91,12 +75,47 @@ function readLocalHistory(uid) {
 
 function saveLocalAssessment(record) {
   try {
-    const current = readLocalHistory(null);
-    const next = [record, ...current].slice(0, 100);
+    const current = readLocalHistory(null).filter((item) => item.id !== record.id);
+    const next = [record, ...current].slice(0, 120);
     localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(next));
   } catch {
     // ignore storage quota errors
   }
+}
+
+function mapFirestoreDoc(d) {
+  const data = d.data();
+  return {
+    id: d.id,
+    uid: data.uid || '',
+    userEmail: data.userEmail || '',
+    platform: data.platform || 'cloud',
+    type: data.type || 'URL',
+    inputSummary: data.inputSummary || '',
+    notes: data.notes || '',
+    riskScore: Number(data.riskScore || 0),
+    riskLevel: data.riskLevel || 'LOW',
+    reasons: Array.isArray(data.reasons) ? data.reasons : [],
+    indicators: Array.isArray(data.indicators) ? data.indicators : [],
+    recommendation: data.recommendedAction || data.recommendation || '',
+    recommendedActions: Array.isArray(data.recommendedActions) ? data.recommendedActions : [],
+    evidenceUrl: data.evidenceUrl || null,
+    source: 'firestore',
+    createdAt: data.createdAt?.toDate ? data.createdAt.toDate().toISOString() : new Date().toISOString()
+  };
+}
+
+function mergeAndSort(cloudItems, localItems) {
+  const seen = new Set(cloudItems.map((i) => i.id));
+  const cloudSignatures = new Set(
+    cloudItems.map((i) => `${i.type}|${i.inputSummary}|${i.riskScore}`)
+  );
+  const uniqueLocal = localItems.filter(
+    (i) => !seen.has(i.id) && !cloudSignatures.has(`${i.type}|${i.inputSummary}|${i.riskScore}`)
+  );
+  return [...cloudItems, ...uniqueLocal].sort(
+    (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+  );
 }
 
 export async function uploadEvidenceToStorage(file, uid) {
@@ -115,13 +134,20 @@ export async function uploadEvidenceToStorage(file, uid) {
   return { fileName: file.name, storagePath, downloadUrl };
 }
 
-export async function runUrlSecurityScan({ input, uid, isDemoMode, evidenceFile, autoSyncFirebase = true }) {
+export async function runUrlSecurityScan({
+  input,
+  notes = '',
+  uid,
+  isDemoMode,
+  evidenceFile,
+  autoSyncFirebase = true
+}) {
   let evidenceMeta = null;
-  if (autoSyncFirebase && evidenceFile && auth.currentUser && !isDemoMode && !isCloudCoolingDown()) {
+  if (autoSyncFirebase && evidenceFile && auth.currentUser && !isDemoMode) {
     try {
       evidenceMeta = await withTimeout(
         uploadEvidenceToStorage(evidenceFile, auth.currentUser.uid),
-        1200,
+        3000,
         'Evidence upload timed out'
       );
     } catch (err) {
@@ -130,11 +156,18 @@ export async function runUrlSecurityScan({ input, uid, isDemoMode, evidenceFile,
   }
 
   const evaluated = analyzeUrlRuleEngine(input);
+  const cleanNotes = String(notes || '').trim().slice(0, 400);
+  const currentUser = auth.currentUser;
+  const effectiveUid = currentUser?.uid || uid || 'demo-local-user';
+
   const record = {
     id: `scan_${Date.now()}`,
-    uid: uid || 'demo-local-user',
+    uid: effectiveUid,
+    userEmail: currentUser?.email || '',
+    platform: 'web',
     type: 'URL',
     inputSummary: input.trim().slice(0, 250),
+    notes: cleanNotes,
     riskScore: evaluated.score,
     riskLevel: evaluated.level,
     reasons: evaluated.reasons,
@@ -142,22 +175,20 @@ export async function runUrlSecurityScan({ input, uid, isDemoMode, evidenceFile,
     recommendation: evaluated.recommendation,
     parsed: evaluated.parsed,
     evidenceMeta,
-    source: autoSyncFirebase && auth.currentUser && !isDemoMode ? 'firestore_syncing' : 'rule_engine',
+    source: 'rule_engine',
     createdAt: new Date().toISOString()
   };
 
-  saveLocalAssessment(record);
-
-  if (autoSyncFirebase && auth.currentUser && !isDemoMode) {
-    const currentUid = auth.currentUser.uid;
-    const payload = /^https?:\/\//i.test(input.trim()) ? { url: input.trim() } : { input: input.trim() };
-    const fnName = /^https?:\/\//i.test(input.trim()) ? 'analyzeUrl' : 'analyzeUpiArtifact';
-    void withTimeout(httpsCallable(functions, fnName)(payload), 1500, 'Cloud Function timed out')
-      .catch(() =>
+  if (autoSyncFirebase && currentUser && !isDemoMode) {
+    try {
+      const refDoc = await withTimeout(
         addDoc(collection(db, 'assessments'), {
-          uid: currentUid,
+          uid: currentUser.uid,
+          userEmail: currentUser.email || '',
+          platform: 'web',
           type: 'URL',
           inputSummary: record.inputSummary,
+          notes: cleanNotes,
           riskScore: record.riskScore,
           riskLevel: record.riskLevel,
           reasons: record.reasons,
@@ -166,21 +197,41 @@ export async function runUrlSecurityScan({ input, uid, isDemoMode, evidenceFile,
           recommendedAction: record.recommendation || null,
           evidenceUrl: evidenceMeta?.downloadUrl || null,
           createdAt: serverTimestamp()
-        })
-      )
-      .catch(() => null);
+        }),
+        FIRESTORE_TIMEOUT_MS,
+        'Firestore write timed out'
+      );
+      record.id = refDoc.id;
+      record.source = 'firestore';
+    } catch (err) {
+      record.syncError = err?.message || 'Firestore write failed';
+    }
   }
 
+  saveLocalAssessment(record);
   return record;
 }
 
-export async function runTransactionRiskAssessment({ payload, uid, isDemoMode, autoSyncFirebase = true }) {
+export async function runTransactionRiskAssessment({
+  payload,
+  notes = '',
+  uid,
+  isDemoMode,
+  autoSyncFirebase = true
+}) {
   const evaluated = analyzeTransactionRuleEngine(payload);
+  const cleanNotes = String(notes || '').trim().slice(0, 400);
+  const currentUser = auth.currentUser;
+  const effectiveUid = currentUser?.uid || uid || 'demo-local-user';
+
   const record = {
     id: `tx_${Date.now()}`,
-    uid: uid || 'demo-local-user',
+    uid: effectiveUid,
+    userEmail: currentUser?.email || '',
+    platform: 'web',
     type: 'TRANSACTION',
     inputSummary: `Rs ${Number(payload.amount).toLocaleString('en-IN')}${payload.payeeVpa ? ` • ${payload.payeeVpa}` : ''}`,
+    notes: cleanNotes,
     riskScore: evaluated.score,
     riskLevel: evaluated.level,
     reasons: evaluated.reasons,
@@ -188,20 +239,20 @@ export async function runTransactionRiskAssessment({ payload, uid, isDemoMode, a
     recommendedActions: evaluated.recommendedActions,
     recommendation: evaluated.recommendation,
     payload,
-    source: autoSyncFirebase && auth.currentUser && !isDemoMode ? 'firestore_syncing' : 'rule_engine',
+    source: 'rule_engine',
     createdAt: new Date().toISOString()
   };
 
-  saveLocalAssessment(record);
-
-  if (autoSyncFirebase && auth.currentUser && !isDemoMode) {
-    const currentUid = auth.currentUser.uid;
-    void withTimeout(httpsCallable(functions, 'analyzeTransaction')(payload), 1500, 'Cloud Function timed out')
-      .catch(() =>
+  if (autoSyncFirebase && currentUser && !isDemoMode) {
+    try {
+      const refDoc = await withTimeout(
         addDoc(collection(db, 'assessments'), {
-          uid: currentUid,
+          uid: currentUser.uid,
+          userEmail: currentUser.email || '',
+          platform: 'web',
           type: 'TRANSACTION',
           inputSummary: record.inputSummary,
+          notes: cleanNotes,
           riskScore: record.riskScore,
           riskLevel: record.riskLevel,
           reasons: record.reasons,
@@ -210,78 +261,67 @@ export async function runTransactionRiskAssessment({ payload, uid, isDemoMode, a
           recommendedActions: record.recommendedActions || [],
           payloadDetails: payload || null,
           createdAt: serverTimestamp()
-        })
-      )
-      .catch(() => null);
+        }),
+        FIRESTORE_TIMEOUT_MS,
+        'Firestore write timed out'
+      );
+      record.id = refDoc.id;
+      record.source = 'firestore';
+    } catch (err) {
+      record.syncError = err?.message || 'Firestore write failed';
+    }
   }
 
+  saveLocalAssessment(record);
   return record;
 }
 
 export async function fetchUserAssessments(uid, isDemoMode) {
-  const targetUid = uid || 'demo-local-user';
-  const localItems = readLocalHistory(targetUid);
+  const effectiveUid = auth.currentUser?.uid || uid || 'demo-local-user';
+  const localItems = readLocalHistory(effectiveUid);
 
-  if (!auth.currentUser || isDemoMode || isCloudCoolingDown()) {
+  if (!auth.currentUser || isDemoMode) {
     return localItems;
   }
 
   try {
-    const q = query(
+    // Query solely on uid so no composite index is ever required
+    const qSimple = query(
       collection(db, 'assessments'),
       where('uid', '==', auth.currentUser.uid),
-      orderBy('createdAt', 'desc'),
-      limit(100)
+      limit(150)
     );
-    const snap = await withTimeout(getDocs(q), CLOUD_TIMEOUT_MS, 'Firestore history read timed out');
-    const cloudItems = snap.docs.map((d) => {
-      const data = d.data();
-      return {
-        id: d.id,
-        uid: data.uid,
-        type: data.type || 'URL',
-        inputSummary: data.inputSummary || '',
-        riskScore: Number(data.riskScore || 0),
-        riskLevel: data.riskLevel || 'LOW',
-        reasons: Array.isArray(data.reasons) ? data.reasons : [],
-        indicators: Array.isArray(data.indicators) ? data.indicators : [],
-        evidenceUrl: data.evidenceUrl || null,
-        source: 'firestore',
-        createdAt: data.createdAt?.toDate ? data.createdAt.toDate().toISOString() : new Date().toISOString()
-      };
-    });
-
-    const seen = new Set(cloudItems.map((i) => i.id));
-    return [...cloudItems, ...localItems.filter((i) => !seen.has(i.id))].sort(
-      (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
-    );
+    const snap = await withTimeout(getDocs(qSimple), FIRESTORE_TIMEOUT_MS, 'Firestore history read timed out');
+    const cloudItems = snap.docs.map(mapFirestoreDoc);
+    return mergeAndSort(cloudItems, localItems);
   } catch {
-    // Fallback query without composite index if index is not yet created
-    try {
-      const qSimple = query(collection(db, 'assessments'), where('uid', '==', auth.currentUser.uid), limit(100));
-      const snap = await withTimeout(getDocs(qSimple), CLOUD_TIMEOUT_MS, 'Firestore fallback read timed out');
-      const cloudItems = snap.docs.map((d) => {
-        const data = d.data();
-        return {
-          id: d.id,
-          uid: data.uid,
-          type: data.type || 'URL',
-          inputSummary: data.inputSummary || '',
-          riskScore: Number(data.riskScore || 0),
-          riskLevel: data.riskLevel || 'LOW',
-          reasons: Array.isArray(data.reasons) ? data.reasons : [],
-          indicators: Array.isArray(data.indicators) ? data.indicators : [],
-          source: 'firestore',
-          createdAt: data.createdAt?.toDate ? data.createdAt.toDate().toISOString() : new Date().toISOString()
-        };
-      });
-      return [...cloudItems, ...localItems].sort(
-        (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
-      );
-    } catch {
-      return localItems;
-    }
+    return localItems;
   }
+}
+
+export function subscribeToUserAssessments(uid, isDemoMode, onUpdate) {
+  const effectiveUid = auth.currentUser?.uid || uid || 'demo-local-user';
+  if (!auth.currentUser || isDemoMode) {
+    onUpdate(readLocalHistory(effectiveUid));
+    return () => {};
+  }
+
+  const qLive = query(
+    collection(db, 'assessments'),
+    where('uid', '==', auth.currentUser.uid),
+    limit(150)
+  );
+  return onSnapshot(
+    qLive,
+    (snap) => {
+      const cloudItems = snap.docs.map(mapFirestoreDoc);
+      const merged = mergeAndSort(cloudItems, readLocalHistory(effectiveUid));
+      onUpdate(merged);
+    },
+    () => {
+      onUpdate(readLocalHistory(effectiveUid));
+    }
+  );
 }
 
 export async function fetchAdminAnalytics() {
@@ -294,7 +334,6 @@ export async function fetchAdminAnalytics() {
     const res = await fn({});
     return res.data;
   } catch {
-    // Direct Firestore admin read fallback (enforced by firestore.rules isAdmin())
     const profileSnap = await getDoc(doc(db, 'users', auth.currentUser.uid));
     if (!profileSnap.exists() || profileSnap.data()?.role !== 'admin') {
       throw new Error('Access denied: Admin privileges are required to view platform-wide telemetry.');
@@ -302,7 +341,7 @@ export async function fetchAdminAnalytics() {
 
     const [usersSnap, assessmentsSnap] = await Promise.all([
       getDocs(collection(db, 'users')),
-      getDocs(query(collection(db, 'assessments'), orderBy('createdAt', 'desc'), limit(200)))
+      getDocs(query(collection(db, 'assessments'), limit(200)))
     ]);
 
     const assessments = assessmentsSnap.docs.map((d) => {
@@ -318,6 +357,8 @@ export async function fetchAdminAnalytics() {
       };
     });
 
+    assessments.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+
     return {
       totalUsers: usersSnap.size,
       totalAssessments: assessments.length,
@@ -327,7 +368,7 @@ export async function fetchAdminAnalytics() {
         HIGH: assessments.filter((a) => a.riskLevel === 'HIGH').length
       },
       typeBreakdown: {
-        URL: assessments.filter((a) => a.type !== 'TRANSACTION').length,
+        URL: assessments.filter((a) => a.type === 'URL' || a.type === 'UPI_ARTIFACT').length,
         TRANSACTION: assessments.filter((a) => a.type === 'TRANSACTION').length
       },
       recentActivity: assessments.slice(0, 15)

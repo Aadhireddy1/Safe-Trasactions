@@ -8,6 +8,7 @@ import { RiskBadge } from '../components/RiskBadge';
 export function TransactionRiskPage() {
   const [amount, setAmount] = useState('');
   const [payeeVpa, setPayeeVpa] = useState('');
+  const [notes, setNotes] = useState('');
   const [isNewPayee, setIsNewPayee] = useState(false);
   const [unknownContact, setUnknownContact] = useState(false);
   const [urgentRequest, setUrgentRequest] = useState(false);
@@ -40,6 +41,7 @@ export function TransactionRiskPage() {
           urgentRequest,
           suspiciousRequest
         },
+        notes,
         uid: user?.uid || profile?.uid,
         isDemoMode,
         autoSyncFirebase: prefs.autoSyncFirebase
@@ -131,6 +133,19 @@ export function TransactionRiskPage() {
               className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyber-blue"
             />
           </div>
+        </div>
+
+        <div>
+          <label className="block text-xs font-bold text-slate-700 mb-1.5">
+            Additional Transaction Details / Notes (Optional — stored in Firestore)
+          </label>
+          <input
+            type="text"
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            placeholder="e.g., Caller claimed KYC refund, marketplace advance"
+            className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-cyber-blue"
+          />
         </div>
 
         <div className="space-y-3 pt-1">
@@ -255,6 +270,22 @@ export function TransactionRiskPage() {
                   <li key={idx}>{act}</li>
                 ))}
               </ul>
+            </div>
+
+            <div className="flex justify-end">
+              <span
+                className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${
+                  result.source === 'firestore'
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    : 'bg-amber-50 text-amber-700 border border-amber-200'
+                }`}
+              >
+                {result.source === 'firestore'
+                  ? 'Saved to Firestore (Synced Web + Android)'
+                  : result.syncError
+                  ? `Saved Locally (${result.syncError})`
+                  : 'Saved Locally (Sign in with Firebase to sync)'}
+              </span>
             </div>
 
             {prefs.riskThreshold === 'STRICT' && result.riskScore >= 20 && result.riskLevel === 'LOW' && (

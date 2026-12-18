@@ -253,6 +253,8 @@ public final class RiskEngine {
         public final int score;
         public final String level;
         public final List<String> reasons;
+        public boolean syncedToCloud = false;
+        public String syncStatusMessage = "";
 
         public AssessmentResult(int score, String level, List<String> reasons) {
             this.score = score;

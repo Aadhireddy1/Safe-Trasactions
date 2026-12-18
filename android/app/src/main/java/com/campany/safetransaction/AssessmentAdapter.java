@@ -14,6 +14,7 @@ import java.text.DateFormat;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 public class AssessmentAdapter extends RecyclerView.Adapter<AssessmentAdapter.ViewHolder> {
@@ -49,9 +50,16 @@ public class AssessmentAdapter extends RecyclerView.Adapter<AssessmentAdapter.Vi
 
         String formattedDate = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
                 .format(new Date(item.timestampMillis));
-        holder.tvMeta.setText(item.type + " • " + formattedDate);
+        String plat = item.platform != null && !item.platform.isEmpty()
+                ? item.platform.toUpperCase(Locale.ROOT)
+                : "ANDROID";
+        String syncLabel = "firestore".equals(item.source) ? "Cloud Firestore" : "Local";
+        holder.tvMeta.setText(item.type + " • " + plat + " • " + formattedDate + " • " + syncLabel);
 
         StringBuilder sb = new StringBuilder();
+        if (item.notes != null && !item.notes.trim().isEmpty()) {
+            sb.append("Notes: ").append(item.notes.trim()).append("\n\n");
+        }
         for (String r : item.reasons) {
             sb.append("• ").append(r).append("\n");
         }

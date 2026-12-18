@@ -25,10 +25,10 @@ import androidx.fragment.app.Fragment;
 
 public class ScannerFragment extends Fragment {
 
-    private EditText etUrl;
+    private EditText etUrl, etNotes;
     private ProgressBar pb, pbMeter;
     private LinearLayout layoutResult, layoutEmpty;
-    private TextView tvLevel, tvReasons, tvScoreValue, tvRecommendation, tvQrPickLabel;
+    private TextView tvLevel, tvReasons, tvScoreValue, tvRecommendation, tvQrPickLabel, tvSyncStatus;
     private ActivityResultLauncher<String> qrPickerLauncher;
 
     @Override
@@ -57,6 +57,7 @@ public class ScannerFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_scanner, container, false);
         etUrl = view.findViewById(R.id.etScanUrl);
+        etNotes = view.findViewById(R.id.etScanNotes);
         pb = view.findViewById(R.id.pbScanning);
         pbMeter = view.findViewById(R.id.pbScanMeter);
         layoutResult = view.findViewById(R.id.layoutScanResult);
@@ -66,6 +67,7 @@ public class ScannerFragment extends Fragment {
         tvRecommendation = view.findViewById(R.id.tvScanRecommendation);
         tvReasons = view.findViewById(R.id.tvScanReasons);
         tvQrPickLabel = view.findViewById(R.id.tvQrPickLabel);
+        tvSyncStatus = view.findViewById(R.id.tvScanSyncStatus);
         Button btnScan = view.findViewById(R.id.btnScanUrl);
         View btnPickQrImage = view.findViewById(R.id.btnPickQrImage);
 
@@ -122,12 +124,14 @@ public class ScannerFragment extends Fragment {
             Toast.makeText(getContext(), "Enter a payment URL, UPI URI, phone number, or VPA.", Toast.LENGTH_SHORT).show();
             return;
         }
+        String notes = etNotes != null ? etNotes.getText().toString().trim() : "";
+
         pb.setVisibility(View.VISIBLE);
         layoutResult.setVisibility(View.GONE);
         if (layoutEmpty != null) layoutEmpty.setVisibility(View.GONE);
 
         boolean autoSync = AppPreferences.isAutoSyncFirebase(requireContext());
-        new FirebaseRepository().analyzeUrl(raw, autoSync, new FirebaseRepository.Callback<RiskEngine.AssessmentResult>() {
+        new FirebaseRepository().analyzeUrl(raw, notes, autoSync, new FirebaseRepository.Callback<RiskEngine.AssessmentResult>() {
             @Override
             public void onSuccess(RiskEngine.AssessmentResult res) {
                 if (!isAdded()) return;
@@ -171,6 +175,15 @@ public class ScannerFragment extends Fragment {
                     sb.append("• ").append(reason).append("\n");
                 }
                 tvReasons.setText(sb.toString().trim());
+
+                if (tvSyncStatus != null) {
+                    tvSyncStatus.setText(res.syncStatusMessage.isEmpty()
+                            ? (res.syncedToCloud ? "Saved to Firestore (Synced Web + Android)" : "Saved Locally")
+                            : res.syncStatusMessage);
+                    tvSyncStatus.setBackgroundResource(res.syncedToCloud ? R.drawable.bg_risk_low : R.drawable.bg_risk_medium);
+                    tvSyncStatus.setTextColor(ContextCompat.getColor(requireContext(),
+                            res.syncedToCloud ? R.color.risk_low_text : R.color.risk_medium_text));
+                }
             }
 
             @Override

@@ -17,24 +17,28 @@ import androidx.fragment.app.Fragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.ListenerRegistration;
 
 import java.util.List;
+import java.util.Locale;
 
 public class HomeFragment extends Fragment {
 
-    private TextView tvTotal, tvHigh, tvLow, tvMedium, tvWelcome;
+    private TextView tvTotal, tvHigh, tvLow, tvMedium, tvWelcome, tvSyncBadge;
     private TextView tvLegendLow, tvLegendMed, tvLegendHigh;
     private TextView tvBarUrlLabel, tvBarTxLabel, tvRecentEmpty;
     private ProgressBar pbBarUrl, pbBarTx;
     private RiskDistributionChartView donutChart;
     private View layoutChartEmpty, layoutChartContent;
     private LinearLayout layoutRecentItems;
+    private ListenerRegistration historyListener;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_home, container, false);
         tvWelcome = view.findViewById(R.id.tvWelcomeUser);
+        tvSyncBadge = view.findViewById(R.id.tvHomeSyncBadge);
         tvTotal = view.findViewById(R.id.tvTotalAssessments);
         tvHigh = view.findViewById(R.id.tvHighRiskCount);
         tvLow = view.findViewById(R.id.tvSafeCount);
@@ -61,11 +65,20 @@ public class HomeFragment extends Fragment {
             } else if (user.getEmail() != null) {
                 tvWelcome.setText(welcomeWord + ", " + user.getEmail());
             }
+            if (tvSyncBadge != null) {
+                String label = user.getEmail() != null ? user.getEmail() : user.getUid();
+                tvSyncBadge.setText("Firestore Live Sync: " + label);
+                tvSyncBadge.setBackgroundResource(R.drawable.bg_risk_low);
+                tvSyncBadge.setTextColor(ContextCompat.getColor(requireContext(), R.color.risk_low_text));
+            }
         } else {
             tvWelcome.setText(welcomeWord + ", " + FirebaseRepository.getOfflineDisplayName());
+            if (tvSyncBadge != null) {
+                tvSyncBadge.setText("Offline Evaluation Mode (Sign in to sync Web + Android)");
+            }
         }
 
-        loadDashboardData();
+        attachLiveListener();
 
         Button btnRefreshHome = view.findViewById(R.id.btnRefreshHome);
         if (btnRefreshHome != null) {
@@ -118,54 +131,91 @@ public class HomeFragment extends Fragment {
         return view;
     }
 
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (historyListener != null) {
+            historyListener.remove();
+            historyListener = null;
+        }
+    }
+
+    private void attachLiveListener() {
+        if (historyListener != null) {
+            historyListener.remove();
+            historyListener = null;
+        }
+        historyListener = new FirebaseRepository().listenToUserHistory(new FirebaseRepository.Callback<List<AssessmentItem>>() {
+            @Override
+            public void onSuccess(List<AssessmentItem> data) {
+                if (!isAdded()) return;
+                renderDashboard(data);
+            }
+
+            @Override
+            public void onError(String message) {
+                if (!isAdded()) return;
+                if (tvSyncBadge != null && message != null) {
+                    tvSyncBadge.setText("Firestore Sync Warning: " + message);
+                    tvSyncBadge.setBackgroundResource(R.drawable.bg_risk_medium);
+                    tvSyncBadge.setTextColor(ContextCompat.getColor(requireContext(), R.color.risk_medium_text));
+                }
+            }
+        });
+    }
+
     private void loadDashboardData() {
         new FirebaseRepository().fetchUserHistory(new FirebaseRepository.Callback<List<AssessmentItem>>() {
             @Override
             public void onSuccess(List<AssessmentItem> data) {
                 if (!isAdded()) return;
-                int total = data.size();
-                int high = 0, med = 0, low = 0, urlCount = 0, txCount = 0;
-                for (AssessmentItem item : data) {
-                    if ("HIGH".equals(item.riskLevel)) high++;
-                    else if ("MEDIUM".equals(item.riskLevel)) med++;
-                    else low++;
-
-                    if ("TRANSACTION".equals(item.type)) txCount++;
-                    else urlCount++;
-                }
-
-                tvTotal.setText(String.valueOf(total));
-                tvHigh.setText(String.valueOf(high));
-                tvMedium.setText(String.valueOf(med));
-                tvLow.setText(String.valueOf(low));
-
-                if (total == 0) {
-                    layoutChartEmpty.setVisibility(View.VISIBLE);
-                    layoutChartContent.setVisibility(View.GONE);
-                    pbBarUrl.setProgress(0);
-                    pbBarTx.setProgress(0);
-                } else {
-                    layoutChartEmpty.setVisibility(View.GONE);
-                    layoutChartContent.setVisibility(View.VISIBLE);
-                    donutChart.setCounts(low, med, high);
-                    tvLegendLow.setText("Low Risk (0–29): " + low);
-                    tvLegendMed.setText("Medium Risk (30–64): " + med);
-                    tvLegendHigh.setText("High Risk (65–100): " + high);
-
-                    pbBarUrl.setProgress(Math.round((urlCount * 100f) / total));
-                    pbBarTx.setProgress(Math.round((txCount * 100f) / total));
-                }
-
-                tvBarUrlLabel.setText("URL / UPI Scans: " + urlCount);
-                tvBarTxLabel.setText("Transaction Checks: " + txCount);
-                populateRecent(data);
+                renderDashboard(data);
             }
 
             @Override
             public void onError(String message) {
-                // Keep empty zero metrics when offline or Firestore rules pending
+                // Keep previous counts cleanly
             }
         });
+    }
+
+    private void renderDashboard(List<AssessmentItem> data) {
+        int total = data.size();
+        int high = 0, med = 0, low = 0, urlCount = 0, txCount = 0;
+        for (AssessmentItem item : data) {
+            if ("HIGH".equals(item.riskLevel)) high++;
+            else if ("MEDIUM".equals(item.riskLevel)) med++;
+            else low++;
+
+            if ("TRANSACTION".equals(item.type)) txCount++;
+            else urlCount++;
+        }
+
+        tvTotal.setText(String.valueOf(total));
+        tvHigh.setText(String.valueOf(high));
+        tvMedium.setText(String.valueOf(med));
+        tvLow.setText(String.valueOf(low));
+
+        if (total == 0) {
+            layoutChartEmpty.setVisibility(View.VISIBLE);
+            layoutChartContent.setVisibility(View.GONE);
+            pbBarUrl.setProgress(0);
+            pbBarTx.setProgress(0);
+        } else {
+            layoutChartEmpty.setVisibility(View.GONE);
+            layoutChartContent.setVisibility(View.VISIBLE);
+            donutChart.setCounts(low, med, high);
+            tvLegendLow.setText("Low Risk (0–29): " + low);
+            tvLegendMed.setText("Medium Risk (30–64): " + med);
+            tvLegendHigh.setText("High Risk (65–100): " + high);
+
+            pbBarUrl.setProgress(Math.round((urlCount * 100f) / total));
+            pbBarTx.setProgress(Math.round((txCount * 100f) / total));
+        }
+
+        tvBarUrlLabel.setText("URL / UPI Scans: " + urlCount);
+        tvBarTxLabel.setText("Transaction Checks: " + txCount);
+        populateRecent(data);
     }
 
     private void populateRecent(List<AssessmentItem> data) {
@@ -191,7 +241,8 @@ public class HomeFragment extends Fragment {
             if (reasonsBox != null) reasonsBox.setVisibility(View.GONE);
 
             tvSummary.setText(item.inputSummary);
-            tvMeta.setText(item.type);
+            String plat = item.platform != null ? item.platform.toUpperCase(Locale.ROOT) : "LOCAL";
+            tvMeta.setText(item.type + " • " + plat);
             tvBadge.setText(item.riskLevel + " (" + item.riskScore + ")");
 
             int colorRes = "HIGH".equals(item.riskLevel)
@@ -202,6 +253,7 @@ public class HomeFragment extends Fragment {
                     : ("MEDIUM".equals(item.riskLevel) ? R.drawable.bg_risk_medium : R.drawable.bg_risk_low);
             tvBadge.setTextColor(ContextCompat.getColor(requireContext(), colorRes));
             tvBadge.setBackgroundResource(bgRes);
+            ThemeHelper.applyToFragmentRoot(row, requireContext());
             layoutRecentItems.addView(row);
         }
     }

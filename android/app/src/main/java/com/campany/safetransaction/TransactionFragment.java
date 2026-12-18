@@ -21,11 +21,11 @@ import androidx.fragment.app.Fragment;
 
 public class TransactionFragment extends Fragment {
 
-    private EditText etAmount, etPayeeVpa;
+    private EditText etAmount, etPayeeVpa, etNotes;
     private CheckBox cbNewPayee, cbUnknown, cbUrgent, cbSuspicious;
     private LinearLayout layoutResult, layoutEmpty;
     private ProgressBar pbMeter;
-    private TextView tvLevel, tvReasons, tvScoreValue, tvActions;
+    private TextView tvLevel, tvReasons, tvScoreValue, tvActions, tvSyncStatus;
 
     @Nullable
     @Override
@@ -33,6 +33,7 @@ public class TransactionFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_transaction, container, false);
         etAmount = view.findViewById(R.id.etTxAmount);
         etPayeeVpa = view.findViewById(R.id.etTxPayeeVpa);
+        etNotes = view.findViewById(R.id.etTxNotes);
         cbNewPayee = view.findViewById(R.id.cbNewPayee);
         cbUnknown = view.findViewById(R.id.cbUnknownContact);
         cbUrgent = view.findViewById(R.id.cbUrgentRequest);
@@ -44,6 +45,7 @@ public class TransactionFragment extends Fragment {
         tvScoreValue = view.findViewById(R.id.tvTxScoreValue);
         tvActions = view.findViewById(R.id.tvTxActions);
         tvReasons = view.findViewById(R.id.tvTxReasons);
+        tvSyncStatus = view.findViewById(R.id.tvTxSyncStatus);
         Button btnAssess = view.findViewById(R.id.btnAssessTx);
 
         btnAssess.setOnClickListener(v -> runAssessment());
@@ -95,11 +97,13 @@ public class TransactionFragment extends Fragment {
         }
 
         String payeeVpa = etPayeeVpa != null ? etPayeeVpa.getText().toString().trim() : "";
+        String notes = etNotes != null ? etNotes.getText().toString().trim() : "";
 
         boolean autoSync = AppPreferences.isAutoSyncFirebase(requireContext());
         new FirebaseRepository().analyzeTransaction(
                 amount,
                 payeeVpa,
+                notes,
                 cbNewPayee.isChecked(),
                 cbUnknown.isChecked(),
                 cbUrgent.isChecked(),
@@ -151,6 +155,15 @@ public class TransactionFragment extends Fragment {
                                 act.append("• ").append(a).append("\n");
                             }
                             tvActions.setText(act.toString().trim());
+                        }
+
+                        if (tvSyncStatus != null) {
+                            tvSyncStatus.setText(res.syncStatusMessage.isEmpty()
+                                    ? (res.syncedToCloud ? "Saved to Firestore (Synced Web + Android)" : "Saved Locally")
+                                    : res.syncStatusMessage);
+                            tvSyncStatus.setBackgroundResource(res.syncedToCloud ? R.drawable.bg_risk_low : R.drawable.bg_risk_medium);
+                            tvSyncStatus.setTextColor(ContextCompat.getColor(requireContext(),
+                                    res.syncedToCloud ? R.color.risk_low_text : R.color.risk_medium_text));
                         }
                     }
 
