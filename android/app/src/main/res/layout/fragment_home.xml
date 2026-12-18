@@ -1,31 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/bg_light"
     android:padding="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingBottom="12dp">
 
-        <TextView
-            android:id="@+id/tvWelcomeUser"
-            android:layout_width="wrap_content"
+        <!-- Header Banner Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Security Overview"
-            android:textColor="@color/navy_900"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:background="@drawable/bg_card_rounded"
+            android:orientation="vertical"
+            android:padding="18dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Live statistics loaded from your Firestore assessments"
-            android:textColor="@color/text_secondary"
-            android:textSize="12sp" />
+            <TextView
+                android:id="@+id/tvWelcomeUser"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Welcome, User"
+                android:textColor="@color/navy_900"
+                android:textSize="20sp"
+                android:textStyle="bold" />
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Live summary computed from your saved security assessments."
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnQuickScan"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/navy_900"
+                    android:padding="10dp"
+                    android:text="URL Scanner"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="10dp" />
+
+                <Button
+                    android:id="@+id/btnQuickTx"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/cyber_blue"
+                    android:padding="10dp"
+                    android:text="Assess Tx"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="10dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Row 1 KPIs -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -38,16 +88,23 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                android:background="@color/card_white"
+                android:background="@drawable/bg_card_rounded"
                 android:orientation="vertical"
-                android:padding="14dp">
+                android:padding="16dp">
+
+                <View
+                    android:layout_width="28dp"
+                    android:layout_height="4dp"
+                    android:background="@color/cyber_blue" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
                     android:text="Total Assessments"
                     android:textColor="@color/text_secondary"
-                    android:textSize="11sp" />
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvTotalAssessments"
@@ -56,7 +113,7 @@
                     android:layout_marginTop="4dp"
                     android:text="0"
                     android:textColor="@color/navy_900"
-                    android:textSize="24sp"
+                    android:textSize="26sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -65,16 +122,23 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
-                android:background="@color/card_white"
+                android:background="@drawable/bg_card_rounded"
                 android:orientation="vertical"
-                android:padding="14dp">
+                android:padding="16dp">
+
+                <View
+                    android:layout_width="28dp"
+                    android:layout_height="4dp"
+                    android:background="@color/risk_high" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
                     android:text="High-Risk Alerts"
                     android:textColor="@color/text_secondary"
-                    android:textSize="11sp" />
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvHighRiskCount"
@@ -83,15 +147,16 @@
                     android:layout_marginTop="4dp"
                     android:text="0"
                     android:textColor="@color/risk_high"
-                    android:textSize="24sp"
+                    android:textSize="26sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
 
+        <!-- Row 2 KPIs -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="12dp"
             android:orientation="horizontal"
             android:weightSum="2">
 
@@ -100,16 +165,23 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                android:background="@color/card_white"
+                android:background="@drawable/bg_card_rounded"
                 android:orientation="vertical"
-                android:padding="14dp">
+                android:padding="16dp">
+
+                <View
+                    android:layout_width="28dp"
+                    android:layout_height="4dp"
+                    android:background="@color/risk_low" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Low Risk (0-29)"
+                    android:layout_marginTop="10dp"
+                    android:text="Low Risk (0–29)"
                     android:textColor="@color/text_secondary"
-                    android:textSize="11sp" />
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvSafeCount"
@@ -118,7 +190,7 @@
                     android:layout_marginTop="4dp"
                     android:text="0"
                     android:textColor="@color/risk_low"
-                    android:textSize="24sp"
+                    android:textSize="26sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -127,16 +199,23 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
-                android:background="@color/card_white"
+                android:background="@drawable/bg_card_rounded"
                 android:orientation="vertical"
-                android:padding="14dp">
+                android:padding="16dp">
+
+                <View
+                    android:layout_width="28dp"
+                    android:layout_height="4dp"
+                    android:background="@color/risk_medium" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Medium Risk (30-64)"
+                    android:layout_marginTop="10dp"
+                    android:text="Medium Risk (30–64)"
                     android:textColor="@color/text_secondary"
-                    android:textSize="11sp" />
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvMediumCount"
@@ -145,32 +224,34 @@
                     android:layout_marginTop="4dp"
                     android:text="0"
                     android:textColor="@color/risk_medium"
-                    android:textSize="24sp"
+                    android:textSize="26sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
 
+        <!-- Security Tips Navy Card matching Web Dashboard -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:background="@color/navy_900"
+            android:background="@drawable/bg_navy_hero"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="18dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Safety Reminder"
+                android:text="SECURITY TIPS &amp; PROTOTYPE THRESHOLDS"
                 android:textColor="@color/cyber_teal"
-                android:textSize="13sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="• Never enter your UPI PIN or scan a QR code to receive funds.\n• Reject shortened HTTP URLs claiming KYC updates or cashback.\n• Verify beneficiary name inside your official UPI app."
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="• Verify URLs use HTTPS and official bank/PSP domains before paying.\n• You never need a UPI PIN or QR scan to receive money or refunds.\n• 0–29 Low Risk • 30–64 Medium Risk • 65–100 High Risk."
                 android:textColor="#E2E8F0"
                 android:textSize="12sp" />
         </LinearLayout>
@@ -180,9 +261,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            android:backgroundTint="@color/cyber_blue"
-            android:padding="12dp"
+            android:backgroundTint="@color/cyber_teal"
+            android:padding="13dp"
             android:text="Open Security Awareness Guide"
-            android:textColor="#FFFFFF" />
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            app:cornerRadius="12dp" />
     </LinearLayout>
 </ScrollView>

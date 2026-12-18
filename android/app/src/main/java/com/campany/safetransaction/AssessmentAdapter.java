@@ -37,7 +37,11 @@ public class AssessmentAdapter extends RecyclerView.Adapter<AssessmentAdapter.Vi
         int colorRes = "HIGH".equals(item.riskLevel)
                 ? R.color.risk_high
                 : ("MEDIUM".equals(item.riskLevel) ? R.color.risk_medium : R.color.risk_low);
+        int bgRes = "HIGH".equals(item.riskLevel)
+                ? R.drawable.bg_risk_high
+                : ("MEDIUM".equals(item.riskLevel) ? R.drawable.bg_risk_medium : R.drawable.bg_risk_low);
         holder.tvBadge.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), colorRes));
+        holder.tvBadge.setBackgroundResource(bgRes);
 
         String formattedDate = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
                 .format(new Date(item.timestampMillis));

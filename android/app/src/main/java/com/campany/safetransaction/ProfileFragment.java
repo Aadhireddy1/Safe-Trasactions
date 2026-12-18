@@ -24,6 +24,7 @@ public class ProfileFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_profile, container, false);
         TextView tvName = view.findViewById(R.id.tvProfileName);
         TextView tvEmail = view.findViewById(R.id.tvProfileEmail);
+        TextView tvUid = view.findViewById(R.id.tvProfileUid);
         TextView tvRole = view.findViewById(R.id.tvProfileRole);
         Button btnLogout = view.findViewById(R.id.btnLogout);
 
@@ -31,6 +32,7 @@ public class ProfileFragment extends Fragment {
         if (user != null) {
             tvEmail.setText(user.getEmail() != null ? user.getEmail() : "Signed in user");
             tvName.setText(user.getDisplayName() != null ? user.getDisplayName() : "UPI Shield User");
+            if (tvUid != null) tvUid.setText(user.getUid());
             FirebaseFirestore.getInstance().collection("users").document(user.getUid()).get()
                     .addOnSuccessListener(doc -> {
                         if (!isAdded() || !doc.exists()) return;
@@ -39,6 +41,10 @@ public class ProfileFragment extends Fragment {
                         if (name != null) tvName.setText(name);
                         if (role != null) tvRole.setText("Role: " + role.toUpperCase());
                     });
+        } else {
+            tvName.setText("Evaluation User (Local Mode)");
+            tvEmail.setText("Offline Evaluation Mode");
+            if (tvUid != null) tvUid.setText("demo-local-user");
         }
 
         btnLogout.setOnClickListener(v -> {

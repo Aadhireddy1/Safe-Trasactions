@@ -39,6 +39,29 @@ public class TransactionFragment extends Fragment {
         Button btnAssess = view.findViewById(R.id.btnAssessTx);
 
         btnAssess.setOnClickListener(v -> runAssessment());
+
+        Button btnSafeTx = view.findViewById(R.id.btnPresetSafeTx);
+        if (btnSafeTx != null) {
+            btnSafeTx.setOnClickListener(v -> {
+                etAmount.setText("450");
+                cbNewPayee.setChecked(false);
+                cbUnknown.setChecked(false);
+                cbUrgent.setChecked(false);
+                cbSuspicious.setChecked(false);
+            });
+        }
+
+        Button btnScamTx = view.findViewById(R.id.btnPresetScamTx);
+        if (btnScamTx != null) {
+            btnScamTx.setOnClickListener(v -> {
+                etAmount.setText("55000");
+                cbNewPayee.setChecked(true);
+                cbUnknown.setChecked(true);
+                cbUrgent.setChecked(true);
+                cbSuspicious.setChecked(true);
+            });
+        }
+
         return view;
     }
 
@@ -72,7 +95,11 @@ public class TransactionFragment extends Fragment {
                         int colorRes = "HIGH".equals(res.level)
                                 ? R.color.risk_high
                                 : ("MEDIUM".equals(res.level) ? R.color.risk_medium : R.color.risk_low);
+                        int bgRes = "HIGH".equals(res.level)
+                                ? R.drawable.bg_risk_high
+                                : ("MEDIUM".equals(res.level) ? R.drawable.bg_risk_medium : R.drawable.bg_risk_low);
                         tvLevel.setTextColor(ContextCompat.getColor(requireContext(), colorRes));
+                        tvLevel.setBackgroundResource(bgRes);
 
                         StringBuilder sb = new StringBuilder();
                         for (String r : res.reasons) {

@@ -36,6 +36,31 @@ public class ScannerFragment extends Fragment {
         Button btnScan = view.findViewById(R.id.btnScanUrl);
 
         btnScan.setOnClickListener(v -> runScan());
+
+        Button btnSafePreset = view.findViewById(R.id.btnPresetSafeUrl);
+        if (btnSafePreset != null) {
+            btnSafePreset.setOnClickListener(v -> {
+                etUrl.setText("upi://pay?pa=freshmart@okicici&pn=FreshMart&am=450&tn=Groceries");
+                runScan();
+            });
+        }
+
+        Button btnPhishPreset = view.findViewById(R.id.btnPresetPhishUrl);
+        if (btnPhishPreset != null) {
+            btnPhishPreset.setOnClickListener(v -> {
+                etUrl.setText("http://upi-kyc-reward.bit.ly/claim?pa=helpdesk@paytmm&am=4999");
+                runScan();
+            });
+        }
+
+        Button btnCredsPreset = view.findViewById(R.id.btnPresetCredsUrl);
+        if (btnCredsPreset != null) {
+            btnCredsPreset.setOnClickListener(v -> {
+                etUrl.setText("https://user:pass@secure.verify.paytm-help.example.com/login");
+                runScan();
+            });
+        }
+
         return view;
     }
 
@@ -59,7 +84,11 @@ public class ScannerFragment extends Fragment {
                 int colorRes = "HIGH".equals(res.level)
                         ? R.color.risk_high
                         : ("MEDIUM".equals(res.level) ? R.color.risk_medium : R.color.risk_low);
+                int bgRes = "HIGH".equals(res.level)
+                        ? R.drawable.bg_risk_high
+                        : ("MEDIUM".equals(res.level) ? R.drawable.bg_risk_medium : R.drawable.bg_risk_low);
                 tvLevel.setTextColor(ContextCompat.getColor(requireContext(), colorRes));
+                tvLevel.setBackgroundResource(bgRes);
 
                 StringBuilder sb = new StringBuilder();
                 for (String reason : res.reasons) {

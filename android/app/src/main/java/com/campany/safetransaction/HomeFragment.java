@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -57,6 +58,22 @@ public class HomeFragment extends Fragment {
                 // Keep 0 counts when offline or rules pending
             }
         });
+
+        Button btnQuickScan = view.findViewById(R.id.btnQuickScan);
+        if (btnQuickScan != null) {
+            btnQuickScan.setOnClickListener(v -> {
+                BottomNavigationView nav = requireActivity().findViewById(R.id.bottomNav);
+                if (nav != null) nav.setSelectedItemId(R.id.nav_scanner);
+            });
+        }
+
+        Button btnQuickTx = view.findViewById(R.id.btnQuickTx);
+        if (btnQuickTx != null) {
+            btnQuickTx.setOnClickListener(v -> {
+                BottomNavigationView nav = requireActivity().findViewById(R.id.bottomNav);
+                if (nav != null) nav.setSelectedItemId(R.id.nav_transaction);
+            });
+        }
 
         Button btnAwareness = view.findViewById(R.id.btnOpenAwareness);
         if (btnAwareness != null) {

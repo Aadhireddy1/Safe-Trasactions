@@ -8,23 +8,35 @@
     android:padding="28dp">
 
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="@color/cyber_blue"
-        android:paddingLeft="18dp"
-        android:paddingTop="12dp"
-        android:paddingRight="18dp"
-        android:paddingBottom="12dp"
-        android:text="UPI SHIELD"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:background="@drawable/bg_logo_badge"
+        android:gravity="center"
+        android:text="US"
         android:textColor="#FFFFFF"
-        android:textSize="22sp"
+        android:textSize="26sp"
         android:textStyle="bold" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="UPI Security Assessment System"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_pill_dark"
+        android:paddingLeft="14dp"
+        android:paddingTop="5dp"
+        android:paddingRight="14dp"
+        android:paddingBottom="5dp"
+        android:text="FINTECH CYBERSECURITY PLATFORM"
+        android:textColor="@color/cyber_teal"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:gravity="center"
+        android:text="UPI SECURITY ASSESSMENT SYSTEM"
         android:textColor="#FFFFFF"
         android:textSize="20sp"
         android:textStyle="bold" />
@@ -32,14 +44,15 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:text="Detecting &amp; Preventing UPI Payment Fraud"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="Intelligent Platform for Detecting &amp; Preventing UPI Payment Fraud"
         android:textColor="#94A3B8"
         android:textSize="13sp" />
 
     <ProgressBar
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:indeterminateTint="@color/cyber_teal" />
+        android:layout_marginTop="26dp"
+        android:indeterminateTint="@color/cyber_blue" />
 </LinearLayout>
