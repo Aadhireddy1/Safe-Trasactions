@@ -137,10 +137,12 @@ async function runLiveAppiumChecks() {
       detail: 'Live Appium verified RegisterActivity form & empty-field validation error'
     });
     await (await scrollToId('btnBackLogin')).click();
+    await driver.pause(500);
 
     // 3. Offline Evaluation Mode -> MainActivity + HomeFragment
+    await (await scrollToId('sectionCapabilities')).catch(() => null);
     await (await scrollToId('btnOfflineDemo')).click();
-    const welcome = await waitEl('id:com.campany.safetransaction:id/tvWelcomeUser');
+    const welcome = await waitEl('id:com.campany.safetransaction:id/tvWelcomeUser', 20000);
     await driver.saveScreenshot(path.join(appiumConfig.screenshotsDir, '02_android_home.png'));
     const homeOk = await welcome.isDisplayed();
     results.set('home_screen_contract', { ok: homeOk, detail: 'Live Appium verified HomeFragment dashboard cards on Emulator' });

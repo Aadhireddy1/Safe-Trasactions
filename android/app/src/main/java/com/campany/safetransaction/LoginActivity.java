@@ -25,7 +25,11 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
-        EdgeToEdgeHelper.apply(this, findViewById(R.id.loginTopHeader), findViewById(R.id.loginFooter));
+        ScrollView loginScroll = findViewById(R.id.loginScroll);
+        View rootView = loginScroll != null && loginScroll.getParent() instanceof View
+                ? (View) loginScroll.getParent()
+                : loginScroll;
+        EdgeToEdgeHelper.apply(this, findViewById(R.id.loginTopHeader), rootView);
         ThemeHelper.applyToActivity(this, findViewById(R.id.loginTopHeader));
 
         auth = FirebaseAuth.getInstance();
@@ -43,7 +47,6 @@ public class LoginActivity extends AppCompatActivity {
         TextView tabRegister = findViewById(R.id.tabAuthRegister);
         TextView tabForgot = findViewById(R.id.tabAuthForgot);
         TextView btnHeaderOverview = findViewById(R.id.btnHeaderOverview);
-        ScrollView loginScroll = findViewById(R.id.loginScroll);
         View sectionCapabilities = findViewById(R.id.sectionCapabilities);
 
         btnLogin.setOnClickListener(v -> performLogin());

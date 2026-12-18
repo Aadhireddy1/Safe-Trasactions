@@ -1,12 +1,1712 @@
 {
-  "total": 19,
-  "passed": 19,
+  "total": 444,
+  "passed": 444,
   "failed": 0,
-  "durationSec": 0.99,
+  "durationSec": 1.46,
   "cases": [
     {
       "passed": true,
       "name": "API end-to-end health, scan, transaction assessment, incident, and dashboard flow"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-001] classifyRiskLevel(-50) returns LOW"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-002] classifyRiskLevel(-1) returns LOW"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-003] classifyRiskLevel(0) returns LOW"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-004] classifyRiskLevel(1) returns LOW"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-005] classifyRiskLevel(5) returns LOW"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-006] classifyRiskLevel(10) returns LOW"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-007] classifyRiskLevel(14) returns LOW"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-008] classifyRiskLevel(15) returns LOW"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-009] classifyRiskLevel(19) returns LOW"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-010] classifyRiskLevel(20) returns LOW"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-011] classifyRiskLevel(24) returns LOW"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-012] classifyRiskLevel(28) returns LOW"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-013] classifyRiskLevel(29) returns LOW"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-014] classifyRiskLevel(30) returns MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-015] classifyRiskLevel(31) returns MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-016] classifyRiskLevel(35) returns MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-017] classifyRiskLevel(40) returns MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-018] classifyRiskLevel(44) returns MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-019] classifyRiskLevel(49) returns MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-020] classifyRiskLevel(50) returns MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-021] classifyRiskLevel(55) returns MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-022] classifyRiskLevel(60) returns MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-023] classifyRiskLevel(63) returns MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-024] classifyRiskLevel(64) returns MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-025] classifyRiskLevel(65) returns HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-026] classifyRiskLevel(66) returns HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-027] classifyRiskLevel(70) returns HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-028] classifyRiskLevel(75) returns HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-029] classifyRiskLevel(80) returns HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-030] classifyRiskLevel(85) returns HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-031] classifyRiskLevel(90) returns HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-032] classifyRiskLevel(95) returns HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-033] classifyRiskLevel(99) returns HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-034] classifyRiskLevel(100) returns HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-035] classifyRiskLevel(120) returns HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[BOUNDARY-036] classifyRiskLevel(250) returns HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-001] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-002] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-003] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-004] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-005] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-006] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-007] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-008] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-009] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-010] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-011] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-012] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-013] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-014] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-015] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-016] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-017] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-018] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-019] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-020] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-021] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[SAFE-URI-022] Official domain/URI stays LOW risk (<30)"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-001] evaluateQuiz computes 100% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-002] evaluateQuiz computes 75% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-003] evaluateQuiz computes 50% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-004] evaluateQuiz computes 25% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-005] evaluateQuiz computes 0% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-006] evaluateQuiz computes 100% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-007] evaluateQuiz computes 0% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-008] evaluateQuiz computes 25% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-009] evaluateQuiz computes 50% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-010] evaluateQuiz computes 75% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-011] evaluateQuiz computes 0% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-012] evaluateQuiz computes 50% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-013] evaluateQuiz computes 25% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-014] evaluateQuiz computes 25% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-015] evaluateQuiz computes 50% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-016] evaluateQuiz computes 75% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-017] evaluateQuiz computes 75% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-018] evaluateQuiz computes 75% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-019] evaluateQuiz computes 50% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-020] evaluateQuiz computes 100% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-021] evaluateQuiz computes 75% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[QUIZ-022] evaluateQuiz computes 100% accurately"
+    },
+    {
+      "passed": true,
+      "name": "[URL-SHORTENER-01] Flags HTTP shortener bit.ly with lure as HIGH risk"
+    },
+    {
+      "passed": true,
+      "name": "[URL-SHORTENER-HTTPS-01] Flags HTTPS shortener bit.ly lure at least MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[URL-SHORTENER-02] Flags HTTP shortener tinyurl.com with lure as HIGH risk"
+    },
+    {
+      "passed": true,
+      "name": "[URL-SHORTENER-HTTPS-02] Flags HTTPS shortener tinyurl.com lure at least MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[URL-SHORTENER-03] Flags HTTP shortener t.co with lure as HIGH risk"
+    },
+    {
+      "passed": true,
+      "name": "[URL-SHORTENER-HTTPS-03] Flags HTTPS shortener t.co lure at least MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[URL-SHORTENER-04] Flags HTTP shortener goo.gl with lure as HIGH risk"
+    },
+    {
+      "passed": true,
+      "name": "[URL-SHORTENER-HTTPS-04] Flags HTTPS shortener goo.gl lure at least MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[URL-SHORTENER-05] Flags HTTP shortener ow.ly with lure as HIGH risk"
+    },
+    {
+      "passed": true,
+      "name": "[URL-SHORTENER-HTTPS-05] Flags HTTPS shortener ow.ly lure at least MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[URL-SHORTENER-06] Flags HTTP shortener is.gd with lure as HIGH risk"
+    },
+    {
+      "passed": true,
+      "name": "[URL-SHORTENER-HTTPS-06] Flags HTTPS shortener is.gd lure at least MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[URL-SHORTENER-07] Flags HTTP shortener cutt.ly with lure as HIGH risk"
+    },
+    {
+      "passed": true,
+      "name": "[URL-SHORTENER-HTTPS-07] Flags HTTPS shortener cutt.ly lure at least MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[URL-SHORTENER-08] Flags HTTP shortener rb.gy with lure as HIGH risk"
+    },
+    {
+      "passed": true,
+      "name": "[URL-SHORTENER-HTTPS-08] Flags HTTPS shortener rb.gy lure at least MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[URL-SHORTENER-09] Flags HTTP shortener shorturl.at with lure as HIGH risk"
+    },
+    {
+      "passed": true,
+      "name": "[URL-SHORTENER-HTTPS-09] Flags HTTPS shortener shorturl.at lure at least MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-HTTP-01] HTTP link with keyword \"kyc\" scores >= 37 (MEDIUM/HIGH)"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-VPA-01] Raw VPA containing \"kyc\" flags suspicious keywords"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-HTTP-02] HTTP link with keyword \"reward\" scores >= 37 (MEDIUM/HIGH)"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-VPA-02] Raw VPA containing \"reward\" flags suspicious keywords"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-HTTP-03] HTTP link with keyword \"cashback\" scores >= 37 (MEDIUM/HIGH)"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-VPA-03] Raw VPA containing \"cashback\" flags suspicious keywords"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-HTTP-04] HTTP link with keyword \"prize\" scores >= 37 (MEDIUM/HIGH)"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-VPA-04] Raw VPA containing \"prize\" flags suspicious keywords"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-HTTP-05] HTTP link with keyword \"lottery\" scores >= 37 (MEDIUM/HIGH)"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-VPA-05] Raw VPA containing \"lottery\" flags suspicious keywords"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-HTTP-06] HTTP link with keyword \"winner\" scores >= 37 (MEDIUM/HIGH)"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-VPA-06] Raw VPA containing \"winner\" flags suspicious keywords"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-HTTP-07] HTTP link with keyword \"refund\" scores >= 37 (MEDIUM/HIGH)"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-VPA-07] Raw VPA containing \"refund\" flags suspicious keywords"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-HTTP-08] HTTP link with keyword \"claim\" scores >= 37 (MEDIUM/HIGH)"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-VPA-08] Raw VPA containing \"claim\" flags suspicious keywords"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-HTTP-09] HTTP link with keyword \"verify\" scores >= 37 (MEDIUM/HIGH)"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-VPA-09] Raw VPA containing \"verify\" flags suspicious keywords"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-HTTP-10] HTTP link with keyword \"suspend\" scores >= 37 (MEDIUM/HIGH)"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-VPA-10] Raw VPA containing \"suspend\" flags suspicious keywords"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-HTTP-11] HTTP link with keyword \"blocked\" scores >= 37 (MEDIUM/HIGH)"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-VPA-11] Raw VPA containing \"blocked\" flags suspicious keywords"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-HTTP-12] HTTP link with keyword \"urgent\" scores >= 37 (MEDIUM/HIGH)"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-VPA-12] Raw VPA containing \"urgent\" flags suspicious keywords"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-HTTP-13] HTTP link with keyword \"otp\" scores >= 37 (MEDIUM/HIGH)"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-VPA-13] Raw VPA containing \"otp\" flags suspicious keywords"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-HTTP-14] HTTP link with keyword \"pin\" scores >= 37 (MEDIUM/HIGH)"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-VPA-14] Raw VPA containing \"pin\" flags suspicious keywords"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-HTTP-15] HTTP link with keyword \"support-desk\" scores >= 37 (MEDIUM/HIGH)"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-VPA-15] Raw VPA containing \"support-desk\" flags suspicious keywords"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-HTTP-16] HTTP link with keyword \"customer-care\" scores >= 37 (MEDIUM/HIGH)"
+    },
+    {
+      "passed": true,
+      "name": "[SCAM-KW-VPA-16] Raw VPA containing \"customer-care\" flags suspicious keywords"
+    },
+    {
+      "passed": true,
+      "name": "[RAW-IP-01] Detects raw IPv4 payment link (http://192.168.0.10/pay)"
+    },
+    {
+      "passed": true,
+      "name": "[RAW-IP-02] Detects raw IPv4 payment link (https://10.0.0.5/upi-checkout)"
+    },
+    {
+      "passed": true,
+      "name": "[RAW-IP-03] Detects raw IPv4 payment link (http://172.16.4.22/kyc-update)"
+    },
+    {
+      "passed": true,
+      "name": "[RAW-IP-04] Detects raw IPv4 payment link (https://203.0.113.45/refund)"
+    },
+    {
+      "passed": true,
+      "name": "[RAW-IP-05] Detects raw IPv4 payment link (http://198.51.100.8/reward)"
+    },
+    {
+      "passed": true,
+      "name": "[RAW-IP-06] Detects raw IPv4 payment link (https://127.0.0.1:8080/fakebank)"
+    },
+    {
+      "passed": true,
+      "name": "[RAW-IP-07] Detects raw IPv4 payment link (http://45.33.32.156/verify-upi)"
+    },
+    {
+      "passed": true,
+      "name": "[RAW-IP-08] Detects raw IPv4 payment link (https://185.199.108.1/claim)"
+    },
+    {
+      "passed": true,
+      "name": "[RAW-IP-09] Detects raw IPv4 payment link (http://91.198.174.192/paytm-kyc)"
+    },
+    {
+      "passed": true,
+      "name": "[RAW-IP-10] Detects raw IPv4 payment link (https://8.8.8.8/upi-collect)"
+    },
+    {
+      "passed": true,
+      "name": "[EMBED-CRED-01] Detects embedded URL credentials"
+    },
+    {
+      "passed": true,
+      "name": "[EMBED-CRED-02] Detects embedded URL credentials"
+    },
+    {
+      "passed": true,
+      "name": "[EMBED-CRED-03] Detects embedded URL credentials"
+    },
+    {
+      "passed": true,
+      "name": "[EMBED-CRED-04] Detects embedded URL credentials"
+    },
+    {
+      "passed": true,
+      "name": "[EMBED-CRED-05] Detects embedded URL credentials"
+    },
+    {
+      "passed": true,
+      "name": "[EMBED-CRED-06] Detects embedded URL credentials"
+    },
+    {
+      "passed": true,
+      "name": "[EMBED-CRED-07] Detects embedded URL credentials"
+    },
+    {
+      "passed": true,
+      "name": "[EMBED-CRED-08] Detects embedded URL credentials"
+    },
+    {
+      "passed": true,
+      "name": "[PUNYCODE-01] Detects punycode homoglyph domain"
+    },
+    {
+      "passed": true,
+      "name": "[PUNYCODE-02] Detects punycode homoglyph domain"
+    },
+    {
+      "passed": true,
+      "name": "[PUNYCODE-03] Detects punycode homoglyph domain"
+    },
+    {
+      "passed": true,
+      "name": "[PUNYCODE-04] Detects punycode homoglyph domain"
+    },
+    {
+      "passed": true,
+      "name": "[PUNYCODE-05] Detects punycode homoglyph domain"
+    },
+    {
+      "passed": true,
+      "name": "[PUNYCODE-06] Detects punycode homoglyph domain"
+    },
+    {
+      "passed": true,
+      "name": "[DEEP-SUBDOMAIN-01] Flags deep subdomain & payment-brand spoofing"
+    },
+    {
+      "passed": true,
+      "name": "[DEEP-SUBDOMAIN-02] Flags deep subdomain & payment-brand spoofing"
+    },
+    {
+      "passed": true,
+      "name": "[DEEP-SUBDOMAIN-03] Flags deep subdomain & payment-brand spoofing"
+    },
+    {
+      "passed": true,
+      "name": "[DEEP-SUBDOMAIN-04] Flags deep subdomain & payment-brand spoofing"
+    },
+    {
+      "passed": true,
+      "name": "[DEEP-SUBDOMAIN-05] Flags deep subdomain & payment-brand spoofing"
+    },
+    {
+      "passed": true,
+      "name": "[DEEP-SUBDOMAIN-06] Flags deep subdomain & payment-brand spoofing"
+    },
+    {
+      "passed": true,
+      "name": "[DEEP-SUBDOMAIN-07] Flags deep subdomain & payment-brand spoofing"
+    },
+    {
+      "passed": true,
+      "name": "[DEEP-SUBDOMAIN-08] Flags deep subdomain & payment-brand spoofing"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-01] Recognizes official NPCI PSP handle @oksbi"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-02] Recognizes official NPCI PSP handle @okicici"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-03] Recognizes official NPCI PSP handle @okhdfcbank"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-04] Recognizes official NPCI PSP handle @okaxis"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-05] Recognizes official NPCI PSP handle @ybl"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-06] Recognizes official NPCI PSP handle @ibl"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-07] Recognizes official NPCI PSP handle @axl"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-08] Recognizes official NPCI PSP handle @paytm"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-09] Recognizes official NPCI PSP handle @ptyes"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-10] Recognizes official NPCI PSP handle @ptaxis"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-11] Recognizes official NPCI PSP handle @pthdfc"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-12] Recognizes official NPCI PSP handle @ptsbi"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-13] Recognizes official NPCI PSP handle @apl"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-14] Recognizes official NPCI PSP handle @rapl"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-15] Recognizes official NPCI PSP handle @yapl"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-16] Recognizes official NPCI PSP handle @upi"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-17] Recognizes official NPCI PSP handle @sbi"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-18] Recognizes official NPCI PSP handle @icici"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-19] Recognizes official NPCI PSP handle @hdfcbank"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-20] Recognizes official NPCI PSP handle @axisbank"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-21] Recognizes official NPCI PSP handle @kotak"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-22] Recognizes official NPCI PSP handle @barodampay"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-23] Recognizes official NPCI PSP handle @fbl"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-24] Recognizes official NPCI PSP handle @indus"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-25] Recognizes official NPCI PSP handle @pnb"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-26] Recognizes official NPCI PSP handle @cnrb"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-27] Recognizes official NPCI PSP handle @unionbank"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-28] Recognizes official NPCI PSP handle @ikwik"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-29] Recognizes official NPCI PSP handle @jupiteraxis"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-30] Recognizes official NPCI PSP handle @slice"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-31] Recognizes official NPCI PSP handle @postbank"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-32] Recognizes official NPCI PSP handle @airtel"
+    },
+    {
+      "passed": true,
+      "name": "[PSP-VERIFIED-33] Recognizes official NPCI PSP handle @jio"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-01] Flags spoofed/typosquatted VPA (help@paytmm)"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-02] Flags spoofed/typosquatted VPA (care@paytmnn)"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-03] Flags spoofed/typosquatted VPA (desk@p4ytm)"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-04] Flags spoofed/typosquatted VPA (support@paytm-kyc)"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-05] Flags spoofed/typosquatted VPA (claims@paytm-refund)"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-06] Flags spoofed/typosquatted VPA (alert@oksb1)"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-07] Flags spoofed/typosquatted VPA (help@0ksbi)"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-08] Flags spoofed/typosquatted VPA (desk@oksbi-care)"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-09] Flags spoofed/typosquatted VPA (bank@ok1cici)"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-10] Flags spoofed/typosquatted VPA (care@okic1ci)"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-11] Flags spoofed/typosquatted VPA (auth@okicic1)"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-12] Flags spoofed/typosquatted VPA (help@okicici-kyc)"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-13] Flags spoofed/typosquatted VPA (promo@yb1)"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-14] Flags spoofed/typosquatted VPA (claims@ybl-refund)"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-15] Flags spoofed/typosquatted VPA (desk@upi-verify)"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-16] Flags spoofed/typosquatted VPA (alert@upi-reward)"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-17] Flags spoofed/typosquatted VPA (support@upi-kyc)"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-18] Flags spoofed/typosquatted VPA (help@upi-support)"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-19] Flags spoofed/typosquatted VPA (desk@paytm.help)"
+    },
+    {
+      "passed": true,
+      "name": "[TYPOSQUAT-VPA-20] Flags spoofed/typosquatted VPA (care@ybl.care)"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-VALID-01] Classifies Indian mobile \"9876501234\" as eligible LOW risk"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-VALID-02] Classifies Indian mobile \"8877665544\" as eligible LOW risk"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-VALID-03] Classifies Indian mobile \"7766554433\" as eligible LOW risk"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-VALID-04] Classifies Indian mobile \"6655443322\" as eligible LOW risk"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-VALID-05] Classifies Indian mobile \"+91 9848012345\" as eligible LOW risk"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-VALID-06] Classifies Indian mobile \"+919848022334\" as eligible LOW risk"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-VALID-07] Classifies Indian mobile \"919848033445\" as eligible LOW risk"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-VALID-08] Classifies Indian mobile \"09848044556\" as eligible LOW risk"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-VALID-09] Classifies Indian mobile \"+91-81234-56789\" as eligible LOW risk"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-VALID-10] Classifies Indian mobile \"7012345678\" as eligible LOW risk"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-VALID-11] Classifies Indian mobile \"6301234567\" as eligible LOW risk"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-VALID-12] Classifies Indian mobile \"9000012345\" as eligible LOW risk"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-RISK-01] Flags risky phone \"18001234567\" with TOLL_FREE_OR_TELEMARKETER"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-RISK-02] Flags risky phone \"18602660811\" with TOLL_FREE_OR_TELEMARKETER"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-RISK-03] Flags risky phone \"1409876543\" with TOLL_FREE_OR_TELEMARKETER"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-RISK-04] Flags risky phone \"+44 7911123456\" with FOREIGN_PHONE_NUMBER"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-RISK-05] Flags risky phone \"+1 4155552671\" with FOREIGN_PHONE_NUMBER"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-RISK-06] Flags risky phone \"+971 501234567\" with FOREIGN_PHONE_NUMBER"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-RISK-07] Flags risky phone \"+86 13800138000\" with FOREIGN_PHONE_NUMBER"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-RISK-08] Flags risky phone \"+65 81234567\" with FOREIGN_PHONE_NUMBER"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-RISK-09] Flags risky phone \"9999999999\" with SYNTHETIC_PHONE_NUMBER"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-RISK-10] Flags risky phone \"8888888888\" with SYNTHETIC_PHONE_NUMBER"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-RISK-11] Flags risky phone \"9876543210\" with SYNTHETIC_PHONE_NUMBER"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-RISK-12] Flags risky phone \"12345678\" with INVALID_PHONE_FORMAT"
+    },
+    {
+      "passed": true,
+      "name": "[PHONE-RISK-13] Flags risky phone \"5551234567\" with INVALID_PHONE_FORMAT"
+    },
+    {
+      "passed": true,
+      "name": "[QR-PAYLOAD-01] Decoded QR payload classified as LOW"
+    },
+    {
+      "passed": true,
+      "name": "[QR-PAYLOAD-02] Decoded QR payload classified as LOW"
+    },
+    {
+      "passed": true,
+      "name": "[QR-PAYLOAD-03] Decoded QR payload classified as LOW"
+    },
+    {
+      "passed": true,
+      "name": "[QR-PAYLOAD-04] Decoded QR payload classified as MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[QR-PAYLOAD-05] Decoded QR payload classified as HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[QR-PAYLOAD-06] Decoded QR payload classified as MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[QR-PAYLOAD-07] Decoded QR payload classified as HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[QR-PAYLOAD-08] Decoded QR payload classified as MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[QR-PAYLOAD-09] Decoded QR payload classified as HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[QR-PAYLOAD-10] Decoded QR payload classified as HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[QR-PAYLOAD-11] Decoded QR payload classified as LOW"
+    },
+    {
+      "passed": true,
+      "name": "[QR-PAYLOAD-12] Decoded QR payload classified as LOW"
+    },
+    {
+      "passed": true,
+      "name": "[TX-INVALID-AMT-01] Rejects non-positive/invalid amount (0)"
+    },
+    {
+      "passed": true,
+      "name": "[TX-INVALID-AMT-02] Rejects non-positive/invalid amount (-1)"
+    },
+    {
+      "passed": true,
+      "name": "[TX-INVALID-AMT-03] Rejects non-positive/invalid amount (-5000)"
+    },
+    {
+      "passed": true,
+      "name": "[TX-INVALID-AMT-04] Rejects non-positive/invalid amount (abc)"
+    },
+    {
+      "passed": true,
+      "name": "[TX-INVALID-AMT-05] Rejects non-positive/invalid amount ()"
+    },
+    {
+      "passed": true,
+      "name": "[TX-INVALID-AMT-06] Rejects non-positive/invalid amount (null)"
+    },
+    {
+      "passed": true,
+      "name": "[TX-INVALID-AMT-07] Rejects non-positive/invalid amount (undefined)"
+    },
+    {
+      "passed": true,
+      "name": "[TX-INVALID-AMT-08] Rejects non-positive/invalid amount (NaN)"
+    },
+    {
+      "passed": true,
+      "name": "[TX-INVALID-AMT-09] Rejects non-positive/invalid amount (Infinity)"
+    },
+    {
+      "passed": true,
+      "name": "[TX-INVALID-AMT-10] Rejects non-positive/invalid amount (-Infinity)"
+    },
+    {
+      "passed": true,
+      "name": "[TX-LOW-01] Safe trusted profile scores LOW & APPROVE"
+    },
+    {
+      "passed": true,
+      "name": "[TX-LOW-02] Safe trusted profile scores LOW & APPROVE"
+    },
+    {
+      "passed": true,
+      "name": "[TX-LOW-03] Safe trusted profile scores LOW & APPROVE"
+    },
+    {
+      "passed": true,
+      "name": "[TX-LOW-04] Safe trusted profile scores LOW & APPROVE"
+    },
+    {
+      "passed": true,
+      "name": "[TX-LOW-05] Safe trusted profile scores LOW & APPROVE"
+    },
+    {
+      "passed": true,
+      "name": "[TX-LOW-06] Safe trusted profile scores LOW & APPROVE"
+    },
+    {
+      "passed": true,
+      "name": "[TX-LOW-07] Safe trusted profile scores LOW & APPROVE"
+    },
+    {
+      "passed": true,
+      "name": "[TX-LOW-08] Safe trusted profile scores LOW & APPROVE"
+    },
+    {
+      "passed": true,
+      "name": "[TX-LOW-09] Safe trusted profile scores LOW & APPROVE"
+    },
+    {
+      "passed": true,
+      "name": "[TX-LOW-10] Safe trusted profile scores LOW & APPROVE"
+    },
+    {
+      "passed": true,
+      "name": "[TX-LOW-11] Safe trusted profile scores LOW & APPROVE"
+    },
+    {
+      "passed": true,
+      "name": "[TX-LOW-12] Safe trusted profile scores LOW & APPROVE"
+    },
+    {
+      "passed": true,
+      "name": "[TX-LOW-13] Safe trusted profile scores LOW & APPROVE"
+    },
+    {
+      "passed": true,
+      "name": "[TX-LOW-14] Safe trusted profile scores LOW & APPROVE"
+    },
+    {
+      "passed": true,
+      "name": "[TX-LOW-15] Safe trusted profile scores LOW & APPROVE"
+    },
+    {
+      "passed": true,
+      "name": "[TX-HIGH-01] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION"
+    },
+    {
+      "passed": true,
+      "name": "[TX-HIGH-02] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION"
+    },
+    {
+      "passed": true,
+      "name": "[TX-HIGH-03] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION"
+    },
+    {
+      "passed": true,
+      "name": "[TX-HIGH-04] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION"
+    },
+    {
+      "passed": true,
+      "name": "[TX-HIGH-05] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION"
+    },
+    {
+      "passed": true,
+      "name": "[TX-HIGH-06] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION"
+    },
+    {
+      "passed": true,
+      "name": "[TX-HIGH-07] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION"
+    },
+    {
+      "passed": true,
+      "name": "[TX-HIGH-08] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION"
+    },
+    {
+      "passed": true,
+      "name": "[TX-HIGH-09] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION"
+    },
+    {
+      "passed": true,
+      "name": "[TX-HIGH-10] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION"
+    },
+    {
+      "passed": true,
+      "name": "[TX-HIGH-11] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION"
+    },
+    {
+      "passed": true,
+      "name": "[TX-HIGH-12] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION"
+    },
+    {
+      "passed": true,
+      "name": "[TX-HIGH-13] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION"
+    },
+    {
+      "passed": true,
+      "name": "[TX-HIGH-14] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION"
+    },
+    {
+      "passed": true,
+      "name": "[TX-HIGH-15] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-01] amt=100, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-02] amt=100, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-03] amt=100, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-04] amt=100, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-05] amt=100, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-06] amt=100, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-07] amt=100, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-08] amt=100, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-09] amt=3000, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-10] amt=3000, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-11] amt=3000, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-12] amt=3000, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-13] amt=3000, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-14] amt=3000, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-15] amt=3000, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-16] amt=3000, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-17] amt=8000, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-18] amt=8000, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-19] amt=8000, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-20] amt=8000, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-21] amt=8000, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-22] amt=8000, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-23] amt=8000, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-24] amt=8000, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-25] amt=15000, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-26] amt=15000, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-27] amt=15000, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-28] amt=15000, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-29] amt=15000, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-30] amt=15000, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-31] amt=15000, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-32] amt=15000, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-33] amt=50000, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-34] amt=50000, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-35] amt=50000, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-36] amt=50000, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-37] amt=50000, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-38] amt=50000, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-39] amt=50000, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=false"
+    },
+    {
+      "passed": true,
+      "name": "[TX-MATRIX-40] amt=50000, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=true"
+    },
+    {
+      "passed": true,
+      "name": "[API-001] GET / returns API metadata banner"
+    },
+    {
+      "passed": true,
+      "name": "[API-002] GET /api/health confirms ok status and firebase project metadata"
+    },
+    {
+      "passed": true,
+      "name": "[API-003] GET /api/project-info returns project descriptor"
+    },
+    {
+      "passed": true,
+      "name": "[API-004] GET /api/firebase/status returns JSON connection report"
+    },
+    {
+      "passed": true,
+      "name": "[API-005] POST /api/firebase/sync rejects cleanly in local-only mode with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-01] POST /api/scan/upi persists & returns LOW (UPI_VPA)"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-02] POST /api/scan/upi persists & returns HIGH (PAYMENT_LINK)"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-03] POST /api/scan/upi persists & returns HIGH (UPI_URI)"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-04] POST /api/scan/upi persists & returns LOW (PHONE_NUMBER)"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-05] POST /api/scan/upi persists & returns MEDIUM (PHONE_NUMBER)"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-06] POST /api/scan/upi persists & returns MEDIUM (PHONE_NUMBER)"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-07] POST /api/scan/upi persists & returns MEDIUM (PHONE_NUMBER)"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-08] POST /api/scan/upi persists & returns HIGH (PAYMENT_LINK)"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-09] POST /api/scan/upi persists & returns MEDIUM (PAYMENT_LINK)"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-10] POST /api/scan/upi persists & returns LOW (PAYMENT_LINK)"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-11] POST /api/scan/upi persists & returns LOW (UPI_URI)"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-12] POST /api/scan/upi persists & returns HIGH (UPI_VPA)"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-13] POST /api/scan/upi persists & returns HIGH (PAYMENT_LINK)"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-14] POST /api/scan/upi persists & returns MEDIUM (TEXT_OR_SMS)"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-15] POST /api/scan/upi persists & returns HIGH (TEXT_OR_SMS)"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-ERR-01] POST /api/scan/upi rejects malformed input with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-ERR-02] POST /api/scan/upi rejects malformed input with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-ERR-03] POST /api/scan/upi rejects malformed input with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-ERR-04] POST /api/scan/upi rejects malformed input with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-ERR-05] POST /api/scan/upi rejects malformed input with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-ERR-06] POST /api/scan/upi rejects malformed input with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-ERR-07] POST /api/scan/upi rejects malformed input with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-SCAN-ERR-08] POST /api/scan/upi rejects malformed input with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-JSON-ERR-01] Rejects broken JSON body with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-JSON-ERR-02] Rejects broken JSON body with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-JSON-ERR-03] Rejects broken JSON body with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-JSON-ERR-04] Rejects broken JSON body with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-JSON-ERR-05] Rejects broken JSON body with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-TX-01] POST /api/transactions/assess returns HTTP 201"
+    },
+    {
+      "passed": true,
+      "name": "[API-TX-02] POST /api/transactions/assess returns HTTP 201"
+    },
+    {
+      "passed": true,
+      "name": "[API-TX-03] POST /api/transactions/assess returns HTTP 201"
+    },
+    {
+      "passed": true,
+      "name": "[API-TX-04] POST /api/transactions/assess returns HTTP 201"
+    },
+    {
+      "passed": true,
+      "name": "[API-TX-05] POST /api/transactions/assess returns HTTP 201"
+    },
+    {
+      "passed": true,
+      "name": "[API-TX-06] POST /api/transactions/assess returns HTTP 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-TX-07] POST /api/transactions/assess returns HTTP 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-TX-08] POST /api/transactions/assess returns HTTP 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-TX-09] POST /api/transactions/assess returns HTTP 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-TX-10] POST /api/transactions/assess returns HTTP 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-INC-01] POST /api/incidents creates threat report with 201"
+    },
+    {
+      "passed": true,
+      "name": "[API-INC-ERR-01] POST /api/incidents rejects incomplete payload with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-INC-ERR-02] POST /api/incidents rejects incomplete payload with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-INC-ERR-03] POST /api/incidents rejects incomplete payload with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-INC-ERR-04] POST /api/incidents rejects incomplete payload with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-INC-PATCH-01] PATCH /api/incidents transitions to UNDER_REVIEW"
+    },
+    {
+      "passed": true,
+      "name": "[API-INC-PATCH-02] PATCH /api/incidents transitions to VERIFIED_THREAT"
+    },
+    {
+      "passed": true,
+      "name": "[API-INC-PATCH-03] PATCH /api/incidents transitions to RESOLVED"
+    },
+    {
+      "passed": true,
+      "name": "[API-INC-PATCH-04] PATCH /api/incidents transitions to REPORTED"
+    },
+    {
+      "passed": true,
+      "name": "[API-INC-PATCH-ERR-01] PATCH /api/incidents rejects invalid status (HACKED) with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-INC-PATCH-ERR-02] PATCH /api/incidents rejects invalid status (DELETED) with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-INC-PATCH-ERR-03] PATCH /api/incidents rejects invalid status () with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-INC-PATCH-ERR-04] PATCH /api/incidents rejects invalid status (null) with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-INC-PATCH-ERR-05] PATCH /api/incidents rejects invalid status (123) with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-HIST-01] GET /api/scan/history returns persisted scans"
+    },
+    {
+      "passed": true,
+      "name": "[API-HIST-02] GET /api/transactions/history returns persisted assessments"
+    },
+    {
+      "passed": true,
+      "name": "[API-HIST-03] GET /api/incidents returns reported incidents"
+    },
+    {
+      "passed": true,
+      "name": "[API-DASH-01] GET /api/dashboard/metrics aggregates scans and transactions"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-01] Boundary sweep score=-5 maps strictly to LOW"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-02] Boundary sweep score=2 maps strictly to LOW"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-03] Boundary sweep score=7 maps strictly to LOW"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-04] Boundary sweep score=11 maps strictly to LOW"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-05] Boundary sweep score=13 maps strictly to LOW"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-06] Boundary sweep score=16 maps strictly to LOW"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-07] Boundary sweep score=17 maps strictly to LOW"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-08] Boundary sweep score=21 maps strictly to LOW"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-09] Boundary sweep score=23 maps strictly to LOW"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-10] Boundary sweep score=26 maps strictly to LOW"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-11] Boundary sweep score=27 maps strictly to LOW"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-12] Boundary sweep score=32 maps strictly to MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-13] Boundary sweep score=33 maps strictly to MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-14] Boundary sweep score=37 maps strictly to MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-15] Boundary sweep score=39 maps strictly to MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-16] Boundary sweep score=41 maps strictly to MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-17] Boundary sweep score=47 maps strictly to MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-18] Boundary sweep score=52 maps strictly to MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-19] Boundary sweep score=58 maps strictly to MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-20] Boundary sweep score=61 maps strictly to MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-21] Boundary sweep score=62 maps strictly to MEDIUM"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-22] Boundary sweep score=67 maps strictly to HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-23] Boundary sweep score=69 maps strictly to HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-24] Boundary sweep score=72 maps strictly to HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[SCORE-SWEEP-25] Boundary sweep score=77 maps strictly to HIGH"
+    },
+    {
+      "passed": true,
+      "name": "[API-DASH-02] GET /api/dashboard/report includes generatedAt and recent items"
+    },
+    {
+      "passed": true,
+      "name": "[API-AWR-01] GET /api/awareness returns modules, quiz, and checklist"
+    },
+    {
+      "passed": true,
+      "name": "[API-AWR-02] POST /api/awareness/quiz scores perfect answers via HTTP"
+    },
+    {
+      "passed": true,
+      "name": "[API-AWR-03] POST /api/awareness/checklist rejects missing id with 400"
+    },
+    {
+      "passed": true,
+      "name": "[API-AWR-04] POST /api/awareness/checklist returns 404 on unknown item id"
+    },
+    {
+      "passed": true,
+      "name": "[API-404-01] Unknown GET API route returns 404 cleanly"
+    },
+    {
+      "passed": true,
+      "name": "[API-CORS-01] CORS headers permit configured cross-origin frontend requests"
     },
     {
       "passed": true,

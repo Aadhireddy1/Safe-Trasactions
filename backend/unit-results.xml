@@ -1,6 +1,431 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="Unit Tests — API &amp; Security" tests="19" failures="0" errors="0" skipped="0" time="0.99">
+<testsuite name="Unit Tests — API &amp; Security" tests="444" failures="0" errors="0" skipped="0" time="1.46">
   <testcase classname="backend.api.security" name="API end-to-end health, scan, transaction assessment, incident, and dashboard flow" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-001] classifyRiskLevel(-50) returns LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-002] classifyRiskLevel(-1) returns LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-003] classifyRiskLevel(0) returns LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-004] classifyRiskLevel(1) returns LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-005] classifyRiskLevel(5) returns LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-006] classifyRiskLevel(10) returns LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-007] classifyRiskLevel(14) returns LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-008] classifyRiskLevel(15) returns LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-009] classifyRiskLevel(19) returns LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-010] classifyRiskLevel(20) returns LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-011] classifyRiskLevel(24) returns LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-012] classifyRiskLevel(28) returns LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-013] classifyRiskLevel(29) returns LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-014] classifyRiskLevel(30) returns MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-015] classifyRiskLevel(31) returns MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-016] classifyRiskLevel(35) returns MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-017] classifyRiskLevel(40) returns MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-018] classifyRiskLevel(44) returns MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-019] classifyRiskLevel(49) returns MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-020] classifyRiskLevel(50) returns MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-021] classifyRiskLevel(55) returns MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-022] classifyRiskLevel(60) returns MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-023] classifyRiskLevel(63) returns MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-024] classifyRiskLevel(64) returns MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-025] classifyRiskLevel(65) returns HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-026] classifyRiskLevel(66) returns HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-027] classifyRiskLevel(70) returns HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-028] classifyRiskLevel(75) returns HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-029] classifyRiskLevel(80) returns HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-030] classifyRiskLevel(85) returns HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-031] classifyRiskLevel(90) returns HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-032] classifyRiskLevel(95) returns HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-033] classifyRiskLevel(99) returns HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-034] classifyRiskLevel(100) returns HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-035] classifyRiskLevel(120) returns HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[BOUNDARY-036] classifyRiskLevel(250) returns HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-001] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-002] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-003] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-004] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-005] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-006] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-007] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-008] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-009] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-010] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-011] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-012] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-013] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-014] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-015] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-016] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-017] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-018] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-019] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-020] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-021] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SAFE-URI-022] Official domain/URI stays LOW risk (&lt;30)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-001] evaluateQuiz computes 100% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-002] evaluateQuiz computes 75% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-003] evaluateQuiz computes 50% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-004] evaluateQuiz computes 25% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-005] evaluateQuiz computes 0% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-006] evaluateQuiz computes 100% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-007] evaluateQuiz computes 0% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-008] evaluateQuiz computes 25% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-009] evaluateQuiz computes 50% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-010] evaluateQuiz computes 75% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-011] evaluateQuiz computes 0% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-012] evaluateQuiz computes 50% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-013] evaluateQuiz computes 25% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-014] evaluateQuiz computes 25% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-015] evaluateQuiz computes 50% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-016] evaluateQuiz computes 75% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-017] evaluateQuiz computes 75% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-018] evaluateQuiz computes 75% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-019] evaluateQuiz computes 50% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-020] evaluateQuiz computes 100% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-021] evaluateQuiz computes 75% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QUIZ-022] evaluateQuiz computes 100% accurately" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[URL-SHORTENER-01] Flags HTTP shortener bit.ly with lure as HIGH risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[URL-SHORTENER-HTTPS-01] Flags HTTPS shortener bit.ly lure at least MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[URL-SHORTENER-02] Flags HTTP shortener tinyurl.com with lure as HIGH risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[URL-SHORTENER-HTTPS-02] Flags HTTPS shortener tinyurl.com lure at least MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[URL-SHORTENER-03] Flags HTTP shortener t.co with lure as HIGH risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[URL-SHORTENER-HTTPS-03] Flags HTTPS shortener t.co lure at least MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[URL-SHORTENER-04] Flags HTTP shortener goo.gl with lure as HIGH risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[URL-SHORTENER-HTTPS-04] Flags HTTPS shortener goo.gl lure at least MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[URL-SHORTENER-05] Flags HTTP shortener ow.ly with lure as HIGH risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[URL-SHORTENER-HTTPS-05] Flags HTTPS shortener ow.ly lure at least MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[URL-SHORTENER-06] Flags HTTP shortener is.gd with lure as HIGH risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[URL-SHORTENER-HTTPS-06] Flags HTTPS shortener is.gd lure at least MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[URL-SHORTENER-07] Flags HTTP shortener cutt.ly with lure as HIGH risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[URL-SHORTENER-HTTPS-07] Flags HTTPS shortener cutt.ly lure at least MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[URL-SHORTENER-08] Flags HTTP shortener rb.gy with lure as HIGH risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[URL-SHORTENER-HTTPS-08] Flags HTTPS shortener rb.gy lure at least MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[URL-SHORTENER-09] Flags HTTP shortener shorturl.at with lure as HIGH risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[URL-SHORTENER-HTTPS-09] Flags HTTPS shortener shorturl.at lure at least MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-HTTP-01] HTTP link with keyword &quot;kyc&quot; scores &gt;= 37 (MEDIUM/HIGH)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-VPA-01] Raw VPA containing &quot;kyc&quot; flags suspicious keywords" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-HTTP-02] HTTP link with keyword &quot;reward&quot; scores &gt;= 37 (MEDIUM/HIGH)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-VPA-02] Raw VPA containing &quot;reward&quot; flags suspicious keywords" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-HTTP-03] HTTP link with keyword &quot;cashback&quot; scores &gt;= 37 (MEDIUM/HIGH)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-VPA-03] Raw VPA containing &quot;cashback&quot; flags suspicious keywords" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-HTTP-04] HTTP link with keyword &quot;prize&quot; scores &gt;= 37 (MEDIUM/HIGH)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-VPA-04] Raw VPA containing &quot;prize&quot; flags suspicious keywords" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-HTTP-05] HTTP link with keyword &quot;lottery&quot; scores &gt;= 37 (MEDIUM/HIGH)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-VPA-05] Raw VPA containing &quot;lottery&quot; flags suspicious keywords" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-HTTP-06] HTTP link with keyword &quot;winner&quot; scores &gt;= 37 (MEDIUM/HIGH)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-VPA-06] Raw VPA containing &quot;winner&quot; flags suspicious keywords" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-HTTP-07] HTTP link with keyword &quot;refund&quot; scores &gt;= 37 (MEDIUM/HIGH)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-VPA-07] Raw VPA containing &quot;refund&quot; flags suspicious keywords" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-HTTP-08] HTTP link with keyword &quot;claim&quot; scores &gt;= 37 (MEDIUM/HIGH)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-VPA-08] Raw VPA containing &quot;claim&quot; flags suspicious keywords" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-HTTP-09] HTTP link with keyword &quot;verify&quot; scores &gt;= 37 (MEDIUM/HIGH)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-VPA-09] Raw VPA containing &quot;verify&quot; flags suspicious keywords" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-HTTP-10] HTTP link with keyword &quot;suspend&quot; scores &gt;= 37 (MEDIUM/HIGH)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-VPA-10] Raw VPA containing &quot;suspend&quot; flags suspicious keywords" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-HTTP-11] HTTP link with keyword &quot;blocked&quot; scores &gt;= 37 (MEDIUM/HIGH)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-VPA-11] Raw VPA containing &quot;blocked&quot; flags suspicious keywords" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-HTTP-12] HTTP link with keyword &quot;urgent&quot; scores &gt;= 37 (MEDIUM/HIGH)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-VPA-12] Raw VPA containing &quot;urgent&quot; flags suspicious keywords" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-HTTP-13] HTTP link with keyword &quot;otp&quot; scores &gt;= 37 (MEDIUM/HIGH)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-VPA-13] Raw VPA containing &quot;otp&quot; flags suspicious keywords" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-HTTP-14] HTTP link with keyword &quot;pin&quot; scores &gt;= 37 (MEDIUM/HIGH)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-VPA-14] Raw VPA containing &quot;pin&quot; flags suspicious keywords" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-HTTP-15] HTTP link with keyword &quot;support-desk&quot; scores &gt;= 37 (MEDIUM/HIGH)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-VPA-15] Raw VPA containing &quot;support-desk&quot; flags suspicious keywords" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-HTTP-16] HTTP link with keyword &quot;customer-care&quot; scores &gt;= 37 (MEDIUM/HIGH)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCAM-KW-VPA-16] Raw VPA containing &quot;customer-care&quot; flags suspicious keywords" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[RAW-IP-01] Detects raw IPv4 payment link (http://192.168.0.10/pay)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[RAW-IP-02] Detects raw IPv4 payment link (https://10.0.0.5/upi-checkout)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[RAW-IP-03] Detects raw IPv4 payment link (http://172.16.4.22/kyc-update)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[RAW-IP-04] Detects raw IPv4 payment link (https://203.0.113.45/refund)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[RAW-IP-05] Detects raw IPv4 payment link (http://198.51.100.8/reward)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[RAW-IP-06] Detects raw IPv4 payment link (https://127.0.0.1:8080/fakebank)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[RAW-IP-07] Detects raw IPv4 payment link (http://45.33.32.156/verify-upi)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[RAW-IP-08] Detects raw IPv4 payment link (https://185.199.108.1/claim)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[RAW-IP-09] Detects raw IPv4 payment link (http://91.198.174.192/paytm-kyc)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[RAW-IP-10] Detects raw IPv4 payment link (https://8.8.8.8/upi-collect)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[EMBED-CRED-01] Detects embedded URL credentials" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[EMBED-CRED-02] Detects embedded URL credentials" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[EMBED-CRED-03] Detects embedded URL credentials" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[EMBED-CRED-04] Detects embedded URL credentials" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[EMBED-CRED-05] Detects embedded URL credentials" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[EMBED-CRED-06] Detects embedded URL credentials" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[EMBED-CRED-07] Detects embedded URL credentials" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[EMBED-CRED-08] Detects embedded URL credentials" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PUNYCODE-01] Detects punycode homoglyph domain" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PUNYCODE-02] Detects punycode homoglyph domain" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PUNYCODE-03] Detects punycode homoglyph domain" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PUNYCODE-04] Detects punycode homoglyph domain" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PUNYCODE-05] Detects punycode homoglyph domain" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PUNYCODE-06] Detects punycode homoglyph domain" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[DEEP-SUBDOMAIN-01] Flags deep subdomain &amp; payment-brand spoofing" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[DEEP-SUBDOMAIN-02] Flags deep subdomain &amp; payment-brand spoofing" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[DEEP-SUBDOMAIN-03] Flags deep subdomain &amp; payment-brand spoofing" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[DEEP-SUBDOMAIN-04] Flags deep subdomain &amp; payment-brand spoofing" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[DEEP-SUBDOMAIN-05] Flags deep subdomain &amp; payment-brand spoofing" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[DEEP-SUBDOMAIN-06] Flags deep subdomain &amp; payment-brand spoofing" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[DEEP-SUBDOMAIN-07] Flags deep subdomain &amp; payment-brand spoofing" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[DEEP-SUBDOMAIN-08] Flags deep subdomain &amp; payment-brand spoofing" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-01] Recognizes official NPCI PSP handle @oksbi" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-02] Recognizes official NPCI PSP handle @okicici" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-03] Recognizes official NPCI PSP handle @okhdfcbank" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-04] Recognizes official NPCI PSP handle @okaxis" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-05] Recognizes official NPCI PSP handle @ybl" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-06] Recognizes official NPCI PSP handle @ibl" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-07] Recognizes official NPCI PSP handle @axl" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-08] Recognizes official NPCI PSP handle @paytm" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-09] Recognizes official NPCI PSP handle @ptyes" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-10] Recognizes official NPCI PSP handle @ptaxis" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-11] Recognizes official NPCI PSP handle @pthdfc" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-12] Recognizes official NPCI PSP handle @ptsbi" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-13] Recognizes official NPCI PSP handle @apl" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-14] Recognizes official NPCI PSP handle @rapl" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-15] Recognizes official NPCI PSP handle @yapl" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-16] Recognizes official NPCI PSP handle @upi" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-17] Recognizes official NPCI PSP handle @sbi" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-18] Recognizes official NPCI PSP handle @icici" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-19] Recognizes official NPCI PSP handle @hdfcbank" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-20] Recognizes official NPCI PSP handle @axisbank" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-21] Recognizes official NPCI PSP handle @kotak" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-22] Recognizes official NPCI PSP handle @barodampay" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-23] Recognizes official NPCI PSP handle @fbl" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-24] Recognizes official NPCI PSP handle @indus" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-25] Recognizes official NPCI PSP handle @pnb" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-26] Recognizes official NPCI PSP handle @cnrb" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-27] Recognizes official NPCI PSP handle @unionbank" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-28] Recognizes official NPCI PSP handle @ikwik" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-29] Recognizes official NPCI PSP handle @jupiteraxis" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-30] Recognizes official NPCI PSP handle @slice" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-31] Recognizes official NPCI PSP handle @postbank" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-32] Recognizes official NPCI PSP handle @airtel" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PSP-VERIFIED-33] Recognizes official NPCI PSP handle @jio" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-01] Flags spoofed/typosquatted VPA (help@paytmm)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-02] Flags spoofed/typosquatted VPA (care@paytmnn)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-03] Flags spoofed/typosquatted VPA (desk@p4ytm)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-04] Flags spoofed/typosquatted VPA (support@paytm-kyc)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-05] Flags spoofed/typosquatted VPA (claims@paytm-refund)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-06] Flags spoofed/typosquatted VPA (alert@oksb1)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-07] Flags spoofed/typosquatted VPA (help@0ksbi)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-08] Flags spoofed/typosquatted VPA (desk@oksbi-care)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-09] Flags spoofed/typosquatted VPA (bank@ok1cici)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-10] Flags spoofed/typosquatted VPA (care@okic1ci)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-11] Flags spoofed/typosquatted VPA (auth@okicic1)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-12] Flags spoofed/typosquatted VPA (help@okicici-kyc)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-13] Flags spoofed/typosquatted VPA (promo@yb1)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-14] Flags spoofed/typosquatted VPA (claims@ybl-refund)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-15] Flags spoofed/typosquatted VPA (desk@upi-verify)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-16] Flags spoofed/typosquatted VPA (alert@upi-reward)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-17] Flags spoofed/typosquatted VPA (support@upi-kyc)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-18] Flags spoofed/typosquatted VPA (help@upi-support)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-19] Flags spoofed/typosquatted VPA (desk@paytm.help)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TYPOSQUAT-VPA-20] Flags spoofed/typosquatted VPA (care@ybl.care)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-VALID-01] Classifies Indian mobile &quot;9876501234&quot; as eligible LOW risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-VALID-02] Classifies Indian mobile &quot;8877665544&quot; as eligible LOW risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-VALID-03] Classifies Indian mobile &quot;7766554433&quot; as eligible LOW risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-VALID-04] Classifies Indian mobile &quot;6655443322&quot; as eligible LOW risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-VALID-05] Classifies Indian mobile &quot;+91 9848012345&quot; as eligible LOW risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-VALID-06] Classifies Indian mobile &quot;+919848022334&quot; as eligible LOW risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-VALID-07] Classifies Indian mobile &quot;919848033445&quot; as eligible LOW risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-VALID-08] Classifies Indian mobile &quot;09848044556&quot; as eligible LOW risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-VALID-09] Classifies Indian mobile &quot;+91-81234-56789&quot; as eligible LOW risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-VALID-10] Classifies Indian mobile &quot;7012345678&quot; as eligible LOW risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-VALID-11] Classifies Indian mobile &quot;6301234567&quot; as eligible LOW risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-VALID-12] Classifies Indian mobile &quot;9000012345&quot; as eligible LOW risk" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-RISK-01] Flags risky phone &quot;18001234567&quot; with TOLL_FREE_OR_TELEMARKETER" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-RISK-02] Flags risky phone &quot;18602660811&quot; with TOLL_FREE_OR_TELEMARKETER" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-RISK-03] Flags risky phone &quot;1409876543&quot; with TOLL_FREE_OR_TELEMARKETER" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-RISK-04] Flags risky phone &quot;+44 7911123456&quot; with FOREIGN_PHONE_NUMBER" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-RISK-05] Flags risky phone &quot;+1 4155552671&quot; with FOREIGN_PHONE_NUMBER" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-RISK-06] Flags risky phone &quot;+971 501234567&quot; with FOREIGN_PHONE_NUMBER" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-RISK-07] Flags risky phone &quot;+86 13800138000&quot; with FOREIGN_PHONE_NUMBER" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-RISK-08] Flags risky phone &quot;+65 81234567&quot; with FOREIGN_PHONE_NUMBER" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-RISK-09] Flags risky phone &quot;9999999999&quot; with SYNTHETIC_PHONE_NUMBER" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-RISK-10] Flags risky phone &quot;8888888888&quot; with SYNTHETIC_PHONE_NUMBER" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-RISK-11] Flags risky phone &quot;9876543210&quot; with SYNTHETIC_PHONE_NUMBER" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-RISK-12] Flags risky phone &quot;12345678&quot; with INVALID_PHONE_FORMAT" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[PHONE-RISK-13] Flags risky phone &quot;5551234567&quot; with INVALID_PHONE_FORMAT" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QR-PAYLOAD-01] Decoded QR payload classified as LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QR-PAYLOAD-02] Decoded QR payload classified as LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QR-PAYLOAD-03] Decoded QR payload classified as LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QR-PAYLOAD-04] Decoded QR payload classified as MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QR-PAYLOAD-05] Decoded QR payload classified as HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QR-PAYLOAD-06] Decoded QR payload classified as MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QR-PAYLOAD-07] Decoded QR payload classified as HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QR-PAYLOAD-08] Decoded QR payload classified as MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QR-PAYLOAD-09] Decoded QR payload classified as HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QR-PAYLOAD-10] Decoded QR payload classified as HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QR-PAYLOAD-11] Decoded QR payload classified as LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[QR-PAYLOAD-12] Decoded QR payload classified as LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-INVALID-AMT-01] Rejects non-positive/invalid amount (0)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-INVALID-AMT-02] Rejects non-positive/invalid amount (-1)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-INVALID-AMT-03] Rejects non-positive/invalid amount (-5000)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-INVALID-AMT-04] Rejects non-positive/invalid amount (abc)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-INVALID-AMT-05] Rejects non-positive/invalid amount ()" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-INVALID-AMT-06] Rejects non-positive/invalid amount (null)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-INVALID-AMT-07] Rejects non-positive/invalid amount (undefined)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-INVALID-AMT-08] Rejects non-positive/invalid amount (NaN)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-INVALID-AMT-09] Rejects non-positive/invalid amount (Infinity)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-INVALID-AMT-10] Rejects non-positive/invalid amount (-Infinity)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-LOW-01] Safe trusted profile scores LOW &amp; APPROVE" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-LOW-02] Safe trusted profile scores LOW &amp; APPROVE" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-LOW-03] Safe trusted profile scores LOW &amp; APPROVE" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-LOW-04] Safe trusted profile scores LOW &amp; APPROVE" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-LOW-05] Safe trusted profile scores LOW &amp; APPROVE" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-LOW-06] Safe trusted profile scores LOW &amp; APPROVE" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-LOW-07] Safe trusted profile scores LOW &amp; APPROVE" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-LOW-08] Safe trusted profile scores LOW &amp; APPROVE" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-LOW-09] Safe trusted profile scores LOW &amp; APPROVE" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-LOW-10] Safe trusted profile scores LOW &amp; APPROVE" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-LOW-11] Safe trusted profile scores LOW &amp; APPROVE" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-LOW-12] Safe trusted profile scores LOW &amp; APPROVE" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-LOW-13] Safe trusted profile scores LOW &amp; APPROVE" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-LOW-14] Safe trusted profile scores LOW &amp; APPROVE" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-LOW-15] Safe trusted profile scores LOW &amp; APPROVE" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-HIGH-01] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-HIGH-02] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-HIGH-03] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-HIGH-04] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-HIGH-05] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-HIGH-06] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-HIGH-07] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-HIGH-08] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-HIGH-09] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-HIGH-10] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-HIGH-11] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-HIGH-12] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-HIGH-13] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-HIGH-14] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-HIGH-15] Fraud-indicator combination triggers HIGH risk BLOCK_TRANSACTION" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-01] amt=100, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-02] amt=100, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-03] amt=100, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-04] amt=100, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-05] amt=100, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-06] amt=100, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-07] amt=100, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-08] amt=100, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-09] amt=3000, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-10] amt=3000, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-11] amt=3000, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-12] amt=3000, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-13] amt=3000, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-14] amt=3000, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-15] amt=3000, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-16] amt=3000, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-17] amt=8000, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-18] amt=8000, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-19] amt=8000, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-20] amt=8000, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-21] amt=8000, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-22] amt=8000, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-23] amt=8000, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-24] amt=8000, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-25] amt=15000, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-26] amt=15000, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-27] amt=15000, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-28] amt=15000, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-29] amt=15000, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-30] amt=15000, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-31] amt=15000, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-32] amt=15000, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-33] amt=50000, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-34] amt=50000, type=DIRECT_VPA, trust=VERIFIED_MERCHANT, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-35] amt=50000, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-36] amt=50000, type=DIRECT_VPA, trust=NEW_UNKNOWN, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-37] amt=50000, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-38] amt=50000, type=COLLECT_REQUEST, trust=VERIFIED_MERCHANT, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-39] amt=50000, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=false" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[TX-MATRIX-40] amt=50000, type=COLLECT_REQUEST, trust=NEW_UNKNOWN, otp=true" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-001] GET / returns API metadata banner" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-002] GET /api/health confirms ok status and firebase project metadata" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-003] GET /api/project-info returns project descriptor" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-004] GET /api/firebase/status returns JSON connection report" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-005] POST /api/firebase/sync rejects cleanly in local-only mode with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-01] POST /api/scan/upi persists &amp; returns LOW (UPI_VPA)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-02] POST /api/scan/upi persists &amp; returns HIGH (PAYMENT_LINK)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-03] POST /api/scan/upi persists &amp; returns HIGH (UPI_URI)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-04] POST /api/scan/upi persists &amp; returns LOW (PHONE_NUMBER)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-05] POST /api/scan/upi persists &amp; returns MEDIUM (PHONE_NUMBER)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-06] POST /api/scan/upi persists &amp; returns MEDIUM (PHONE_NUMBER)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-07] POST /api/scan/upi persists &amp; returns MEDIUM (PHONE_NUMBER)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-08] POST /api/scan/upi persists &amp; returns HIGH (PAYMENT_LINK)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-09] POST /api/scan/upi persists &amp; returns MEDIUM (PAYMENT_LINK)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-10] POST /api/scan/upi persists &amp; returns LOW (PAYMENT_LINK)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-11] POST /api/scan/upi persists &amp; returns LOW (UPI_URI)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-12] POST /api/scan/upi persists &amp; returns HIGH (UPI_VPA)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-13] POST /api/scan/upi persists &amp; returns HIGH (PAYMENT_LINK)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-14] POST /api/scan/upi persists &amp; returns MEDIUM (TEXT_OR_SMS)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-15] POST /api/scan/upi persists &amp; returns HIGH (TEXT_OR_SMS)" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-ERR-01] POST /api/scan/upi rejects malformed input with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-ERR-02] POST /api/scan/upi rejects malformed input with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-ERR-03] POST /api/scan/upi rejects malformed input with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-ERR-04] POST /api/scan/upi rejects malformed input with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-ERR-05] POST /api/scan/upi rejects malformed input with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-ERR-06] POST /api/scan/upi rejects malformed input with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-ERR-07] POST /api/scan/upi rejects malformed input with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-SCAN-ERR-08] POST /api/scan/upi rejects malformed input with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-JSON-ERR-01] Rejects broken JSON body with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-JSON-ERR-02] Rejects broken JSON body with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-JSON-ERR-03] Rejects broken JSON body with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-JSON-ERR-04] Rejects broken JSON body with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-JSON-ERR-05] Rejects broken JSON body with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-TX-01] POST /api/transactions/assess returns HTTP 201" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-TX-02] POST /api/transactions/assess returns HTTP 201" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-TX-03] POST /api/transactions/assess returns HTTP 201" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-TX-04] POST /api/transactions/assess returns HTTP 201" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-TX-05] POST /api/transactions/assess returns HTTP 201" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-TX-06] POST /api/transactions/assess returns HTTP 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-TX-07] POST /api/transactions/assess returns HTTP 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-TX-08] POST /api/transactions/assess returns HTTP 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-TX-09] POST /api/transactions/assess returns HTTP 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-TX-10] POST /api/transactions/assess returns HTTP 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-INC-01] POST /api/incidents creates threat report with 201" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-INC-ERR-01] POST /api/incidents rejects incomplete payload with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-INC-ERR-02] POST /api/incidents rejects incomplete payload with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-INC-ERR-03] POST /api/incidents rejects incomplete payload with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-INC-ERR-04] POST /api/incidents rejects incomplete payload with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-INC-PATCH-01] PATCH /api/incidents transitions to UNDER_REVIEW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-INC-PATCH-02] PATCH /api/incidents transitions to VERIFIED_THREAT" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-INC-PATCH-03] PATCH /api/incidents transitions to RESOLVED" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-INC-PATCH-04] PATCH /api/incidents transitions to REPORTED" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-INC-PATCH-ERR-01] PATCH /api/incidents rejects invalid status (HACKED) with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-INC-PATCH-ERR-02] PATCH /api/incidents rejects invalid status (DELETED) with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-INC-PATCH-ERR-03] PATCH /api/incidents rejects invalid status () with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-INC-PATCH-ERR-04] PATCH /api/incidents rejects invalid status (null) with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-INC-PATCH-ERR-05] PATCH /api/incidents rejects invalid status (123) with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-HIST-01] GET /api/scan/history returns persisted scans" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-HIST-02] GET /api/transactions/history returns persisted assessments" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-HIST-03] GET /api/incidents returns reported incidents" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-DASH-01] GET /api/dashboard/metrics aggregates scans and transactions" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-01] Boundary sweep score=-5 maps strictly to LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-02] Boundary sweep score=2 maps strictly to LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-03] Boundary sweep score=7 maps strictly to LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-04] Boundary sweep score=11 maps strictly to LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-05] Boundary sweep score=13 maps strictly to LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-06] Boundary sweep score=16 maps strictly to LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-07] Boundary sweep score=17 maps strictly to LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-08] Boundary sweep score=21 maps strictly to LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-09] Boundary sweep score=23 maps strictly to LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-10] Boundary sweep score=26 maps strictly to LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-11] Boundary sweep score=27 maps strictly to LOW" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-12] Boundary sweep score=32 maps strictly to MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-13] Boundary sweep score=33 maps strictly to MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-14] Boundary sweep score=37 maps strictly to MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-15] Boundary sweep score=39 maps strictly to MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-16] Boundary sweep score=41 maps strictly to MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-17] Boundary sweep score=47 maps strictly to MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-18] Boundary sweep score=52 maps strictly to MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-19] Boundary sweep score=58 maps strictly to MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-20] Boundary sweep score=61 maps strictly to MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-21] Boundary sweep score=62 maps strictly to MEDIUM" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-22] Boundary sweep score=67 maps strictly to HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-23] Boundary sweep score=69 maps strictly to HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-24] Boundary sweep score=72 maps strictly to HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[SCORE-SWEEP-25] Boundary sweep score=77 maps strictly to HIGH" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-DASH-02] GET /api/dashboard/report includes generatedAt and recent items" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-AWR-01] GET /api/awareness returns modules, quiz, and checklist" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-AWR-02] POST /api/awareness/quiz scores perfect answers via HTTP" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-AWR-03] POST /api/awareness/checklist rejects missing id with 400" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-AWR-04] POST /api/awareness/checklist returns 404 on unknown item id" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-404-01] Unknown GET API route returns 404 cleanly" time="0.05"></testcase>
+  <testcase classname="backend.api.security" name="[API-CORS-01] CORS headers permit configured cross-origin frontend requests" time="0.05"></testcase>
   <testcase classname="backend.api.security" name="HybridStorageAdapter mirrors writes to Firebase and handles errors gracefully" time="0.05"></testcase>
   <testcase classname="backend.api.security" name="Auth &amp; Cloud Functions enforce request.auth and admin role checks" time="0.05"></testcase>
   <testcase classname="backend.api.security" name="Firestore &amp; Storage rules enforce owner isolation and prevent client role escalation" time="0.05"></testcase>
