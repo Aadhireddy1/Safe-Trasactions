@@ -163,6 +163,9 @@ jobs:
           npm install -g appium@2.19.0
           appium driver install uiautomator2@4.2.9
           mkdir -p "Test Results/Logs" "Test Results/Screenshots"
+          cd ..
+          sed -i 's/\r$//' .github/scripts/run-appium-e2e.sh
+          chmod +x .github/scripts/run-appium-e2e.sh
       - name: Boot Android Emulator & Execute Live Appium E2E Suite
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -172,31 +175,7 @@ jobs:
           emulator-boot-timeout: 420
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: |
-            nohup appium --port 4723 --relaxed-security </dev/null > "appium-tests/Test Results/Logs/appium-server.log" 2>&1 &
-            APPIUM_PID=$!
-            APPIUM_READY=false
-            for i in $(seq 1 30); do
-              if curl -sf http://127.0.0.1:4723/status >/dev/null; then
-                APPIUM_READY=true
-                break
-              fi
-              sleep 2
-            done
-            if [ "$APPIUM_READY" != "true" ]; then
-              echo "Appium server failed to start on port 4723. Logs:"
-              cat "appium-tests/Test Results/Logs/appium-server.log" || true
-              exit 1
-            fi
-            adb devices
-            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
-            cd appium-tests
-            APPIUM_LIVE=true node runners/runAppiumSuite.js
-            TEST_STATUS=$?
-            cat "Test Results/Logs/appium-execution.log" || true
-            adb logcat -d > "Test Results/Logs/device-logcat.log" || true
-            kill -9 $APPIUM_PID || true
-            exit $TEST_STATUS
+          script: bash .github/scripts/run-appium-e2e.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
