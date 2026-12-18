@@ -47,6 +47,10 @@ public class MainActivity extends AppCompatActivity {
         };
 
         bottomNav.setOnItemSelectedListener(item -> {
+            android.view.Menu menu = bottomNav.getMenu();
+            int gid = menu.size() > 0 ? menu.getItem(0).getGroupId() : 0;
+            menu.setGroupCheckable(gid, true, true);
+            item.setChecked(true);
             Fragment selected;
             String key;
             int drawerIdx;
@@ -131,11 +135,23 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void openAwareness() {
+        clearBottomNavHighlight();
         openPage(new AwarenessFragment(), "awareness", 4, true);
     }
 
     public void openSettings() {
+        clearBottomNavHighlight();
         openPage(new SettingsFragment(), "settings", 6, true);
+    }
+
+    private void clearBottomNavHighlight() {
+        if (bottomNav == null) return;
+        android.view.Menu menu = bottomNav.getMenu();
+        int gid = menu.size() > 0 ? menu.getItem(0).getGroupId() : 0;
+        menu.setGroupCheckable(gid, true, false);
+        for (int i = 0; i < menu.size(); i++) {
+            menu.getItem(i).setChecked(false);
+        }
     }
 
     public void refreshLocaleAndTheme(String pageKey) {

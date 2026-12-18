@@ -24,6 +24,7 @@ export const appiumConfig = {
     'appium:uiautomator2ServerLaunchTimeout': 60000,
     'appium:uiautomator2ServerInstallTimeout': 60000,
     'appium:adbExecTimeout': 60000,
+    'appium:ignoreHiddenApiPolicyError': true,
     'appium:autoGrantPermissions': true
   },
   resultsDir: path.join(ROOT, 'Test Results'),

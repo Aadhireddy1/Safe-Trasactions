@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-12-18T07:39:18.967Z",
+  "executedAt": "2026-12-18T07:57:31.151Z",
   "mode": "CONTRACT_AND_STATIC_VERIFICATION",
   "metrics": {
     "total": 510,
@@ -8,7 +8,7 @@
     "failed": 0,
     "skipped": 0,
     "passRate": 100,
-    "durationSec": 0.03,
+    "durationSec": 0.01,
     "moduleBreakdown": [
       {
         "module": "Authentication",

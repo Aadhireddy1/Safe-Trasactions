@@ -25,7 +25,7 @@ jobs:
           ls -la /dev/kvm || true
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - name: Build Debug APK
         run: |
           cd android
@@ -33,9 +33,10 @@ jobs:
           ./gradlew assembleDebug
       - name: Setup Appium & Dependencies
         run: |
-          npm install -g appium
-          appium driver install uiautomator2
+          npm install -g appium@2.19.0
+          appium driver install uiautomator2@4.2.9
           cd appium-tests && npm ci
+          mkdir -p "Test Results/Logs" "Test Results/Screenshots"
       - name: Run Android Emulator + Appium Server + E2E Suite
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -48,13 +49,24 @@ jobs:
           script: |
             nohup appium --port 4723 --relaxed-security </dev/null > "appium-tests/Test Results/Logs/appium-server.log" 2>&1 &
             APPIUM_PID=$!
+            APPIUM_READY=false
             for i in $(seq 1 30); do
-              curl -sf http://127.0.0.1:4723/status && break
+              if curl -sf http://127.0.0.1:4723/status >/dev/null; then
+                APPIUM_READY=true
+                break
+              fi
               sleep 2
             done
+            if [ "$APPIUM_READY" != "true" ]; then
+              echo "Appium server failed to start on port 4723. Logs:"
+              cat "appium-tests/Test Results/Logs/appium-server.log" || true
+              exit 1
+            fi
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
             cd appium-tests
             APPIUM_LIVE=true npm test
             TEST_STATUS=$?
+            cat "Test Results/Logs/appium-execution.log" || true
             adb logcat -d > "Test Results/Logs/device-logcat.log" || true
             kill -9 $APPIUM_PID || true
             exit $TEST_STATUS
