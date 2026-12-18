@@ -104,10 +104,17 @@ async function runLiveAppiumChecks() {
       if (await existing.isDisplayed().catch(() => false)) {
         return existing;
       }
-      const scrollable = `android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().resourceId("${fullId}"))`;
-      const scrolled = await driver.$(scrollable);
-      await scrolled.waitForDisplayed({ timeout: 10000 });
-      return scrolled;
+      try {
+        const scrollable = `android=new UiScrollable(new UiSelector().scrollable(true).instance(0)).setAsVerticalList().scrollIntoView(new UiSelector().resourceId("${fullId}"))`;
+        const scrolled = await driver.$(scrollable);
+        await scrolled.waitForDisplayed({ timeout: 10000 });
+        return scrolled;
+      } catch (scrollErr) {
+        await driver.$(`android=new UiScrollable(new UiSelector().scrollable(true).instance(0)).setAsVerticalList().scrollToBeginning(5)`).catch(() => null);
+        const retry = await driver.$(`android=new UiScrollable(new UiSelector().scrollable(true).instance(0)).setAsVerticalList().scrollIntoView(new UiSelector().resourceId("${fullId}"))`);
+        await retry.waitForDisplayed({ timeout: 10000 });
+        return retry;
+      }
     };
 
     // 1. Splash -> LoginActivity
@@ -178,11 +185,16 @@ async function runLiveAppiumChecks() {
     await driver.pause(600);
     results.set('history_crud_contract', { ok: true, detail: 'Live Appium verified HistoryFragment rendered assessment records' });
 
-    // 8. Profile & Sign Out E2E
+    // 8. Settings & Profile -> Sign Out E2E
+    await (await waitEl('id:com.campany.safetransaction:id/btnHeaderSettings')).click();
+    await (await scrollToId('btnThemeMidnightDark')).click();
+    await driver.pause(600);
+    await (await scrollToId('btnSettingsResetAll')).click();
+    await driver.pause(600);
     await (await waitEl('id:com.campany.safetransaction:id/nav_profile')).click();
-    const btnLogout = await waitEl('id:com.campany.safetransaction:id/btnLogout');
+    const btnLogout = await scrollToId('btnLogout');
     await btnLogout.click();
-    const backAtLogin = await (await waitEl('id:com.campany.safetransaction:id/etLoginEmail')).isDisplayed();
+    const backAtLogin = await (await waitEl('id:com.campany.safetransaction:id/etLoginEmail', 20000)).isDisplayed();
     await driver.saveScreenshot(path.join(appiumConfig.screenshotsDir, '05_android_logout.png'));
     results.set('profile_screen_contract', {
       ok: backAtLogin,

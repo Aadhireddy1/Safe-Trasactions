@@ -2,7 +2,7 @@
   "total": 19,
   "passed": 19,
   "failed": 0,
-  "durationSec": 1.25,
+  "durationSec": 0.99,
   "cases": [
     {
       "passed": true,

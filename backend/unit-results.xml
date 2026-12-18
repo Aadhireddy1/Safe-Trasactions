@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="Unit Tests — API &amp; Security" tests="19" failures="0" errors="0" skipped="0" time="1.25">
+<testsuite name="Unit Tests — API &amp; Security" tests="19" failures="0" errors="0" skipped="0" time="0.99">
   <testcase classname="backend.api.security" name="API end-to-end health, scan, transaction assessment, incident, and dashboard flow" time="0.05"></testcase>
   <testcase classname="backend.api.security" name="HybridStorageAdapter mirrors writes to Firebase and handles errors gracefully" time="0.05"></testcase>
   <testcase classname="backend.api.security" name="Auth &amp; Cloud Functions enforce request.auth and admin role checks" time="0.05"></testcase>

@@ -154,9 +154,12 @@ async function main() {
       await driver.sleep(300);
       const profileText = await dashboard.getBodyText();
 
-      // Verify Settings header pill + theme switching
-      await dashboard.click(By.css("button[title='Settings & Preferences']"));
+      // Verify Settings entry in left sidebar & top-bar pill + theme switching
+      await dashboard.navigateTo('Settings');
       await driver.sleep(300);
+      const settingsSidebarText = await dashboard.getBodyText();
+      await dashboard.click(By.css("button[title='Settings & Preferences']"));
+      await driver.sleep(200);
       const settingsText = await dashboard.getBodyText();
       await dashboard.click(By.xpath("//button[contains(., 'Midnight Dark')]"));
       await driver.sleep(200);
@@ -167,6 +170,7 @@ async function main() {
       const navContentOk =
         awarenessText.includes('Phishing') &&
         profileText.includes('Display Name') &&
+        settingsSidebarText.includes('Appearance & Color Theme') &&
         settingsText.includes('Appearance & Color Theme') &&
         darkApplied;
 

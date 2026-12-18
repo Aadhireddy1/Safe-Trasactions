@@ -1,274 +1,280 @@
 import React, { useState } from 'react';
 import {
-  Palette,
-  Globe,
-  SlidersHorizontal,
-  User,
-  RotateCcw,
-  Trash2,
   CheckCircle2,
-  ShieldAlert
+  Globe,
+  Palette,
+  RotateCcw,
+  SlidersHorizontal,
+  Trash2,
+  UserCog
 } from 'lucide-react';
 import { useSettings } from '../context/SettingsContext';
 import { useAuth } from '../context/AuthContext';
 import { LANGUAGES, THEMES } from '../utils/i18n';
 import { clearLocalAssessmentsSnapshot } from '../services/assessmentService';
 
-const THEME_LIST = Object.values(THEMES);
+function PreferenceSwitchRow({ title, description, checked, onToggle }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      onClick={onToggle}
+      className="w-full text-left rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 flex items-center justify-between gap-4 transition-colors hover:border-sky-300"
+    >
+      <div className="min-w-0">
+        <p className="text-sm font-extrabold text-navy-900">{title}</p>
+        <p className="text-xs text-slate-500 mt-0.5">{description}</p>
+      </div>
+      <span
+        aria-hidden="true"
+        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
+          checked ? 'bg-sky-500' : 'bg-slate-300'
+        }`}
+      >
+        <span
+          className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${
+            checked ? 'translate-x-5' : 'translate-x-0.5'
+          }`}
+        />
+      </span>
+    </button>
+  );
+}
 
 export function SettingsPage({ onNavigate }) {
+  const { user, profile } = useAuth();
   const { prefs, theme, t, setThemeId, setLanguage, updatePrefs, resetPrefs } = useSettings();
-  const { user, profile, isDemoMode } = useAuth();
-  const [notice, setNotice] = useState('');
+  const [statusMsg, setStatusMsg] = useState('');
 
-  const handleClearCache = () => {
+  const activePillStyle = {
+    backgroundColor: theme.isDark ? theme.accent : theme.navy,
+    color: theme.isDark ? '#060B19' : '#FFFFFF',
+    borderColor: theme.isDark ? theme.accent : theme.navy
+  };
+
+  const notify = (msg) => {
+    setStatusMsg(msg);
+  };
+
+  const handleClearOffline = () => {
     clearLocalAssessmentsSnapshot(user?.uid || profile?.uid);
-    setNotice('Offline assessment cache cleared.');
+    notify('Local offline assessment cache cleared.');
   };
 
   const handleResetAll = () => {
     resetPrefs();
-    setNotice('All appearance, language, and alert preferences restored to defaults.');
+    notify('All theme, language, and alert preferences restored to defaults.');
   };
 
+  const thresholdOptions = [
+    { value: 'STANDARD', label: t.thresholdStandard },
+    { value: 'STRICT', label: t.thresholdStrict }
+  ];
+
   return (
-    <div className="space-y-6">
-      {/* Intro Banner */}
-      <div className="cyber-card p-6 bg-navy-900 text-white border-navy-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <p className="text-[11px] font-bold uppercase tracking-widest text-cyber-teal">
+    <div className="max-w-4xl mx-auto space-y-6">
+      {/* Workspace Hero Header matching Android Settings banner */}
+      <div
+        className="rounded-2xl p-6 text-white shadow-sm border border-white/10"
+        style={{ backgroundColor: theme.navy }}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-[11px] font-extrabold tracking-widest uppercase text-teal-400">
             {t.settingsBannerEyebrow}
           </p>
-          <h3 className="text-lg font-extrabold text-white mt-1">{t.settingsBannerTitle}</h3>
-          <p className="text-xs text-slate-300 mt-1 max-w-2xl">{t.settingsBannerSub}</p>
-        </div>
-        <div className="shrink-0 flex flex-wrap gap-2">
-          <span className="px-3 py-1.5 rounded-full text-xs font-bold bg-navy-800 border border-navy-700 text-cyber-blue">
-            {theme.name} • {prefs.language.toUpperCase()}
+          <span className="inline-flex items-center rounded-full border border-sky-400/40 bg-slate-900/45 px-3 py-1 text-[11px] font-extrabold tracking-wide text-sky-300">
+            {theme.name.toUpperCase()} • {prefs.language.toUpperCase()}
           </span>
         </div>
+        <h2 className="mt-2.5 text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+          {t.settingsBannerTitle}
+        </h2>
+        <p className="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
+          {t.settingsBannerSub}
+        </p>
       </div>
 
-      {notice && (
-        <div className="flex items-center gap-2 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700">
-          <CheckCircle2 className="w-4 h-4 shrink-0" />
-          <span>{notice}</span>
+      {statusMsg && (
+        <div className="flex items-center gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs sm:text-sm font-bold text-emerald-800">
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+          <span>{statusMsg}</span>
         </div>
       )}
 
-      <div className="grid lg:grid-cols-2 gap-6 items-start">
-        {/* Left Column: Themes + Languages */}
-        <div className="space-y-6">
-          <div className="cyber-card p-6 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-sky-50 text-cyber-blue flex items-center justify-center">
-                <Palette className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-extrabold text-navy-900">{t.settingsThemeTitle}</h4>
-                <p className="text-xs text-slate-500">{t.settingsThemeSub}</p>
-              </div>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-3">
-              {THEME_LIST.map((item) => {
-                const active = prefs.themeId === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setThemeId(item.id);
-                      setNotice(`Theme switched to ${item.name}.`);
-                    }}
-                    className={`p-3.5 rounded-xl text-left border-2 transition-all ${
-                      active ? 'border-cyber-blue ring-2 ring-sky-500/20' : 'border-slate-200 hover:border-slate-300'
-                    }`}
-                    style={{ backgroundColor: item.bg, color: item.isDark ? '#F8FAFC' : '#0F172A' }}
-                  >
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-3.5 h-3.5 rounded-full" style={{ backgroundColor: item.navy }} />
-                        <span className="w-3.5 h-3.5 rounded-full" style={{ backgroundColor: item.accent }} />
-                        <span
-                          className="w-3.5 h-3.5 rounded-full border border-slate-400/40"
-                          style={{ backgroundColor: item.card }}
-                        />
-                      </div>
-                      {active && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyber-blue text-white">
-                          ACTIVE
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-xs font-extrabold">{item.name}</p>
-                    <p className="text-[11px] opacity-80 mt-0.5 leading-snug">{item.description}</p>
-                  </button>
-                );
-              })}
-            </div>
+      {/* Appearance & Color Theme */}
+      <section className="cyber-card rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+        <div className="flex items-start gap-3">
+          <div className="w-9 h-9 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center shrink-0">
+            <Palette className="w-4 h-4 text-cyber-blue" />
           </div>
-
-          <div className="cyber-card p-6 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-teal-50 text-cyber-teal flex items-center justify-center">
-                <Globe className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-extrabold text-navy-900">{t.settingsLangTitle}</h4>
-                <p className="text-xs text-slate-500">{t.settingsLangSub}</p>
-              </div>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-3">
-              {LANGUAGES.map((lang) => {
-                const active = prefs.language === lang.code;
-                return (
-                  <button
-                    key={lang.code}
-                    type="button"
-                    onClick={() => {
-                      setLanguage(lang.code);
-                      setNotice(`Language updated to ${lang.name} (${lang.nativeName}).`);
-                    }}
-                    className={`p-3.5 rounded-xl text-left border-2 transition-all ${
-                      active
-                        ? 'border-cyber-blue bg-sky-50/70'
-                        : 'border-slate-200 bg-slate-50 hover:border-slate-300'
-                    }`}
-                  >
-                    <p className="text-sm font-extrabold text-navy-900">{lang.nativeName}</p>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
-                      {lang.name} • {lang.regionNote}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
+          <div>
+            <h3 className="text-base font-extrabold text-navy-900">{t.settingsThemeTitle}</h3>
+            <p className="text-xs text-slate-500 mt-0.5">{t.settingsThemeSub}</p>
           </div>
         </div>
 
-        {/* Right Column: Security & Alert Preferences + Data/Account */}
-        <div className="space-y-6">
-          <div className="cyber-card p-6 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-sky-50 text-cyber-blue flex items-center justify-center">
-                <SlidersHorizontal className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-sm font-extrabold text-navy-900">{t.settingsSecurityTitle}</h4>
-                <p className="text-xs text-slate-500">{t.settingsSecuritySub}</p>
-              </div>
-            </div>
-
-            {[
-              {
-                key: 'compactMode',
-                label: t.compactLabel,
-                sub: t.compactSub,
-                checked: prefs.compactMode
-              },
-              {
-                key: 'autoSyncFirebase',
-                label: t.autoSyncLabel,
-                sub: t.autoSyncSub,
-                checked: prefs.autoSyncFirebase
-              },
-              {
-                key: 'highlightStrictAlerts',
-                label: t.strictAlertsLabel,
-                sub: t.strictAlertsSub,
-                checked: prefs.highlightStrictAlerts
-              }
-            ].map((toggle) => (
-              <label
-                key={toggle.key}
-                className="flex items-center justify-between gap-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer"
+        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {Object.values(THEMES).map((th) => {
+            const active = prefs.themeId === th.id;
+            return (
+              <button
+                key={th.id}
+                type="button"
+                onClick={() => {
+                  setThemeId(th.id);
+                  notify(`Theme changed to ${th.name}.`);
+                }}
+                style={active ? activePillStyle : undefined}
+                className={`flex items-center justify-center gap-2.5 rounded-full border px-5 py-3 text-xs sm:text-sm font-extrabold tracking-wide transition-all ${
+                  active
+                    ? 'shadow-sm'
+                    : 'bg-white border-slate-200 text-navy-900 hover:border-sky-400'
+                }`}
               >
-                <div>
-                  <p className="text-xs font-extrabold text-navy-900">{toggle.label}</p>
-                  <p className="text-[11px] text-slate-500 mt-0.5">{toggle.sub}</p>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={toggle.checked}
-                  onChange={(e) => updatePrefs({ [toggle.key]: e.target.checked })}
-                  className="w-4 h-4 accent-navy-900 shrink-0"
+                <span
+                  aria-hidden="true"
+                  className="w-3 h-3 rounded-full border border-white/50 shrink-0"
+                  style={{ backgroundColor: th.accent }}
                 />
-              </label>
-            ))}
-
-            <div className="pt-2 space-y-2">
-              <div className="flex items-center gap-1.5">
-                <ShieldAlert className="w-4 h-4 text-cyber-blue" />
-                <p className="text-xs font-extrabold text-navy-900">{t.thresholdLabel}</p>
-              </div>
-              <div className="grid sm:grid-cols-2 gap-2.5">
-                {[
-                  { id: 'STANDARD', label: t.thresholdStandard },
-                  { id: 'STRICT', label: t.thresholdStrict }
-                ].map((opt) => {
-                  const active = prefs.riskThreshold === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => updatePrefs({ riskThreshold: opt.id })}
-                      className={`p-3 rounded-xl text-xs font-bold border-2 transition-all text-left ${
-                        active
-                          ? 'bg-navy-900 text-white border-navy-900'
-                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="pt-3 border-t border-slate-100 flex flex-wrap gap-2.5">
-              {onNavigate && (
-                <button
-                  type="button"
-                  onClick={() => onNavigate('profile')}
-                  className="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold flex items-center gap-1.5"
-                >
-                  <User className="w-3.5 h-3.5" />
-                  <span>{t.btnOpenProfile}</span>
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={handleClearCache}
-                className="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-1.5"
-              >
-                <Trash2 className="w-3.5 h-3.5" />
-                <span>{t.btnClearLocal}</span>
+                <span>{th.name}</span>
               </button>
-              <button
-                type="button"
-                onClick={handleResetAll}
-                className="px-3.5 py-2 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold flex items-center gap-1.5"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>{t.btnResetPrefs}</span>
-              </button>
-            </div>
+            );
+          })}
+        </div>
+        <p className="mt-3 text-xs text-slate-500">{theme.description}</p>
+      </section>
+
+      {/* Language Preference */}
+      <section className="cyber-card rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+        <div className="flex items-start gap-3">
+          <div className="w-9 h-9 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center shrink-0">
+            <Globe className="w-4 h-4 text-cyber-blue" />
           </div>
-
-          <div className="cyber-card p-5 text-xs text-slate-500 space-y-1">
-            <p className="font-bold text-navy-900">Shared Cloud Sync Status</p>
-            <p>
-              Mode:{' '}
-              <span className="font-semibold text-navy-900">
-                {isDemoMode ? 'Offline Evaluation Mode' : `Firebase Auth (${profile?.email || 'Connected'})`}
-              </span>
-            </p>
-            <p>Firebase Project: safe-trasactions (Web + Native Java Android)</p>
+          <div>
+            <h3 className="text-base font-extrabold text-navy-900">{t.settingsLangTitle}</h3>
+            <p className="text-xs text-slate-500 mt-0.5">{t.settingsLangSub}</p>
           </div>
         </div>
-      </div>
+
+        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {LANGUAGES.map((lang) => {
+            const active = prefs.language === lang.code;
+            return (
+              <button
+                key={lang.code}
+                type="button"
+                onClick={() => {
+                  setLanguage(lang.code);
+                  notify(`Language switched to ${lang.name}.`);
+                }}
+                style={active ? activePillStyle : undefined}
+                className={`flex items-center justify-center gap-2 rounded-full border px-5 py-3 text-xs sm:text-sm font-extrabold transition-all ${
+                  active
+                    ? 'shadow-sm'
+                    : 'bg-white border-slate-200 text-navy-900 hover:border-sky-400'
+                }`}
+              >
+                <span>
+                  {lang.nativeName} ({lang.code === 'en' ? 'Default' : lang.name})
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Security & Alert Preferences */}
+      <section className="cyber-card rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+        <div className="flex items-start gap-3">
+          <div className="w-9 h-9 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center shrink-0">
+            <SlidersHorizontal className="w-4 h-4 text-cyber-blue" />
+          </div>
+          <div>
+            <h3 className="text-base font-extrabold text-navy-900">{t.settingsSecurityTitle}</h3>
+            <p className="text-xs text-slate-500 mt-0.5">{t.settingsSecuritySub}</p>
+          </div>
+        </div>
+
+        <div className="mt-5 space-y-3">
+          <PreferenceSwitchRow
+            title={t.compactLabel}
+            description={t.compactSub}
+            checked={Boolean(prefs.compactMode)}
+            onToggle={() => updatePrefs({ compactMode: !prefs.compactMode })}
+          />
+          <PreferenceSwitchRow
+            title={t.autoSyncLabel}
+            description={t.autoSyncSub}
+            checked={Boolean(prefs.autoSyncFirebase)}
+            onToggle={() => updatePrefs({ autoSyncFirebase: !prefs.autoSyncFirebase })}
+          />
+          <PreferenceSwitchRow
+            title={t.strictAlertsLabel}
+            description={t.strictAlertsSub}
+            checked={Boolean(prefs.highlightStrictAlerts)}
+            onToggle={() => updatePrefs({ highlightStrictAlerts: !prefs.highlightStrictAlerts })}
+          />
+        </div>
+
+        <div className="mt-6">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-navy-900">
+            {t.thresholdLabel}
+          </p>
+          <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {thresholdOptions.map((opt) => {
+              const active = prefs.riskThreshold === opt.value;
+              return (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => updatePrefs({ riskThreshold: opt.value })}
+                  style={active ? activePillStyle : undefined}
+                  className={`rounded-full border px-5 py-3 text-xs sm:text-sm font-extrabold transition-all ${
+                    active
+                      ? 'shadow-sm'
+                      : 'bg-white border-slate-200 text-navy-900 hover:border-sky-400'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="my-6 border-t border-slate-200" />
+
+        <div className="space-y-3">
+          {onNavigate && (
+            <button
+              type="button"
+              onClick={() => onNavigate('profile')}
+              style={activePillStyle}
+              className="w-full rounded-2xl px-5 py-3.5 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-sm transition-opacity hover:opacity-95"
+            >
+              <UserCog className="w-4 h-4" />
+              <span>{t.btnOpenProfile}</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={handleClearOffline}
+            className="w-full rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 px-5 py-3.5 text-xs sm:text-sm font-extrabold text-slate-700 flex items-center justify-center gap-2 transition-colors"
+          >
+            <Trash2 className="w-4 h-4" />
+            <span>{t.btnClearLocal}</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleResetAll}
+            className="w-full rounded-2xl border border-rose-200 bg-rose-50 hover:bg-rose-100 px-5 py-3.5 text-xs sm:text-sm font-extrabold text-rose-700 flex items-center justify-center gap-2 transition-colors"
+          >
+            <RotateCcw className="w-4 h-4" />
+            <span>{t.btnResetPrefs}</span>
+          </button>
+        </div>
+      </section>
     </div>
   );
 }
