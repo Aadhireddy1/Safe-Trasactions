@@ -32,7 +32,16 @@ public class ProfileFragment extends Fragment {
         Button btnSaveName = view.findViewById(R.id.btnSaveDisplayName);
         TextView tvStatus = view.findViewById(R.id.tvProfileStatus);
         Button btnReset = view.findViewById(R.id.btnProfileResetPassword);
+        Button btnOpenSettings = view.findViewById(R.id.btnOpenSettingsFromProfile);
         Button btnLogout = view.findViewById(R.id.btnLogout);
+
+        if (btnOpenSettings != null) {
+            btnOpenSettings.setOnClickListener(v -> {
+                if (getActivity() instanceof MainActivity) {
+                    ((MainActivity) getActivity()).openSettings();
+                }
+            });
+        }
 
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user != null) {
@@ -117,6 +126,7 @@ public class ProfileFragment extends Fragment {
             startActivity(intent);
         });
 
+        ThemeHelper.applyToFragmentRoot(view, requireContext());
         return view;
     }
 }

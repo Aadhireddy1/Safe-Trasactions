@@ -1,5 +1,7 @@
 package com.campany.safetransaction;
 
+import android.content.Context;
+
 import com.google.firebase.Timestamp;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -33,19 +35,61 @@ public class FirebaseRepository {
         return offlineDisplayName;
     }
 
+    public static void clearOfflineHistory() {
+        OFFLINE_HISTORY.clear();
+    }
+
     public void ensureUserProfile(FirebaseUser user, String displayName) {
+        ensureUserProfile(user, displayName, null);
+    }
+
+    public void ensureUserProfile(FirebaseUser user, String displayName, Runnable onComplete) {
+        if (user == null) {
+            if (onComplete != null) onComplete.run();
+            return;
+        }
+        db.collection("users").document(user.getUid()).get()
+                .addOnSuccessListener(snap -> {
+                    if (!snap.exists()) {
+                        Map<String, Object> profile = new HashMap<>();
+                        profile.put("uid", user.getUid());
+                        profile.put("email", user.getEmail() != null ? user.getEmail() : "");
+                        profile.put("displayName", displayName != null && !displayName.isEmpty() ? displayName : "UPI Shield User");
+                        profile.put("role", "user");
+                        profile.put("createdAt", FieldValue.serverTimestamp());
+                        db.collection("users").document(user.getUid()).set(profile)
+                                .addOnCompleteListener(t -> {
+                                    if (onComplete != null) onComplete.run();
+                                });
+                    } else if (onComplete != null) {
+                        onComplete.run();
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    if (onComplete != null) onComplete.run();
+                });
+    }
+
+    public void syncPreferences(Context ctx) {
+        if (ctx == null) return;
+        FirebaseUser user = auth.getCurrentUser();
         if (user == null) return;
-        db.collection("users").document(user.getUid()).get().addOnSuccessListener(snap -> {
-            if (!snap.exists()) {
-                Map<String, Object> profile = new HashMap<>();
-                profile.put("uid", user.getUid());
-                profile.put("email", user.getEmail() != null ? user.getEmail() : "");
-                profile.put("displayName", displayName != null && !displayName.isEmpty() ? displayName : "UPI Shield User");
-                profile.put("role", "user");
-                profile.put("createdAt", FieldValue.serverTimestamp());
-                db.collection("users").document(user.getUid()).set(profile);
-            }
-        });
+        db.collection("users").document(user.getUid())
+                .update("preferences", AppPreferences.toMap(ctx));
+    }
+
+    @SuppressWarnings("unchecked")
+    public void pullPreferences(Context ctx, Runnable onApplied) {
+        if (ctx == null) return;
+        FirebaseUser user = auth.getCurrentUser();
+        if (user == null) return;
+        db.collection("users").document(user.getUid()).get()
+                .addOnSuccessListener(snap -> {
+                    if (snap.exists() && snap.get("preferences") instanceof Map) {
+                        AppPreferences.applyRemoteMap(ctx, (Map<String, Object>) snap.get("preferences"));
+                        if (onApplied != null) onApplied.run();
+                    }
+                });
     }
 
     public void updateDisplayName(String newName, Callback<String> cb) {
@@ -73,8 +117,12 @@ public class FirebaseRepository {
     }
 
     public void analyzeUrl(String rawUrl, Callback<RiskEngine.AssessmentResult> cb) {
+        analyzeUrl(rawUrl, true, cb);
+    }
+
+    public void analyzeUrl(String rawUrl, boolean autoSync, Callback<RiskEngine.AssessmentResult> cb) {
         FirebaseUser user = auth.getCurrentUser();
-        if (user == null) {
+        if (user == null || !autoSync) {
             RiskEngine.AssessmentResult local = RiskEngine.assessUrl(rawUrl);
             OFFLINE_HISTORY.add(0, new AssessmentItem("offline_" + System.currentTimeMillis(), "URL", rawUrl, local.score, local.level, local.reasons, System.currentTimeMillis()));
             cb.onSuccess(local);
@@ -109,7 +157,7 @@ public class FirebaseRepository {
             boolean suspiciousRequest,
             Callback<RiskEngine.AssessmentResult> cb
     ) {
-        analyzeTransaction(amount, "", isNewPayee, unknownContact, urgentRequest, suspiciousRequest, cb);
+        analyzeTransaction(amount, "", isNewPayee, unknownContact, urgentRequest, suspiciousRequest, true, cb);
     }
 
     public void analyzeTransaction(
@@ -121,13 +169,26 @@ public class FirebaseRepository {
             boolean suspiciousRequest,
             Callback<RiskEngine.AssessmentResult> cb
     ) {
+        analyzeTransaction(amount, payeeVpa, isNewPayee, unknownContact, urgentRequest, suspiciousRequest, true, cb);
+    }
+
+    public void analyzeTransaction(
+            double amount,
+            String payeeVpa,
+            boolean isNewPayee,
+            boolean unknownContact,
+            boolean urgentRequest,
+            boolean suspiciousRequest,
+            boolean autoSync,
+            Callback<RiskEngine.AssessmentResult> cb
+    ) {
         String cleanVpa = payeeVpa == null ? "" : payeeVpa.trim();
         String summary = cleanVpa.isEmpty()
                 ? "Demo amount: Rs " + Math.round(amount)
                 : "Rs " + Math.round(amount) + " -> " + cleanVpa;
 
         FirebaseUser user = auth.getCurrentUser();
-        if (user == null) {
+        if (user == null || !autoSync) {
             RiskEngine.AssessmentResult local = RiskEngine.assessTransaction(
                     amount, cleanVpa, isNewPayee, unknownContact, urgentRequest, suspiciousRequest
             );

@@ -199,6 +199,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_card_rounded"
+                    android:tag="card"
                     android:elevation="2dp"
                     android:orientation="vertical"
                     android:padding="18dp">
@@ -419,6 +420,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:background="@drawable/bg_card_rounded"
+                    android:tag="card"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:padding="14dp">
@@ -467,6 +469,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:background="@drawable/bg_card_rounded"
+                    android:tag="card"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:padding="14dp">
@@ -515,6 +518,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:background="@drawable/bg_card_rounded"
+                    android:tag="card"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:padding="14dp">
@@ -565,6 +569,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:background="@drawable/bg_navy_hero"
+                    android:tag="navy_hero"
                     android:orientation="vertical"
                     android:padding="18dp">
 

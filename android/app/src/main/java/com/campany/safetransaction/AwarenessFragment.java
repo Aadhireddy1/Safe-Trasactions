@@ -62,6 +62,7 @@ public class AwarenessFragment extends Fragment {
             });
         }
 
+        ThemeHelper.applyToFragmentRoot(view, requireContext());
         return view;
     }
 

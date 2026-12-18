@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { User, Mail, KeyRound, LogOut, CheckCircle2 } from 'lucide-react';
+import { User, Mail, KeyRound, LogOut, CheckCircle2, SlidersHorizontal } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-export function ProfilePage() {
+export function ProfilePage({ onNavigate }) {
   const { user, profile, isDemoMode, updateUserDisplayName, resetPassword, logout } = useAuth();
   const [nameInput, setNameInput] = useState(profile?.displayName || '');
   const [status, setStatus] = useState('');
@@ -86,6 +86,16 @@ export function ProfilePage() {
         )}
 
         <div className="flex flex-wrap gap-3 pt-3 border-t border-slate-100">
+          {onNavigate && (
+            <button
+              type="button"
+              onClick={() => onNavigate('settings')}
+              className="px-4 py-2.5 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-xs font-bold text-sky-800 flex items-center gap-2"
+            >
+              <SlidersHorizontal className="w-4 h-4" />
+              <span>Theme, Language &amp; Security Settings</span>
+            </button>
+          )}
           {!isDemoMode && profile?.email && (
             <button
               type="button"

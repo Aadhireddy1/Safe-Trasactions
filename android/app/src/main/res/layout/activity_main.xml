@@ -102,6 +102,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/card_white"
+        android:tag="surface_header"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingLeft="14dp"
@@ -159,6 +160,7 @@
                 app:tint="@color/cyber_blue" />
 
             <TextView
+                android:id="@+id/tvHeaderSettingsLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="5dp"
@@ -191,6 +193,7 @@
                 app:tint="@color/risk_high_text" />
 
             <TextView
+                android:id="@+id/tvHeaderSignOutLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="5dp"
@@ -282,6 +285,17 @@
             android:textColor="#CBD5E1"
             android:textSize="13sp"
             android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/drawerNavSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:padding="10dp"
+            android:text="Settings (Themes &amp; Language)"
+            android:textColor="#CBD5E1"
+            android:textSize="13sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <FrameLayout
@@ -300,6 +314,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/card_white"
+        android:tag="surface_header"
         app:elevation="6dp"
         app:itemIconTint="@color/bottom_nav_tint"
         app:itemTextColor="@color/bottom_nav_tint"

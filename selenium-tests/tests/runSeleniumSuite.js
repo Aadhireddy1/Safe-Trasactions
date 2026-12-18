@@ -153,7 +153,22 @@ async function main() {
       await dashboard.navigateTo('User Profile');
       await driver.sleep(300);
       const profileText = await dashboard.getBodyText();
-      const navContentOk = awarenessText.includes('Phishing') && profileText.includes('Display Name');
+
+      // Verify Settings header pill + theme switching
+      await dashboard.click(By.css("button[title='Settings & Preferences']"));
+      await driver.sleep(300);
+      const settingsText = await dashboard.getBodyText();
+      await dashboard.click(By.xpath("//button[contains(., 'Midnight Dark')]"));
+      await driver.sleep(200);
+      const darkApplied = await driver.executeScript("return document.documentElement.dataset.theme === 'midnight_dark';");
+      await dashboard.click(By.xpath("//button[contains(., 'Reset All Preferences')]"));
+      await driver.sleep(200);
+
+      const navContentOk =
+        awarenessText.includes('Phishing') &&
+        profileText.includes('Display Name') &&
+        settingsText.includes('Appearance & Color Theme') &&
+        darkApplied;
 
       // 6. Responsive Viewport Check
       await driver.manage().window().setRect({ width: 390, height: 844 });

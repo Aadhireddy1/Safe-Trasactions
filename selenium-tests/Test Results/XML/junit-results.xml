@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="Selenium Website E2E Tests" tests="460" failures="0" skipped="0" time="394.56">
+<testsuite name="Selenium Website E2E Tests" tests="460" failures="0" skipped="0" time="10.01">
   <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_001 - Render Login, Register &amp; Reset Password tabs (#1)" time="0.012" />
   <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_002 - Validate empty email submission prevention (#2)" time="0.012" />
   <testcase classname="SeleniumE2E.Authentication" name="TC_WEB_AUTH_003 - Validate short password rejection (&lt;6 chars) (#3)" time="0.012" />

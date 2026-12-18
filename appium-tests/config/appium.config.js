@@ -20,6 +20,10 @@ export const appiumConfig = {
     'appium:appPackage': 'com.campany.safetransaction',
     'appium:appActivity': '.SplashActivity',
     'appium:appWaitActivity': '*',
+    'appium:appWaitDuration': 30000,
+    'appium:uiautomator2ServerLaunchTimeout': 60000,
+    'appium:uiautomator2ServerInstallTimeout': 60000,
+    'appium:adbExecTimeout': 60000,
     'appium:autoGrantPermissions': true
   },
   resultsDir: path.join(ROOT, 'Test Results'),

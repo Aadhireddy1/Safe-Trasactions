@@ -94,6 +94,7 @@ public class HistoryFragment extends Fragment {
         }
 
         loadHistory();
+        ThemeHelper.applyToFragmentRoot(view, requireContext());
         return view;
     }
 

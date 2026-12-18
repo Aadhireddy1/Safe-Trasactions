@@ -63,6 +63,19 @@ export function readLocalAssessmentsSnapshot(uid) {
   return readLocalHistory(uid || 'demo-local-user');
 }
 
+export function clearLocalAssessmentsSnapshot(uid) {
+  try {
+    if (!uid) {
+      localStorage.removeItem(LOCAL_HISTORY_KEY);
+      return;
+    }
+    const remaining = readLocalHistory(null).filter((item) => item.uid !== uid);
+    localStorage.setItem(LOCAL_HISTORY_KEY, JSON.stringify(remaining));
+  } catch {
+    // ignore storage errors
+  }
+}
+
 function readLocalHistory(uid) {
   try {
     const raw = localStorage.getItem(LOCAL_HISTORY_KEY);
@@ -102,9 +115,9 @@ export async function uploadEvidenceToStorage(file, uid) {
   return { fileName: file.name, storagePath, downloadUrl };
 }
 
-export async function runUrlSecurityScan({ input, uid, isDemoMode, evidenceFile }) {
+export async function runUrlSecurityScan({ input, uid, isDemoMode, evidenceFile, autoSyncFirebase = true }) {
   let evidenceMeta = null;
-  if (evidenceFile && auth.currentUser && !isDemoMode && !isCloudCoolingDown()) {
+  if (autoSyncFirebase && evidenceFile && auth.currentUser && !isDemoMode && !isCloudCoolingDown()) {
     try {
       evidenceMeta = await withTimeout(
         uploadEvidenceToStorage(evidenceFile, auth.currentUser.uid),
@@ -129,13 +142,13 @@ export async function runUrlSecurityScan({ input, uid, isDemoMode, evidenceFile 
     recommendation: evaluated.recommendation,
     parsed: evaluated.parsed,
     evidenceMeta,
-    source: auth.currentUser && !isDemoMode ? 'firestore_syncing' : 'rule_engine',
+    source: autoSyncFirebase && auth.currentUser && !isDemoMode ? 'firestore_syncing' : 'rule_engine',
     createdAt: new Date().toISOString()
   };
 
   saveLocalAssessment(record);
 
-  if (auth.currentUser && !isDemoMode) {
+  if (autoSyncFirebase && auth.currentUser && !isDemoMode) {
     const currentUid = auth.currentUser.uid;
     const payload = /^https?:\/\//i.test(input.trim()) ? { url: input.trim() } : { input: input.trim() };
     const fnName = /^https?:\/\//i.test(input.trim()) ? 'analyzeUrl' : 'analyzeUpiArtifact';
@@ -161,7 +174,7 @@ export async function runUrlSecurityScan({ input, uid, isDemoMode, evidenceFile 
   return record;
 }
 
-export async function runTransactionRiskAssessment({ payload, uid, isDemoMode }) {
+export async function runTransactionRiskAssessment({ payload, uid, isDemoMode, autoSyncFirebase = true }) {
   const evaluated = analyzeTransactionRuleEngine(payload);
   const record = {
     id: `tx_${Date.now()}`,
@@ -175,13 +188,13 @@ export async function runTransactionRiskAssessment({ payload, uid, isDemoMode })
     recommendedActions: evaluated.recommendedActions,
     recommendation: evaluated.recommendation,
     payload,
-    source: auth.currentUser && !isDemoMode ? 'firestore_syncing' : 'rule_engine',
+    source: autoSyncFirebase && auth.currentUser && !isDemoMode ? 'firestore_syncing' : 'rule_engine',
     createdAt: new Date().toISOString()
   };
 
   saveLocalAssessment(record);
 
-  if (auth.currentUser && !isDemoMode) {
+  if (autoSyncFirebase && auth.currentUser && !isDemoMode) {
     const currentUid = auth.currentUser.uid;
     void withTimeout(httpsCallable(functions, 'analyzeTransaction')(payload), 1500, 'Cloud Function timed out')
       .catch(() =>

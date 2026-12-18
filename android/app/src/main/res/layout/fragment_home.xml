@@ -99,6 +99,7 @@
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_card_rounded"
+                android:tag="card"
                 android:orientation="vertical"
                 android:padding="14dp">
 
@@ -157,6 +158,7 @@
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_card_rounded"
+                android:tag="card"
                 android:orientation="vertical"
                 android:padding="14dp">
 
@@ -224,6 +226,7 @@
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_card_rounded"
+                android:tag="card"
                 android:orientation="vertical"
                 android:padding="14dp">
 
@@ -282,6 +285,7 @@
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_card_rounded"
+                android:tag="card"
                 android:orientation="vertical"
                 android:padding="14dp">
 
@@ -341,6 +345,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:background="@drawable/bg_card_rounded"
+                android:tag="card"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -466,6 +471,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:background="@drawable/bg_card_rounded"
+                android:tag="card"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -532,6 +538,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:background="@drawable/bg_card_rounded"
+                android:tag="card"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -598,6 +605,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:background="@drawable/bg_navy_hero"
+            android:tag="navy_hero"
             android:orientation="vertical"
             android:padding="16dp">
 

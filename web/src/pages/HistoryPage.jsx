@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { History, Download, Search, RefreshCw } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useSettings } from '../context/SettingsContext';
 import { fetchUserAssessments, readLocalAssessmentsSnapshot } from '../services/assessmentService';
 import { RiskBadge } from '../components/RiskBadge';
 
 export function HistoryPage() {
   const { user, profile, isDemoMode } = useAuth();
+  const { t } = useSettings();
   const [items, setItems] = useState(() => readLocalAssessmentsSnapshot(user?.uid || profile?.uid));
   const [loading, setLoading] = useState(false);
   const [typeFilter, setTypeFilter] = useState('ALL');
@@ -72,7 +74,7 @@ export function HistoryPage() {
               <History className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-navy-900">Personal Assessment History</h3>
+              <h3 className="text-base font-extrabold text-navy-900">{t.navHistory}</h3>
               <p className="text-xs text-slate-500">
                 Private records associated with your authenticated UID ({filtered.length} shown).
               </p>

@@ -53,15 +53,16 @@ public class HomeFragment extends Fragment {
         tvRecentEmpty = view.findViewById(R.id.tvRecentEmpty);
 
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        String welcomeWord = LocaleStrings.getTitle(requireContext(), "welcome");
         if (user != null) {
             String displayName = user.getDisplayName();
             if (displayName != null && !displayName.isEmpty()) {
-                tvWelcome.setText("Welcome, " + displayName);
+                tvWelcome.setText(welcomeWord + ", " + displayName);
             } else if (user.getEmail() != null) {
-                tvWelcome.setText("Welcome, " + user.getEmail());
+                tvWelcome.setText(welcomeWord + ", " + user.getEmail());
             }
         } else {
-            tvWelcome.setText("Welcome, " + FirebaseRepository.getOfflineDisplayName());
+            tvWelcome.setText(welcomeWord + ", " + FirebaseRepository.getOfflineDisplayName());
         }
 
         loadDashboardData();
@@ -113,6 +114,7 @@ public class HomeFragment extends Fragment {
             });
         }
 
+        ThemeHelper.applyToFragmentRoot(view, requireContext());
         return view;
     }
 

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Activity, ShieldAlert, AlertTriangle, CheckCircle2, Loader2, Lock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useSettings } from '../context/SettingsContext';
 import { runTransactionRiskAssessment } from '../services/assessmentService';
 import { RiskBadge } from '../components/RiskBadge';
 
@@ -17,6 +18,7 @@ export function TransactionRiskPage() {
   const [result, setResult] = useState(null);
 
   const { user, profile, isDemoMode } = useAuth();
+  const { prefs } = useSettings();
 
   const handleAssess = async (e) => {
     e.preventDefault();
@@ -39,7 +41,8 @@ export function TransactionRiskPage() {
           suspiciousRequest
         },
         uid: user?.uid || profile?.uid,
-        isDemoMode
+        isDemoMode,
+        autoSyncFirebase: prefs.autoSyncFirebase
       });
       setResult(record);
     } catch (err) {
@@ -253,6 +256,12 @@ export function TransactionRiskPage() {
                 ))}
               </ul>
             </div>
+
+            {prefs.riskThreshold === 'STRICT' && result.riskScore >= 20 && result.riskLevel === 'LOW' && (
+              <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800">
+                Strict Mode Alert: Risk score {result.riskScore}/100 triggered early verification threshold (≥ 20).
+              </div>
+            )}
           </>
         )}
       </div>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { SettingsProvider } from './context/SettingsContext';
 import { LayoutShell } from './components/LayoutShell';
 import { LandingPage } from './pages/LandingPage';
 import { AuthPage } from './pages/AuthPage';
@@ -9,6 +10,7 @@ import { TransactionRiskPage } from './pages/TransactionRiskPage';
 import { HistoryPage } from './pages/HistoryPage';
 import { AwarenessPage } from './pages/AwarenessPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { SettingsPage } from './pages/SettingsPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 
 function AppRouter() {
@@ -54,7 +56,9 @@ function AppRouter() {
       case 'awareness':
         return <AwarenessPage />;
       case 'profile':
-        return <ProfilePage />;
+        return <ProfilePage onNavigate={setActivePage} />;
+      case 'settings':
+        return <SettingsPage onNavigate={setActivePage} />;
       case 'admin':
         return isAdmin ? <AdminDashboardPage /> : <DashboardPage onNavigate={setActivePage} />;
       default:
@@ -69,10 +73,19 @@ function AppRouter() {
   );
 }
 
+function AuthSettingsBridge() {
+  const { user, profile, isDemoMode } = useAuth();
+  return (
+    <SettingsProvider uid={user?.uid || profile?.uid} isDemoMode={isDemoMode}>
+      <AppRouter />
+    </SettingsProvider>
+  );
+}
+
 export default function App() {
   return (
     <AuthProvider>
-      <AppRouter />
+      <AuthSettingsBridge />
     </AuthProvider>
   );
 }

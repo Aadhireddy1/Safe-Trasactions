@@ -99,6 +99,7 @@ public class ScannerFragment extends Fragment {
             });
         }
 
+        ThemeHelper.applyToFragmentRoot(view, requireContext());
         return view;
     }
 
@@ -125,7 +126,8 @@ public class ScannerFragment extends Fragment {
         layoutResult.setVisibility(View.GONE);
         if (layoutEmpty != null) layoutEmpty.setVisibility(View.GONE);
 
-        new FirebaseRepository().analyzeUrl(raw, new FirebaseRepository.Callback<RiskEngine.AssessmentResult>() {
+        boolean autoSync = AppPreferences.isAutoSyncFirebase(requireContext());
+        new FirebaseRepository().analyzeUrl(raw, autoSync, new FirebaseRepository.Callback<RiskEngine.AssessmentResult>() {
             @Override
             public void onSuccess(RiskEngine.AssessmentResult res) {
                 if (!isAdded()) return;
@@ -156,7 +158,12 @@ public class ScannerFragment extends Fragment {
                     pbMeter.setProgressTintList(ColorStateList.valueOf(ContextCompat.getColor(requireContext(), barColorRes)));
                 }
                 if (tvRecommendation != null) {
-                    tvRecommendation.setText(RiskEngine.getRecommendation(res.level));
+                    String rec = RiskEngine.getRecommendation(res.level);
+                    if ("STRICT".equals(AppPreferences.getRiskThreshold(requireContext()))
+                            && res.score >= 20 && "LOW".equals(res.level)) {
+                        rec = "Strict Mode Early Alert (Score " + res.score + "/100 ≥ 20): " + rec;
+                    }
+                    tvRecommendation.setText(rec);
                 }
 
                 StringBuilder sb = new StringBuilder();

@@ -16,6 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_card_rounded"
+            android:tag="card"
             android:orientation="vertical"
             android:padding="18dp">
 
@@ -215,6 +216,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/bg_subtle_box"
+                android:tag="subtle"
                 android:buttonTint="@color/navy_900"
                 android:padding="8dp"
                 android:text="New Payee (No prior trusted payment history)"
@@ -228,6 +230,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/bg_subtle_box"
+                android:tag="subtle"
                 android:buttonTint="@color/navy_900"
                 android:padding="8dp"
                 android:text="Unknown Contact (Caller or sender unverified)"
@@ -241,6 +244,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/bg_subtle_box"
+                android:tag="subtle"
                 android:buttonTint="@color/navy_900"
                 android:padding="8dp"
                 android:text="Urgent Payment Request (Threat of suspension)"
@@ -254,6 +258,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/bg_subtle_box"
+                android:tag="subtle"
                 android:buttonTint="@color/navy_900"
                 android:padding="8dp"
                 android:text="Suspicious Collect Trap, Refund, or Prize Claim"
@@ -282,6 +287,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:background="@drawable/bg_card_rounded"
+            android:tag="card"
             android:gravity="center"
             android:orientation="vertical"
             android:padding="26dp">
@@ -319,6 +325,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:background="@drawable/bg_card_rounded"
+            android:tag="card"
             android:orientation="vertical"
             android:padding="18dp"
             android:visibility="gone">
@@ -359,6 +366,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_subtle_box"
+                android:tag="subtle"
                     android:paddingLeft="12dp"
                     android:paddingTop="6dp"
                     android:paddingRight="12dp"
@@ -401,6 +409,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:background="@drawable/bg_subtle_box"
+                android:tag="subtle"
                 android:orientation="vertical"
                 android:padding="12dp">
 

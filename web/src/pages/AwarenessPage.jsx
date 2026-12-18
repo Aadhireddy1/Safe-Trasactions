@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   BookOpen
 } from 'lucide-react';
+import { useSettings } from '../context/SettingsContext';
 
 const TOPICS = [
   {
@@ -97,6 +98,7 @@ const QUIZ = [
 ];
 
 export function AwarenessPage() {
+  const { t } = useSettings();
   const [selected, setSelected] = useState({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -109,7 +111,7 @@ export function AwarenessPage() {
           <BookOpen className="w-6 h-6" />
         </div>
         <div>
-          <h3 className="text-lg font-extrabold">UPI Security Awareness &amp; Defense Guide</h3>
+          <h3 className="text-lg font-extrabold">{t.navAwareness}</h3>
           <p className="text-xs text-slate-300 mt-1">
             Learn how attackers exploit phishing links, QR codes, OTP theft, and social engineering — and how to prevent them.
           </p>

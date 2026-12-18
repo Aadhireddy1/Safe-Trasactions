@@ -11,6 +11,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.google.firebase.auth.FirebaseAuth;
 
@@ -25,20 +26,14 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
         EdgeToEdgeHelper.apply(this, findViewById(R.id.loginTopHeader), findViewById(R.id.loginFooter));
+        ThemeHelper.applyToActivity(this, findViewById(R.id.loginTopHeader));
 
         auth = FirebaseAuth.getInstance();
         etEmail = findViewById(R.id.etLoginEmail);
         etPassword = findViewById(R.id.etLoginPassword);
         tvStatus = findViewById(R.id.tvLoginStatus);
 
-        String prefillEmail = getIntent().getStringExtra("prefillEmail");
-        String registeredNotice = getIntent().getStringExtra("registeredNotice");
-        if (prefillEmail != null && !prefillEmail.isEmpty()) {
-            etEmail.setText(prefillEmail);
-        }
-        if (registeredNotice != null && !registeredNotice.isEmpty()) {
-            Toast.makeText(this, registeredNotice, Toast.LENGTH_LONG).show();
-        }
+        handleIntentNotices(getIntent());
 
         Button btnLogin = findViewById(R.id.btnLogin);
         Button btnForgot = findViewById(R.id.btnForgotPassword);
@@ -72,6 +67,26 @@ public class LoginActivity extends AppCompatActivity {
         });
     }
 
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleIntentNotices(intent);
+    }
+
+    private void handleIntentNotices(Intent intent) {
+        if (intent == null) return;
+        String prefillEmail = intent.getStringExtra("prefillEmail");
+        String registeredNotice = intent.getStringExtra("registeredNotice");
+        if (prefillEmail != null && !prefillEmail.isEmpty()) {
+            etEmail.setText(prefillEmail);
+            etPassword.setText("");
+        }
+        if (registeredNotice != null && !registeredNotice.isEmpty()) {
+            showSuccess(registeredNotice);
+        }
+    }
+
     private void performLogin() {
         String email = etEmail.getText().toString().trim();
         String pass = etPassword.getText().toString();
@@ -81,11 +96,10 @@ public class LoginActivity extends AppCompatActivity {
         }
         tvStatus.setVisibility(View.GONE);
         auth.signInWithEmailAndPassword(email, pass)
-                .addOnSuccessListener(res -> {
-                    new FirebaseRepository().ensureUserProfile(res.getUser(), null);
+                .addOnSuccessListener(res -> new FirebaseRepository().ensureUserProfile(res.getUser(), null, () -> {
                     startActivity(new Intent(this, MainActivity.class));
                     finish();
-                })
+                }))
                 .addOnFailureListener(e -> showError(e.getMessage()));
     }
 
@@ -96,12 +110,24 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
         auth.sendPasswordResetEmail(email)
-                .addOnSuccessListener(unused -> Toast.makeText(this, "Reset email sent.", Toast.LENGTH_LONG).show())
+                .addOnSuccessListener(unused -> {
+                    showSuccess("Password reset instructions sent to " + email + ".");
+                    Toast.makeText(this, "Reset email sent.", Toast.LENGTH_LONG).show();
+                })
                 .addOnFailureListener(e -> showError(e.getMessage()));
     }
 
     private void showError(String msg) {
+        tvStatus.setBackgroundResource(R.drawable.bg_risk_high);
+        tvStatus.setTextColor(ContextCompat.getColor(this, R.color.risk_high_text));
         tvStatus.setText(msg != null ? msg : "Authentication error");
+        tvStatus.setVisibility(View.VISIBLE);
+    }
+
+    private void showSuccess(String msg) {
+        tvStatus.setBackgroundResource(R.drawable.bg_risk_low);
+        tvStatus.setTextColor(ContextCompat.getColor(this, R.color.risk_low_text));
+        tvStatus.setText(msg);
         tvStatus.setVisibility(View.VISIBLE);
     }
 }

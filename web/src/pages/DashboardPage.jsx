@@ -21,6 +21,7 @@ import {
   CartesianGrid
 } from 'recharts';
 import { useAuth } from '../context/AuthContext';
+import { useSettings } from '../context/SettingsContext';
 import { fetchUserAssessments, readLocalAssessmentsSnapshot } from '../services/assessmentService';
 import { RiskBadge } from '../components/RiskBadge';
 
@@ -32,6 +33,7 @@ const RISK_COLORS = {
 
 export function DashboardPage({ onNavigate }) {
   const { user, profile, isDemoMode } = useAuth();
+  const { t, prefs } = useSettings();
   const [assessments, setAssessments] = useState(() => readLocalAssessmentsSnapshot(user?.uid || profile?.uid));
   const [loading, setLoading] = useState(false);
 
@@ -80,10 +82,10 @@ export function DashboardPage({ onNavigate }) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h3 className="text-xl font-extrabold text-navy-900">
-            Welcome, {profile?.displayName || 'User'}
+            {t.welcome}, {profile?.displayName || 'User'}
           </h3>
           <p className="text-sm text-slate-500">
-            Live summary computed directly from your saved security assessments.
+            {t.dashSub}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -92,13 +94,19 @@ export function DashboardPage({ onNavigate }) {
             className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center gap-1.5"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-            Refresh
+            {t.btnRefresh}
+          </button>
+          <button
+            onClick={() => onNavigate('settings')}
+            className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700"
+          >
+            {prefs.riskThreshold === 'STRICT' ? 'Mode: Strict' : 'Mode: Standard'}
           </button>
           <button
             onClick={() => onNavigate('scanner')}
             className="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold flex items-center gap-1.5"
           >
-            <span>New URL Scan</span>
+            <span>{t.btnNewScan}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -107,28 +115,28 @@ export function DashboardPage({ onNavigate }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {[
           {
-            label: 'Total Security Assessments',
+            label: t.kpiTotal,
             value: totalAssessments,
             sub: 'All URL & transaction checks',
             icon: Activity,
             accent: 'text-cyber-blue bg-sky-50'
           },
           {
-            label: 'Safe URLs Checked',
+            label: t.kpiSafe,
             value: safeUrlsChecked,
             sub: 'Low risk URL/UPI scans (0–29)',
             icon: ShieldCheck,
             accent: 'text-emerald-600 bg-emerald-50'
           },
           {
-            label: 'Suspicious URLs Detected',
+            label: t.kpiSuspicious,
             value: suspiciousUrlsDetected,
             sub: 'Medium or High risk URL/UPI scans',
             icon: AlertTriangle,
             accent: 'text-amber-600 bg-amber-50'
           },
           {
-            label: 'High-Risk Assessments',
+            label: t.kpiHigh,
             value: highRiskAssessments,
             sub: 'Score 65–100 across modules',
             icon: ShieldAlert,

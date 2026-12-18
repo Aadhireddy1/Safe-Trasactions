@@ -72,6 +72,7 @@ public class TransactionFragment extends Fragment {
             });
         }
 
+        ThemeHelper.applyToFragmentRoot(view, requireContext());
         return view;
     }
 
@@ -95,6 +96,7 @@ public class TransactionFragment extends Fragment {
 
         String payeeVpa = etPayeeVpa != null ? etPayeeVpa.getText().toString().trim() : "";
 
+        boolean autoSync = AppPreferences.isAutoSyncFirebase(requireContext());
         new FirebaseRepository().analyzeTransaction(
                 amount,
                 payeeVpa,
@@ -102,6 +104,7 @@ public class TransactionFragment extends Fragment {
                 cbUnknown.isChecked(),
                 cbUrgent.isChecked(),
                 cbSuspicious.isChecked(),
+                autoSync,
                 new FirebaseRepository.Callback<RiskEngine.AssessmentResult>() {
                     @Override
                     public void onSuccess(RiskEngine.AssessmentResult res) {
@@ -140,6 +143,10 @@ public class TransactionFragment extends Fragment {
 
                         if (tvActions != null) {
                             StringBuilder act = new StringBuilder();
+                            if ("STRICT".equals(AppPreferences.getRiskThreshold(requireContext()))
+                                    && res.score >= 20 && "LOW".equals(res.level)) {
+                                act.append("• Strict Mode Early Alert (Score ").append(res.score).append("/100 ≥ 20): Verify payee details before authorizing.\n");
+                            }
                             for (String a : RiskEngine.getRecommendedActions(res.level)) {
                                 act.append("• ").append(a).append("\n");
                             }

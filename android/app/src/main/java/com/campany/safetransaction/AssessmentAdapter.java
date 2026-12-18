@@ -70,6 +70,7 @@ public class AssessmentAdapter extends RecyclerView.Adapter<AssessmentAdapter.Vi
                 }
             });
         }
+        ThemeHelper.applyToFragmentRoot(holder.itemView, holder.itemView.getContext());
     }
 
     @Override

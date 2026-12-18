@@ -24,6 +24,7 @@ public class RegisterActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
         EdgeToEdgeHelper.apply(this, findViewById(R.id.registerTopHeader), findViewById(R.id.registerScroll));
+        ThemeHelper.applyToActivity(this, findViewById(R.id.registerTopHeader));
 
         auth = FirebaseAuth.getInstance();
         etName = findViewById(R.id.etRegName);
@@ -61,14 +62,16 @@ public class RegisterActivity extends AppCompatActivity {
                                 new UserProfileChangeRequest.Builder().setDisplayName(name).build()
                         );
                     }
-                    new FirebaseRepository().ensureUserProfile(res.getUser(), name);
-                    auth.signOut();
-                    Intent intent = new Intent(this, LoginActivity.class);
-                    intent.putExtra("prefillEmail", email);
-                    intent.putExtra("registeredNotice", "Account created successfully! Please sign in.");
-                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                    startActivity(intent);
-                    finish();
+                    new FirebaseRepository().ensureUserProfile(res.getUser(), name, () -> {
+                        auth.signOut();
+                        Intent intent = new Intent(this, LoginActivity.class);
+                        intent.putExtra("prefillEmail", email);
+                        intent.putExtra("registeredNotice",
+                                "Account created successfully! Please sign in with your email and password to enter the application.");
+                        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                        startActivity(intent);
+                        finish();
+                    });
                 })
                 .addOnFailureListener(e -> {
                     tvError.setText(e.getMessage());

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link2, Upload, Loader2, ShieldAlert, CheckCircle2, AlertTriangle, FileUp } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useSettings } from '../context/SettingsContext';
 import { runUrlSecurityScan } from '../services/assessmentService';
 import { decodeQrImageFile } from '../utils/qrDecoder';
 import { RiskBadge } from '../components/RiskBadge';
@@ -20,6 +21,7 @@ export function UrlScannerPage() {
   const [result, setResult] = useState(null);
 
   const { user, profile, isDemoMode } = useAuth();
+  const { prefs } = useSettings();
 
   const handleScan = async (override) => {
     const target = (override ?? input).trim();
@@ -35,7 +37,8 @@ export function UrlScannerPage() {
         input: target,
         uid: user?.uid || profile?.uid,
         isDemoMode,
-        evidenceFile
+        evidenceFile,
+        autoSyncFirebase: prefs.autoSyncFirebase
       });
       setResult(record);
     } catch (err) {
@@ -62,7 +65,8 @@ export function UrlScannerPage() {
         input: decoded.decodedText,
         uid: user?.uid || profile?.uid,
         isDemoMode,
-        evidenceFile: file
+        evidenceFile: file,
+        autoSyncFirebase: prefs.autoSyncFirebase
       });
       setResult(record);
     } finally {
@@ -216,6 +220,12 @@ export function UrlScannerPage() {
               <p className="text-xs font-extrabold text-navy-900">Recommendation</p>
               <p className="text-xs text-slate-700 leading-relaxed">{result.recommendation}</p>
             </div>
+
+            {prefs.riskThreshold === 'STRICT' && result.riskScore >= 20 && result.riskLevel === 'LOW' && (
+              <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800">
+                Strict Mode Alert: Score is {result.riskScore}/100 (≥ 20 threshold). Double-check this payee before proceeding.
+              </div>
+            )}
 
             <div>
               <p className="text-xs font-extrabold text-navy-900 mb-2">Detected Indicators &amp; Reasons</p>

@@ -14,22 +14,25 @@ import {
   X
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useSettings } from '../context/SettingsContext';
 
 export function LayoutShell({ currentPage, onNavigate, children }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { profile, isAdmin, isDemoMode, logout } = useAuth();
+  const { t } = useSettings();
 
   const navItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'scanner', label: 'URL Scanner', icon: Link2 },
-    { id: 'transaction', label: 'Transaction Risk', icon: Activity },
-    { id: 'history', label: 'Assessment History', icon: History },
-    { id: 'awareness', label: 'Security Awareness', icon: BookOpen },
-    { id: 'profile', label: 'User Profile', icon: User }
+    { id: 'dashboard', label: t.navDashboard, icon: LayoutDashboard },
+    { id: 'scanner', label: t.navScanner, icon: Link2 },
+    { id: 'transaction', label: t.navTransaction, icon: Activity },
+    { id: 'history', label: t.navHistory, icon: History },
+    { id: 'awareness', label: t.navAwareness, icon: BookOpen },
+    { id: 'profile', label: t.navProfile, icon: User },
+    { id: 'settings', label: t.navSettings, icon: Settings }
   ];
 
   if (isAdmin) {
-    navItems.push({ id: 'admin', label: 'Admin Analytics', icon: Lock });
+    navItems.push({ id: 'admin', label: t.navAdmin, icon: Lock });
   }
 
   const handleSelect = (id) => {
@@ -46,8 +49,8 @@ export function LayoutShell({ currentPage, onNavigate, children }) {
             <Shield className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="text-sm font-extrabold tracking-tight text-white">UPI SECURITY</h1>
-            <p className="text-[11px] text-slate-400">Assessment Platform</p>
+            <h1 className="text-sm font-extrabold tracking-tight text-white">{t.brandTitle}</h1>
+            <p className="text-[11px] text-slate-400">{t.brandSub}</p>
           </div>
         </div>
 
@@ -109,22 +112,22 @@ export function LayoutShell({ currentPage, onNavigate, children }) {
             </button>
             <div>
               <h2 className="text-base sm:text-lg font-extrabold text-navy-900">
-                {navItems.find((i) => i.id === currentPage)?.label || 'Dashboard'}
+                {navItems.find((i) => i.id === currentPage)?.label || t.navDashboard}
               </h2>
               <p className="text-xs text-slate-500 hidden sm:block">
-                Educational UPI fraud detection &amp; risk scoring tool — never enter real UPI PINs or OTPs.
+                {t.headerDisclaimer}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
             <button
-              onClick={() => handleSelect('profile')}
+              onClick={() => handleSelect('settings')}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-navy-900 transition-colors"
-              title="Settings & Profile"
+              title="Settings & Preferences"
             >
               <Settings className="w-3.5 h-3.5 text-cyber-blue" />
-              <span className="hidden sm:inline">Settings</span>
+              <span className="hidden sm:inline">{t.btnSettings}</span>
             </button>
             <button
               onClick={logout}
@@ -132,7 +135,7 @@ export function LayoutShell({ currentPage, onNavigate, children }) {
               title="Sign Out"
             >
               <LogOut className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Sign Out</span>
+              <span className="hidden sm:inline">{t.btnSignOut}</span>
             </button>
           </div>
         </header>
